@@ -1,0 +1,159 @@
+// Schéma de base de données — Domorat
+// PostgreSQL + Prisma ORM
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ---------- UTILISATEURS ----------
+
+enum Role {
+  CLIENT
+  ADMIN
+}
+
+model User {
+  id        String   @id @default(cuid())
+  nom       String
+  email     String   @unique
+  password  String // hash bcrypt
+  role      Role     @default(CLIENT)
+  // Le paiement après facture est réservé aux clients vérifiés / Pro / fidèles
+  isTrustedForInvoice Boolean @default(false)
+  // Adresse de livraison / de stockage
+  adresse   String?
+  ville     String?
+  codePostal String?
+  pays      String?  @default("France")
+
+  orders    Order[]
+  reviews   Review[]
+  returns   ReturnRequest[]
+
+  createdAt DateTime @default(now())
+}
+
+// ---------- CATALOGUE ----------
+
+enum Categorie {
+  ELECTRONIQUE
+  BRICOLAGE
+  DECO_INTERIEURE
+  LITERIE
+  CUISINE
+  GROS_ELECTROMENAGER
+  CLIMATISATION
+}
+
+model Product {
+  id          String    @id @default(cuid())
+  slug        String    @unique
+  nom         String
+  description String
+  categorie   Categorie
+  marque      String
+  prix        Decimal   @db.Decimal(10, 2) // prix en euros
+  stock       Int       @default(0)
+  images      String[]  // URLs des images
+  // Spécifications techniques (ex: { "puissance": "2000W", "garantie": "2 ans" })
+  specs       Json      @default("{}")
+
+  reviews     Review[]
+  orderItems  OrderItem[]
+
+  createdAt   DateTime  @default(now())
+}
+
+// ---------- COMMANDES ----------
+
+enum PaymentMethod {
+  STRIPE   // paiement immédiat (carte, Apple Pay...)
+  INVOICE  // paiement après facture (30 jours ou à la livraison)
+}
+
+enum OrderStatus {
+  EN_ATTENTE_PAIEMENT  // commande créée, session Stripe ouverte
+  PAYEE                // payée via Stripe
+  FACTURE_EMISE        // mode facture : facture émise, en attente de paiement
+  EN_PREPARATION
+  EN_STOCKAGE          // réservée en entrepôt à la demande du client
+  EXPEDIEE
+  LIVREE
+  ANNULEE
+}
+
+model Order {
+  id               String       @id @default(cuid())
+  reference        String       @unique @default(cuid())
+  userId           String
+  user             User         @relation(fields: [userId], references: [id])
+  total            Decimal      @db.Decimal(10, 2)
+  paymentMethod    PaymentMethod
+  status           OrderStatus  @default(EN_ATTENTE_PAIEMENT)
+  // Option "stockage en entrepôt" : le produit est réservé, la facture émise avec délai
+  storageRequested Boolean      @default(false)
+  invoiceDueDate   DateTime?    // échéance de paiement de la facture (30 jours)
+  stripeSessionId  String?      @unique
+  adresseLivraison String
+
+  items            OrderItem[]
+  reviews          Review[]
+  returns          ReturnRequest[]
+
+  createdAt        DateTime     @default(now())
+  updatedAt        DateTime     @updatedAt
+}
+
+model OrderItem {
+  id        String  @id @default(cuid())
+  orderId   String
+  order     Order   @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  productId String
+  product   Product @relation(fields: [productId], references: [id])
+  quantity  Int
+  // Prix unitaire figé au moment de la commande
+  prixUnitaire Decimal @db.Decimal(10, 2)
+}
+
+// ---------- AVIS ----------
+
+model Review {
+  id        String   @id @default(cuid())
+  productId String
+  product   Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  userId    String
+  user      User     @relation(fields: [userId], references: [id])
+  rating    Int      // note de 1 à 5 étoiles
+  comment   String
+  date      DateTime @default(now())
+
+  @@unique([productId, userId]) // un avis par produit et par utilisateur
+}
+
+// ---------- RETOURS ----------
+
+enum ReturnStatus {
+  DEMANDE    // demande enregistrée
+  EN_TRANSIT // bon de retour utilisé, colis en route
+  RECUE      // colis reçu par l'entrepôt
+  REMBOURSE  // remboursement effectué
+  REFUSEE
+}
+
+model ReturnRequest {
+  id          String       @id @default(cuid())
+  orderId     String
+  order       Order        @relation(fields: [orderId], references: [id])
+  userId      String
+  user        User         @relation(fields: [userId], references: [id])
+  reason      String
+  status      ReturnStatus @default(DEMANDE)
+  // Numéro de bon de retour imprimable
+  returnLabel String       @default(cuid())
+  date        DateTime     @default(now())
+}
