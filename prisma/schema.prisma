@@ -46,6 +46,8 @@ enum Categorie {
   CUISINE
   GROS_ELECTROMENAGER
   CLIMATISATION
+  MOBILITE_URBANE
+  PERIPHERIQUES
 }
 
 model Product {
@@ -56,6 +58,7 @@ model Product {
   categorie   Categorie
   marque      String
   prix        Decimal   @db.Decimal(10, 2) // prix en euros
+  prixBarre   Decimal?  @db.Decimal(10, 2) // prix avant promotion (affiché barré)
   stock       Int       @default(0)
   images      String[]  // URLs des images
   // Spécifications techniques (ex: { "puissance": "2000W", "garantie": "2 ans" })

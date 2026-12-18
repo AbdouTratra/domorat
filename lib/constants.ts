@@ -10,6 +10,8 @@ export const CATEGORIES: { valeur: Categorie; label: string; icone: string }[] =
   { valeur: 'CUISINE', label: 'Cuisine', icone: 'ChefHat' },
   { valeur: 'GROS_ELECTROMENAGER', label: 'Gros électroménager', icone: 'Refrigerator' },
   { valeur: 'CLIMATISATION', label: 'Climatisation', icone: 'Wind' },
+  { valeur: 'MOBILITE_URBANE', label: 'Mobilité urbaine', icone: 'Bike' },
+  { valeur: 'PERIPHERIQUES', label: 'Périphériques & impression', icone: 'Printer' },
 ];
 
 export const STATUTS_RETOUR = {
