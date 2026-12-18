@@ -1,11 +1,12 @@
 // Espace client — factures en attente de virement (paiement bancaire hors ligne)
-// Chaque facture porte : IBAN/BIC, référence de virement, montant, statut.
+// Les coordonnées bancaires (IBAN/BIC) ne sont jamais affichées sur le site :
+// elles sont communiquées sur demande et incluses dans la facture envoyée par e-mail.
 // Aucune échéance : le client paie quand il le souhaite, la commande part dès réception des fonds.
 import { redirect } from 'next/navigation';
 import { Landmark, Warehouse } from 'lucide-react';
 import { prisma } from '@/lib/prisma';
 import { utilisateurCourant } from '@/lib/auth';
-import { formatPrix, STATUTS_COMMANDE, coordonneesBancaires } from '@/lib/constants';
+import { formatPrix, STATUTS_COMMANDE } from '@/lib/constants';
 import BoutonImprimer from '@/components/ui/BoutonImprimer';
 
 export const dynamic = 'force-dynamic';
@@ -13,8 +14,6 @@ export const dynamic = 'force-dynamic';
 export default async function MesFactures() {
   const user = await utilisateurCourant();
   if (!user) redirect('/connexion?suivant=/compte/factures');
-
-  const banque = coordonneesBancaires();
 
   // Factures de virement en attente (commandes BANK_TRANSFER non payées)
   const commandes = await prisma.order.findMany({
@@ -57,17 +56,15 @@ export default async function MesFactures() {
                   </div>
                 </div>
 
-                {/* Coordonnées bancaires pour le virement */}
+                {/* Virement : coordonnées communiquées sur demande (jamais affichées sur le site) */}
                 <div className="mt-4 bg-slate-50 border rounded-xl p-4 text-xs space-y-2">
                   <p className="font-semibold text-slate-900 flex items-center gap-1.5">
                     <Landmark className="w-4 h-4 text-brand-600" /> Coordonnées bancaires pour le virement
                   </p>
-                  <dl className="grid grid-cols-1 md:grid-cols-2 gap-1">
-                    <div><dt className="text-slate-500">Titulaire</dt><dd className="font-mono text-slate-800">{banque.titulaire}</dd></div>
-                    <div><dt className="text-slate-500">Banque</dt><dd className="font-mono text-slate-800">{banque.banque}</dd></div>
-                    <div><dt className="text-slate-500">IBAN</dt><dd className="font-mono text-slate-800 break-all">{facture?.iban ?? banque.iban}</dd></div>
-                    <div><dt className="text-slate-500">BIC</dt><dd className="font-mono text-slate-800">{facture?.bic ?? banque.bic}</dd></div>
-                  </dl>
+                  <p className="text-slate-700">
+                    Nos coordonnées bancaires (IBAN/BIC) ne sont pas affichées sur le site : elles vous sont
+                    communiquées sur demande et sont incluses dans la facture envoyée par e-mail après votre commande.
+                  </p>
                   <p className="text-slate-700">
                     Référence à indiquer lors du virement :{' '}
                     <span className="font-mono font-semibold">{facture?.reference ?? cmd.reference}</span>

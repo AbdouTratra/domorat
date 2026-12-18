@@ -4,7 +4,7 @@
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
-import { Search, ShoppingCart, User, Wrench, Menu } from 'lucide-react';
+import { Search, ShoppingCart, User, Menu } from 'lucide-react';
 import { usePanier } from '@/lib/panier';
 import { CATEGORIES } from '@/lib/constants';
 
@@ -24,9 +24,7 @@ export default function Header() {
       <div className="max-w-7xl mx-auto px-4 flex items-center gap-4 h-16">
         {/* Logo */}
         <Link href="/" className="flex items-center gap-2 shrink-0">
-          <div className="w-9 h-9 bg-brand-600 rounded-lg flex items-center justify-center text-white">
-            <Wrench className="w-5 h-5" />
-          </div>
+          <img src="/brand/logo-domorat-compact.svg" alt="Logo Domorat" width={36} height={36} />
           <span className="text-lg font-bold text-slate-900 hidden sm:block">Domorat</span>
         </Link>
 
