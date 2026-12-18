@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Domorat — Tout pour la maison et le bricolage</title>
+<meta name="description" content="E-commerce maison & bricolage : électronique, outillage, literie, électroménager, climatisation. Paiement immédiat ou après facture sous 30 jours.">
+
+<!-- Tailwind CSS (CDN — pour la démo ; à compiler en production) -->
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          brand: { 50:'#f0f9ff',100:'#e0f2fe',500:'#0ea5e9',600:'#0284c7',700:'#0369a1',900:'#0c4a6e' },
+          accent: { 500:'#f59e0b', 600:'#d97706' },
+        },
+        fontFamily: { sans: ['Inter','system-ui','sans-serif'] },
+      }
+    }
+  }
+</script>
+
+<!-- Police Inter + icônes Lucide -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@0.436.0/dist/umd/lucide.min.js"></script>
+
+<style>
+  body { font-family: 'Inter', sans-serif; }
+  /* Apparition douce des vues */
+  .vue { animation: apparait .3s ease-out; }
+  @keyframes apparait { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  /* Toast de notification */
+  #toast { visibility: hidden; position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%);
+           background: #0f172a; color: #fff; padding: 12px 20px; border-radius: 12px; font-size: 14px;
+           z-index: 100; opacity: 0; transition: all .3s; }
+  #toast.visible { visibility: visible; opacity: 1; bottom: 40px; }
+  #toast.succes { background: #059669; } #toast.erreur { background: #dc2626; }
+  /* Barres de défilement discrètes */
+  .defile::-webkit-scrollbar { width: 6px; } .defile::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
+</style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased">
+
+<!-- Toast de notification global -->
+<div id="toast"></div>
+
+<!-- ============ EN-TÊTE ============ -->
+<header class="sticky top-0 z-40 bg-white shadow-sm border-b border-slate-200">
+  <div class="max-w-7xl mx-auto px-4 flex items-center gap-4 h-16">
+    <!-- Logo (retour à l'accueil) -->
+    <a href="#/" class="flex items-center gap-2 shrink-0">
+      <div class="w-9 h-9 bg-brand-600 rounded-lg flex items-center justify-center text-white">
+        <i data-lucide="wrench" class="w-5 h-5"></i>
+      </div>
+      <span class="text-lg font-bold text-slate-900 hidden sm:block">Domorat</span>
+    </a>
+
+    <!-- Barre de recherche intelligente -->
+    <form onsubmit="rechercher(event)" class="flex-1 max-w-2xl hidden md:block">
+      <div class="relative">
+        <i data-lucide="search" class="absolute left-3 top-2.5 w-5 h-5 text-slate-400"></i>
+        <input id="champRecherche" type="text" placeholder="Rechercher un produit, une marque…"
+               class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-300 bg-slate-50 text-sm outline-none focus:ring-2 focus:ring-brand-500">
+      </div>
+    </form>
+
+    <div class="flex items-center gap-2 ml-auto">
+      <!-- Connexion simulée : client vérifié (éligible paiement après facture) -->
+      <button onclick="basculerConnexion()" id="btnCompte"
+              class="flex items-center gap-1.5 text-sm font-medium text-slate-700 hover:text-brand-600 px-3 py-2">
+        <i data-lucide="user" class="w-5 h-5"></i> <span id="libelleCompte" class="hidden sm:inline">Connexion</span>
+      </button>
+      <button onclick="ouvrirPanier()" class="relative flex items-center gap-1.5 bg-brand-600 hover:bg-brand-700 text-white px-4 py-2 rounded-xl text-sm font-semibold transition">
+        <i data-lucide="shopping-cart" class="w-5 h-5"></i>
+        <span class="hidden sm:inline">Panier</span>
+        <span id="compteurPanier" class="hidden absolute -top-1.5 -right-1.5 bg-accent-500 text-white text-[10px] font-bold rounded-full w-5 h-5 items-center justify-center">0</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Navigation par catégories -->
+  <nav class="border-t border-slate-100">
+    <div id="navCategories" class="max-w-7xl mx-auto px-4 flex gap-1 overflow-x-auto py-1.5 text-sm defile"></div>
+  </nav>
+</header>
+
+<main id="app"></main>
+
+<!-- ============ PANIER LATÉRAL (SLIDE-OVER) ============ -->
+<div id="overlayPanier" class="hidden fixed inset-0 bg-slate-900/50 z-50" onclick="fermerPanier()"></div>
+<aside id="panierLateral" class="fixed top-0 right-0 h-full w-full max-w-md bg-white z-50 shadow-2xl translate-x-full transition-transform duration-300 flex flex-col">
+  <div class="flex items-center justify-between p-4 border-b">
+    <h2 class="font-bold text-lg text-slate-900">Votre panier</h2>
+    <button onclick="fermerPanier()" class="p-2 hover:bg-slate-100 rounded-lg"><i data-lucide="x" class="w-5 h-5"></i></button>
+  </div>
+  <div id="contenuPanier" class="flex-1 overflow-y-auto divide-y defile"></div>
+  <div id="piedPanier" class="border-t p-4 space-y-3"></div>
+</aside>
+
+<!-- ============ FICHE PRODUIT (MODALE) ============ -->
+<div id="modalProduit" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-[60] overflow-y-auto p-4">
+  <div class="max-w-4xl mx-auto bg-white rounded-2xl shadow-2xl my-8 vue" id="contenuModalProduit"></div>
+</div>
+
+<!-- ============ PIED DE PAGE ============ -->
+<footer class="bg-slate-900 text-slate-400 mt-16">
+  <div class="max-w-7xl mx-auto px-4 py-10 grid md:grid-cols-3 gap-8 text-sm">
+    <div>
+      <div class="flex items-center gap-2 mb-3">
+        <div class="w-8 h-8 bg-brand-600 rounded-lg flex items-center justify-center text-white"><i data-lucide="wrench" class="w-4 h-4"></i></div>
+        <span class="text-white font-bold">Domorat</span>
+      </div>
+      <p>Tout pour la maison et le bricolage, livré chez vous ou conservé en entrepôt.</p>
+    </div>
+    <div>
+      <h4 class="text-white font-semibold mb-2">Aide</h4>
+      <ul class="space-y-1.5">
+        <li><a href="#/compte" class="hover:text-white">Suivi de commande</a></li>
+        <li><a href="#/compte" class="hover:text-white">Retours &amp; remboursements</a></li>
+        <li><a href="#/compte" class="hover:text-white">Mes factures</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4 class="text-white font-semibold mb-2">Paiement</h4>
+      <p>Carte bancaire et Apple Pay via Stripe, ou paiement après facture sous 30 jours pour les clients vérifiés.</p>
+    </div>
+  </div>
+  <div class="border-t border-slate-800 py-4 text-center text-xs">© <span id="annee"></span> Domorat — Site de démonstration.</div>
+</footer>
+
+<script>
+/* ============================================================
+   DOMORAT — Démonstration e-commerce (100 % front-end)
+   Données et panier persistés dans le localStorage.
+   ============================================================ */
+
+/* ---------- 1. DONNÉES ---------- */
+
+// Catégories du catalogue (libellé + icône Lucide)
+const CATEGORIES = [
+  { valeur: 'ELECTRONIQUE',        label: 'Électronique',           icone: 'tv' },
+  { valeur: 'BRICOLAGE',           label: 'Bricolage & Outillage',  icone: 'wrench' },
+  { valeur: 'DECO_INTERIEURE',     label: 'Déco intérieure',        icone: 'sofa' },
+  { valeur: 'LITERIE',             label: 'Literie',                icone: 'bed-double' },
+  { valeur: 'CUISINE',             label: 'Cuisine',                icone: 'chef-hat' },
+  { valeur: 'GROS_ELECTROMENAGER', label: 'Gros électroménager',    icone: 'refrigerator' },
+  { valeur: 'CLIMATISATION',       label: 'Climatisation',          icone: 'wind' },
+];
+
+// Catalogue produits (images de démonstration Unsplash)
+const PRODUITS = [
+  { id: 'p1', slug: 'ecran-27-4k', nom: 'Écran 27" 4K IPS', categorie: 'ELECTRONIQUE', marque: 'ViewSonic',
+    prix: 329.99, stock: 24, note: 5, nbAvis: 2,
+    description: 'Écran 27 pouces 4K UHD, dalle IPS, 99 % sRGB, idéal création et bureautique.',
+    image: 'https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?w=800&q=80',
+    specs: { 'Taille': '27 pouces', 'Résolution': '3840×2160', 'Garantie': '3 ans' } },
+  { id: 'p2', slug: 'perceuse-visseuse-18v', nom: 'Perceuse-visseuse sans fil 18V', categorie: 'BRICOLAGE', marque: 'Bosch',
+    prix: 149.00, stock: 40, note: 4, nbAvis: 1,
+    description: 'Perceuse-visseuse 18V avec 2 batteries, mandrin auto-serrant et 20 positions de couple.',
+    image: 'https://images.unsplash.com/photo-1572981779307-38b8cabb2407?w=800&q=80',
+    specs: { 'Tension': '18V', 'Couple': '55 Nm', 'Poids': '1,4 kg' } },
+  { id: 'p3', slug: 'canape-3-places', nom: 'Canapé 3 places en tissu', categorie: 'DECO_INTERIEURE', marque: 'MaisonPlus',
+    prix: 699.00, stock: 8, note: 5, nbAvis: 1,
+    description: 'Canapé convertible 3 places, tissu déperlant, pieds en hêtre massif.',
+    image: 'https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=800&q=80',
+    specs: { 'Dimensions': '210×90×85 cm', 'Convertible': 'Oui' } },
+  { id: 'p4', slug: 'matelas-memoire-160', nom: 'Matelas mousse à mémoire 160×200', categorie: 'LITERIE', marque: 'DodoSense',
+    prix: 459.00, stock: 15, note: 4, nbAvis: 1,
+    description: 'Matelas 7 zones de confort, mousse à mémoire de forme, housse déhoussable lavable.',
+    image: 'https://images.unsplash.com/photo-1505693416388-ac5aa984676b?w=800&q=80',
+    specs: { 'Épaisseur': '24 cm', 'Densité': '50 kg/m³' } },
+  { id: 'p5', slug: 'robot-cuisine-1200w', nom: 'Robot cuisine multifonction 1200W', categorie: 'CUISINE', marque: 'KitchenChef',
+    prix: 279.90, stock: 18, note: 5, nbAvis: 1,
+    description: 'Robot pâtissier 6,5 L avec 10 accessoires, bol inox et variateur de vitesse.',
+    image: 'https://images.unsplash.com/photo-1570222094114-d054a817e56b?w=800&q=80',
+    specs: { 'Puissance': '1200W', 'Capacité': '6,5 L' } },
+  { id: 'p6', slug: 'four-pyrolyse-71l', nom: 'Four encastrable pyrolyse 71L', categorie: 'GROS_ELECTROMENAGER', marque: 'ElectroLine',
+    prix: 549.00, stock: 10, note: 4, nbAvis: 1,
+    description: 'Four pyrolyse 71 L, 10 modes de cuisson, écran tactile et porte froide 4 vitres.',
+    image: 'https://images.unsplash.com/photo-1622288432450-1d4283d3e10f?w=800&q=80',
+    specs: { 'Volume': '71 L', 'Nettoyage': 'Pyrolyse', 'Classe': 'A+' } },
+  { id: 'p7', slug: 'climatiseur-9000btu', nom: 'Climatiseur mobile 9000 BTU', categorie: 'CLIMATISATION', marque: 'AirFresh',
+    prix: 389.00, stock: 12, note: 4, nbAvis: 1,
+    description: 'Climatiseur mobile 3-en-1 (froid, déshumidificateur, ventilateur), télécommande incluse.',
+    image: 'https://images.unsplash.com/photo-1631545806609-c2b997657e6c?w=800&q=80',
+    specs: { 'Puissance': '9000 BTU', 'Surface': 'jusqu\'à 30 m²', 'Niveau sonore': '52 dB' } },
+  { id: 'p8', slug: 'kit-outillage-108', nom: 'Kit outillage 108 pièces', categorie: 'BRICOLAGE', marque: 'ToolMaster',
+    prix: 89.90, stock: 30, note: 5, nbAvis: 1,
+    description: 'Coffret complet 108 pièces : tournevis, clés, mèches, marteau, niveau à bulle.',
+    image: 'https://images.unsplash.com/photo-1581244277943-fe4a9c777189?w=800&q=80',
+    specs: { 'Pièces': '108', 'Coffret': 'Aluminium' } },
+];
+
+// Libellés des statuts de commande et de retour
+const STATUTS_COMMANDE = {
+  EN_ATTENTE_PAIEMENT: 'En attente de paiement', PAYEE: 'Payée', FACTURE_EMISE: 'Facture émise',
+  EN_PREPARATION: 'En préparation', EN_STOCKAGE: 'En stockage', EXPEDIEE: 'Expédiée', LIVREE: 'Livrée', ANNULEE: 'Annulée',
+};
+const STATUTS_RETOUR = { DEMANDE: 'Demandé', EN_TRANSIT: 'En transit', RECUE: 'Reçue', REMBOURSE: 'Remboursé', REFUSEE: 'Refusée' };
+
+/* ---------- 2. PERSISTANCE (localStorage) ---------- */
+
+function lire(cle, defaut) { try { return JSON.parse(localStorage.getItem(cle)) ?? defaut; } catch { return defaut; } }
+function ecrire(cle, valeur) { localStorage.setItem(cle, JSON.stringify(valeur)); }
+
+let panier   = lire('domorat_panier', []);   // [{ id, quantity }]
+let commandes = lire('domorat_commandes', []); // historique des commandes
+let retours  = lire('domorat_retours', []);  // demandes de retour
+let avis     = lire('domorat_avis', {});     // avis ajoutés par le visiteur
+let connecte = lire('domorat_connecte', false); // session simulée (client vérifié)
+
+/* ---------- 3. UTILITAIRES ---------- */
+
+const eur = (n) => new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'EUR' }).format(n);
+const $  = (sel) => document.querySelector(sel);
+const produitParId = (id) => PRODUITS.find((p) => p.id === id);
+const dateFr = (iso) => new Date(iso).toLocaleDateString('fr-FR');
+
+function notifier(texte, type = 'succes') {
+  const t = $('#toast');
+  t.textContent = texte;
+  t.className = 'visible ' + type;
+  setTimeout(() => (t.className = ''), 3500);
+}
+
+function rafraichirIcones() { lucide.createIcons(); }
+
+/* ---------- 4. PANIER ---------- */
+
+function nbArticles() { return panier.reduce((t, i) => t + i.quantity, 0); }
+function totalPanier() { return panier.reduce((t, i) => t + produitParId(i.id).prix * i.quantity, 0); }
+
+function majCompteur() {
+  const c = $('#compteurPanier');
+  c.textContent = nbArticles();
+  c.classList.toggle('hidden', nbArticles() === 0);
+  c.classList.toggle('flex', nbArticles() > 0);
+}
+
+function ajouterAuPanier(id, quantity = 1) {
+  const produit = produitParId(id);
+  if (produit.stock === 0) return notifier('Produit indisponible', 'erreur');
+  const ligne = panier.find((i) => i.id === id);
+  if (ligne) ligne.quantity += quantity; else panier.push({ id, quantity });
+  ecrire('domorat_panier', panier);
+  majCompteur(); dessinerPanier();
+  notifier(`« ${produit.nom} » ajouté au panier`);
+  ouvrirPanier();
+}
+
+function changerQuantite(id, delta) {
+  const ligne = panier.find((i) => i.id === id);
+  if (!ligne) return;
+  ligne.quantity += delta;
+  if (ligne.quantity <= 0) panier = panier.filter((i) => i.id !== id);
+  ecrire('domorat_panier', panier);
+  majCompteur(); dessinerPanier();
+}
+
+function ouvrirPanier() {
+  $('#overlayPanier').classList.remove('hidden');
+  $('#panierLateral').classList.remove('translate-x-full');
+  dessinerPanier();
+}
+function fermerPanier() {
+  $('#overlayPanier').classList.add('hidden');
+  $('#panierLateral').classList.add('translate-x-full');
+}
+
+function dessinerPanier() {
+  const zone = $('#contenuPanier'), pied = $('#piedPanier');
+  if (panier.length === 0) {
+    zone.innerHTML = '<p class="p-8 text-center text-slate-500 text-sm">Votre panier est vide.</p>';
+    pied.innerHTML = '';
+    return;
+  }
+  zone.innerHTML = panier.map((ligne) => {
+    const p = produitParId(ligne.id);
+    return `
+    <div class="flex gap-3 p-4">
+      <img src="${p.image}" alt="${p.nom}" class="w-16 h-16 rounded-lg object-cover">
+      <div class="flex-1">
+        <p class="font-medium text-sm text-slate-900">${p.nom}</p>
+        <p class="text-brand-600 font-semibold text-sm">${eur(p.prix)}</p>
+        <div class="flex items-center gap-2 mt-2">
+          <button onclick="changerQuantite('${p.id}',-1)" class="p-1 border rounded-md hover:bg-slate-100"><i data-lucide="minus" class="w-3 h-3"></i></button>
+          <span class="text-sm w-6 text-center">${ligne.quantity}</span>
+          <button onclick="changerQuantite('${p.id}',1)" class="p-1 border rounded-md hover:bg-slate-100"><i data-lucide="plus" class="w-3 h-3"></i></button>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+
+  pied.innerHTML = `
+    <div class="flex justify-between font-bold text-lg">
+      <span>Total</span><span class="text-brand-600">${eur(totalPanier())}</span>
+    </div>
+    <button onclick="ouvrirCommande()" class="w-full bg-brand-600 hover:bg-brand-700 text-white font-semibold py-3 rounded-xl transition">
+      Passer commande
+    </button>`;
+  rafraichirIcones();
+}
+
+/* ---------- 5. VUES (routeur simple par hash) ---------- */
+
+// Accueil : hero + garanties + catégories + grille produits
+function vueAccueil() {
+  return `
+  <div class="vue">
+    <!-- HERO -->
+    <section class="bg-gradient-to-br from-brand-900 via-brand-700 to-brand-500 text-white">
+      <div class="max-w-7xl mx-auto px-4 py-16 lg:py-20">
+        <p class="inline-flex items-center gap-2 bg-white/10 border border-white/20 rounded-full px-4 py-1.5 text-xs font-semibold uppercase tracking-wide mb-6">
+          <i data-lucide="warehouse" class="w-4 h-4"></i> Stockage en entrepôt disponible
+        </p>
+        <h1 class="text-4xl lg:text-5xl font-bold leading-tight mb-5 max-w-2xl">
+          Tout pour la maison et le bricolage, <span class="text-accent-500">à votre rythme.</span>
+        </h1>
+        <p class="text-blue-100 text-lg mb-8 max-w-2xl">
+          Électronique, outillage, literie, gros électroménager… Payez maintenant avec Stripe,
+          ou après facture sous 30 jours si vous êtes un client vérifié.
+        </p>
+        <div class="flex flex-wrap gap-3">
+          <a href="#/catalogue" class="bg-accent-500 hover:bg-accent-600 text-white font-bold px-8 py-3.5 rounded-xl shadow-lg transition">Découvrir le catalogue</a>
+          <a href="#/compte" class="bg-white/10 hover:bg-white/20 border border-white/30 text-white font-semibold px-8 py-3.5 rounded-xl transition">Espace client</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- GARANTIES -->
+    <section class="max-w-7xl mx-auto px-4 -mt-8">
+      <div class="grid md:grid-cols-3 gap-4">
+        ${[
+          ['shield-check', 'Paiement sécurisé', 'Stripe : carte, Apple Pay, 3D Secure.'],
+          ['truck', 'Livraison rapide', 'Expédition sous 48 h, suivi en temps réel.'],
+          ['warehouse', 'Stockage en entrepôt', 'Commandez maintenant, recevez quand vous voulez.'],
+        ].map(([icone, titre, texte]) => `
+          <div class="bg-white rounded-2xl shadow-sm border p-5 flex gap-4 items-start">
+            <div class="w-11 h-11 bg-brand-50 text-brand-600 rounded-xl flex items-center justify-center shrink-0"><i data-lucide="${icone}" class="w-6 h-6"></i></div>
+            <div><h3 class="font-bold text-slate-900">${titre}</h3><p class="text-sm text-slate-500">${texte}</p></div>
+          </div>`).join('')}
+      </div>
+    </section>
+
+    <!-- GRILLE DE CATÉGORIES -->
+    <section class="max-w-7xl mx-auto px-4 py-14">
+      <h2 class="text-2xl font-bold text-slate-900 mb-6">Explorez nos catégories</h2>
+      <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-7 gap-4">
+        ${CATEGORIES.map((c) => `
+          <a href="#/catalogue?categorie=${c.valeur}" class="group bg-white rounded-2xl border border-slate-200 p-5 flex flex-col items-center gap-3 hover:border-brand-500 hover:shadow-lg transition">
+            <div class="w-14 h-14 bg-brand-50 text-brand-600 rounded-2xl flex items-center justify-center group-hover:bg-brand-600 group-hover:text-white transition">
+              <i data-lucide="${c.icone}" class="w-7 h-7"></i>
+            </div>
+            <span class="text-sm font-semibold text-center text-slate-700">${c.label}</span>
+          </a>`).join('')}
+      </div>
+    </section>
+
+    <!-- PRODUITS -->
+    <section class="max-w-7xl mx-auto px-4 pb-16">
+      <h2 class="text-2xl font-bold text-slate-900 mb-6">Nouveautés &amp; best-sellers</h2>
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-5">
+        ${PRODUITS.map(carteProduit).join('')}
+      </div>
+    </section>
+  </div>`;
+}
+
+// Carte produit (accueil + catalogue)
+function carteProduit(p) {
+  const rupture = p.stock === 0;
+  return `
+  <div onclick="ouvrirFiche('${p.id}')" class="cursor-pointer group bg-white rounded-2xl border border-slate-200 overflow-hidden hover:shadow-xl transition">
+    <div class="relative aspect-[4/3] bg-slate-100 overflow-hidden">
+      <img src="${p.image}" alt="${p.nom}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+      ${rupture ? '<span class="absolute top-3 left-3 bg-red-500 text-white text-xs font-bold px-2.5 py-1 rounded-full">Rupture de stock</span>' : ''}
+    </div>
+    <div class="p-4">
+      <p class="text-xs text-slate-400 font-medium uppercase">${p.marque}</p>
+      <h3 class="font-semibold text-sm text-slate-900 line-clamp-2 mb-2">${p.nom}</h3>
+      <p class="text-lg font-bold text-brand-600">${eur(p.prix)}</p>
+    </div>
+  </div>`;
+}
+
+// Catalogue : filtre par recherche et/ou catégorie (via les paramètres du hash)
+function vueCatalogue(params) {
+  const q = (params.get('q') || '').toLowerCase();
+  const categorie = params.get('categorie');
+  const resultat = PRODUITS.filter((p) =>
+    (!categorie || p.categorie === categorie) &&
+    (!q || [p.nom, p.marque, p.description].some((v) => v.toLowerCase().includes(q)))
+  );
+  const titre = categorie ? CATEGORIES.find((c) => c.valeur === categorie)?.label : (q ? `Résultats pour « ${q} »` : 'Tout le catalogue');
+
+  return `
+  <div class="max-w-7xl mx-auto px-4 py-8 vue">
+    <h1 class="text-2xl font-bold text-slate-900 mb-1">${titre}</h1>
+    <p class="text-slate-500 text-sm mb-6">${resultat.length} produit(s) trouvé(s)</p>
+    ${resultat.length === 0
+      ? '<p class="text-slate-500">Aucun produit ne correspond à votre recherche.</p>'
+      : `<div class="grid grid-cols-2 lg:grid-cols-4 gap-5">${resultat.map(carteProduit).join('')}</div>`}
+  </div>`;
+}
+
+// Espace client : commandes, factures, retours
+function vueCompte() {
+  const factures = commandes.filter((c) => c.paymentMethod === 'INVOICE' && ['FACTURE_EMISE', 'EN_STOCKAGE'].includes(c.status));
+
+  return `
+  <div class="max-w-5xl mx-auto px-4 py-10 vue">
+    <div class="flex flex-wrap items-center justify-between gap-4 mb-8">
+      <div>
+        <h1 class="text-2xl font-bold text-slate-900">Mon espace client</h1>
+        <p class="text-slate-500 text-sm">${connecte ? 'Connecté en tant que client vérifié (démo).' : 'Non connecté — activez la session de démo pour commander.'}</p>
+      </div>
+      ${connecte ? `
+        <span class="inline-flex items-center gap-1.5 bg-green-50 text-green-700 border border-green-200 px-4 py-2 rounded-full text-sm font-semibold">
+          <i data-lucide="badge-check" class="w-4 h-4"></i> Paiement après facture activé
+        </span>` : `
+        <button onclick="basculerConnexion()" class="bg-brand-600 hover:bg-brand-700 text-white font-semibold px-5 py-2.5 rounded-xl text-sm">
+          Activer la session démo
+        </button>`}
+    </div>
+
+    <!-- Factures en attente -->
+    <h2 class="text-lg font-bold text-slate-900 mb-4">Factures en attente</h2>
+    ${factures.length === 0 ? '<p class="text-slate-500 text-sm mb-8">Aucune facture en attente de paiement.</p>' : `
+      <div class="space-y-4 mb-8">
+        ${factures.map((f) => {
+          const jours = Math.ceil((new Date(f.echeance).getTime() - Date.now()) / 86400000);
+          return `
+          <div class="bg-white rounded-2xl border p-5">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <p class="font-bold text-slate-900">Facture ${f.reference}</p>
+                <p class="text-xs text-slate-500">${STATUTS_COMMANDE[f.status]}</p>
+              </div>
+              <p class="text-xl font-bold text-brand-600">${eur(f.total)}</p>
+            </div>
+            <div class="mt-3 flex flex-wrap gap-3 text-xs">
+              <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full font-semibold ${jours <= 7 ? 'bg-red-50 text-red-700' : 'bg-slate-100 text-slate-600'}">
+                <i data-lucide="calendar-clock" class="w-3.5 h-3.5"></i> Échéance : ${dateFr(f.echeance)} (${jours} j restants)
+              </span>
+              ${f.storageRequested ? `
+                <span class="inline-flex items-center gap-1.5 bg-amber-50 text-amber-700 px-3 py-1.5 rounded-full font-semibold">
+                  <i data-lucide="warehouse" class="w-3.5 h-3.5"></i> Livraison sur demande
+                </span>` : ''}
+            </div>
+          </div>`;
+        }).join('')}
+      </div>`}
+
+    <!-- Historique des commandes -->
+    <h2 class="text-lg font-bold text-slate-900 mb-4">Historique des commandes</h2>
+    ${commandes.length === 0 ? '<p class="text-slate-500 text-sm mb-8">Aucune commande pour le moment.</p>' : `
+      <div class="space-y-4 mb-10">
+        ${commandes.slice().reverse().map((cmd) => {
+          // Retours existants pour cette commande
+          const retour = retours.find((r) => r.orderId === cmd.id);
+          const etapes = ['PAYEE', 'EN_PREPARATION', 'EXPEDIEE', 'LIVREE'];
+          const idx = ['FACTURE_EMISE', 'EN_STOCKAGE'].includes(cmd.status) ? 0
+                    : Math.max(etapes.indexOf(cmd.status), 0);
+          return `
+          <div class="bg-white rounded-2xl border p-5">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+              <div>
+                <p class="font-bold text-slate-900">Commande ${cmd.reference}</p>
+                <p class="text-xs text-slate-500">${dateFr(cmd.date)} · ${cmd.items.map((i) => i.quantity + '× ' + produitParId(i.id).nom).join(', ')}</p>
+              </div>
+              <span class="text-xs font-semibold bg-brand-50 text-brand-700 px-3 py-1.5 rounded-full">${STATUTS_COMMANDE[cmd.status]}</span>
+              <p class="font-bold text-brand-600">${eur(cmd.total)}</p>
+            </div>
+            ${cmd.storageRequested ? `
+              <p class="text-xs text-amber-700 bg-amber-50 border border-amber-200 rounded-lg p-2.5 mb-3 flex items-center gap-1.5">
+                <i data-lucide="warehouse" class="w-4 h-4"></i> Produits réservés en entrepôt — facture payable avant le ${dateFr(cmd.echeance)}.
+              </p>` : ''}
+            <!-- Barre de suivi -->
+            <div class="flex items-center gap-1 mb-4">
+              ${etapes.map((e, i) => `
+                <div class="flex-1">
+                  <div class="h-1.5 rounded-full ${i <= idx ? 'bg-brand-600' : 'bg-slate-200'}"></div>
+                  <p class="text-[10px] text-slate-400 mt-1">${STATUTS_COMMANDE[e].split(' ')[0]}</p>
+                </div>`).join('')}
+            </div>
+            <!-- Demande de retour (commande payée ou livrée, pas encore de retour) -->
+            ${!retour && ['PAYEE', 'LIVREE', 'EXPEDIEE'].includes(cmd.status) ? `
+              <div class="flex gap-2">
+                <input id="motif-${cmd.id}" type="text" placeholder="Motif du retour (ex : produit défectueux…)"
+                       class="flex-1 p-2.5 border border-slate-300 rounded-lg text-sm outline-none focus:ring-2 focus:ring-brand-500">
+                <button onclick="demanderRetour('${cmd.id}')" class="bg-slate-100 hover:bg-slate-200 border text-slate-700 font-semibold px-4 rounded-lg text-sm">
+                  Demander un retour
+                </button>
+              </div>` : ''}
+            ${retour ? `
+              <div class="bg-slate-50 rounded-xl p-3 text-sm flex flex-wrap items-center gap-3">
+                <span class="font-semibold text-slate-700">Retour —</span>
+                <span class="text-xs font-semibold px-3 py-1.5 rounded-full bg-yellow-100 text-yellow-700">${STATUTS_RETOUR[retour.status]}</span>
+                <span class="text-slate-500 text-xs">Motif : ${retour.motif}</span>
+                <span class="ml-auto text-xs text-slate-400">Bon de retour : <span class="font-mono font-semibold text-slate-600">${retour.bon}</span></span>
+              </div>` : ''}
+          </div>`;
+        }).join('')}
+      </div>`}
+
+    <button onclick="reinitialiser()" class="text-xs text-slate-400 hover:text-red-500 underline">Réinitialiser les données de démonstration</button>
+  </div>`;
+}
+
+/* ---------- 6. FICHE PRODUIT (modale) ---------- */
+
+function ouvrirFiche(id) {
+  const p = produitParId(id);
+  const etoiles = (n) => Array.from({ length: 5 }, (_, i) =>
+    `<i data-lucide="star" class="w-4 h-4 inline ${i < n ? 'text-accent-500 fill-current' : 'text-slate-300'}"></i>`).join('');
+  // Avis : statiques du catalogue + ceux ajoutés par le visiteur
+  const avisProduit = [
+    ...(avis[p.id] ?? []).map((a) => ({ ...a, auteur: 'Vous' })),
+    { rating: p.note, comment: aStatique(p.id), auteur: 'Client Domorat' },
+  ];
+
+  $('#contenuModalProduit').innerHTML = `
+  <div class="grid md:grid-cols-2 gap-8 p-6 lg:p-8">
+    <!-- Image -->
+    <div>
+      <div class="relative aspect-square bg-slate-100 rounded-2xl overflow-hidden border">
+        <img src="${p.image}" alt="${p.nom}" class="w-full h-full object-cover">
+      </div>
+    </div>
+
+    <!-- Infos + achat -->
+    <div>
+      <div class="flex items-start justify-between">
+        <p class="text-sm font-semibold text-brand-600 uppercase">${p.marque}</p>
+        <button onclick="fermerFiche()" class="p-2 hover:bg-slate-100 rounded-lg"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <h1 class="text-2xl font-bold text-slate-900 mt-1">${p.nom}</h1>
+      <p class="text-sm text-slate-500 mt-2"><span class="text-accent-500">${etoiles(p.note)}</span> ${p.note}/5 · ${p.nbAvis} avis</p>
+      <p class="text-3xl font-bold text-slate-900 mt-4">${eur(p.prix)}</p>
+      <p class="text-sm font-semibold mt-2 ${p.stock > 0 ? 'text-green-600' : 'text-red-500'}">
+        ${p.stock > 0 ? `✔ En stock (${p.stock} disponibles)` : '✖ Rupture de stock'}
+      </p>
+      <p class="text-slate-600 mt-4 leading-relaxed text-sm">${p.description}</p>
+
+      <!-- Spécifications techniques -->
+      <div class="mt-5 bg-slate-50 rounded-xl border p-4">
+        <h3 class="font-semibold text-slate-900 text-sm mb-2">Caractéristiques techniques</h3>
+        <dl class="text-sm">
+          ${Object.entries(p.specs).map(([cle, val]) => `
+            <div class="flex justify-between border-b border-slate-200 py-1">
+              <dt class="text-slate-500">${cle}</dt><dd class="font-medium text-slate-800">${val}</dd>
+            </div>`).join('')}
+        </dl>
+      </div>
+
+      <!-- Bouton panier -->
+      <button onclick="ajouterAuPanier('${p.id}'); fermerFiche();"
+        ${p.stock === 0 ? 'disabled' : ''}
+        class="mt-5 w-full flex items-center justify-center gap-2 bg-brand-600 hover:bg-brand-700 text-white font-bold py-3.5 rounded-xl transition shadow-md disabled:opacity-50">
+        <i data-lucide="shopping-cart" class="w-5 h-5"></i> Ajouter au panier
+      </button>
+
+      <!-- ===== SÉLECTEUR DE MODE DE PAIEMENT ===== -->
+      <div class="mt-4 border border-slate-200 rounded-2xl p-4 space-y-3">
+        <h3 class="font-bold text-slate-900 text-sm flex items-center gap-2">
+          <i data-lucide="lock" class="w-4 h-4 text-brand-600"></i> Mode de paiement
+        </h3>
+
+        <!-- Option 1 : Stripe (paiement immédiat) -->
+        <label class="flex items-start gap-3 p-3 rounded-xl border-2 ${'border-slate-200'} cursor-pointer" id="optStripe">
+          <input type="radio" name="pm-${p.id}" checked onchange="surlignerOption('${p.id}')" class="mt-1 accent-brand-600">
+          <div>
+            <p class="font-semibold text-sm flex items-center gap-1.5"><i data-lucide="credit-card" class="w-4 h-4 text-brand-600"></i> Payer maintenant — Stripe</p>
+            <p class="text-xs text-slate-500">Carte bancaire, Apple Pay. Paiement 100 % sécurisé (3D Secure).</p>
+          </div>
+        </label>
+
+        <!-- Option 2 : Paiement après facture (clients vérifiés uniquement) -->
+        <label class="flex items-start gap-3 p-3 rounded-xl border-2 border-slate-200 cursor-pointer ${connecte ? '' : 'opacity-60'}" id="optFacture">
+          <input type="radio" name="pm-${p.id}" onchange="surlignerOption('${p.id}')" ${connecte ? '' : 'disabled'} class="mt-1 accent-brand-600">
+          <div>
+            <p class="font-semibold text-sm flex items-center gap-1.5"><i data-lucide="file-text" class="w-4 h-4 text-brand-600"></i> Paiement après facture — 30 jours</p>
+            <p class="text-xs text-slate-500">
+              ${connecte
+                ? 'Réservé à votre compte vérifié : facture émise, payable sous 30 jours.'
+                : 'Réservé aux clients vérifiés / Pro / fidèles. Activez la session démo pour y accéder.'}
+            </p>
+          </div>
+        </label>
+
+        <!-- Option de stockage en entrepôt (uniquement en paiement après facture) -->
+        <label id="blocStockage" class="hidden flex items-start gap-3 bg-amber-50 border border-amber-200 rounded-xl p-3 cursor-pointer">
+          <input type="checkbox" id="stockage-${p.id}" class="mt-1 accent-accent-500">
+          <p class="text-xs text-slate-700">
+            <span class="font-semibold flex items-center gap-1.5"><i data-lucide="warehouse" class="w-3.5 h-3.5"></i> Stockage en entrepôt</span>
+            Produits réservés en entrepôt, facture émise avec échéance à 30 jours, livraison sur demande.
+          </p>
+        </label>
+
+        <button onclick="commanderDirect('${p.id}')" class="w-full bg-accent-500 hover:bg-accent-600 text-white font-bold py-3 rounded-xl transition shadow-md disabled:opacity-50" ${p.stock === 0 ? 'disabled' : ''}>
+          ${connecte ? 'Commander en 1 clic' : 'Se connecter pour commander'}
+        </button>
+        ${!connecte ? '<p class="text-[11px] text-slate-400 text-center">La session de démonstration simule un compte client vérifié.</p>' : ''}
+      </div>
+
+      <!-- Avis clients -->
+      <div class="mt-6">
+        <h3 class="font-bold text-slate-900 text-sm mb-2">Avis clients (${avisProduit.length})</h3>
+        ${avisProduit.map((a) => `
+          <div class="bg-slate-50 rounded-xl p-3 mb-2">
+            <div class="flex items-center gap-2">${etoiles(a.rating)}<span class="font-semibold text-xs text-slate-900">${a.auteur}</span></div>
+            <p class="text-xs text-slate-600 mt-1">${a.comment}</p>
+          </div>`).join('')}
+        <!-- Formulaire d'avis (localStorage) -->
+        <div class="border rounded-xl p-3 mt-3">
+          <p class="text-xs font-semibold text-slate-700 mb-2">Donner mon avis</p>
+          <select id="note-${p.id}" class="border rounded-lg p-2 text-xs mr-2">
+            <option value="5">★★★★★ (5)</option><option value="4">★★★★ (4)</option>
+            <option value="3">★★★ (3)</option><option value="2">★★ (2)</option><option value="1">★ (1)</option>
+          </select>
+          <input id="commentaire-${p.id}" type="text" placeholder="Votre commentaire…"
+                 class="border rounded-lg p-2 text-xs w-[52%] outline-none focus:ring-2 focus:ring-brand-500">
+          <button onclick="publierAvis('${p.id}')" class="mt-2 w-full bg-brand-600 text-white text-xs font-semibold py-2 rounded-lg hover:bg-brand-700 transition">Publier</button>
+        </div>
+      </div>
+    </div>
+  </div>`;
+
+  $('#modalProduit').classList.remove('hidden');
+  document.body.style.overflow = 'hidden';
+  rafraichirIcones();
+}
+
+function fermerFiche() {
+  $('#modalProduit').classList.add('hidden');
+  document.body.style.overflow = '';
+}
+
+// Commentaires statiques associés à chaque produit (démo)
+function aStatique(id) {
+  return {
+    p1: 'Excellente dalle, couleurs fidèles. Livraison rapide.',
+    p2: 'Très bon rapport qualité/prix, un peu lourde en usage prolongé.',
+    p3: 'Confortable et élégant, montage simple.',
+    p4: 'Nuits réparatrices depuis le premier soir.',
+    p5: 'Puissant et silencieux, je recommande.',
+    p6: 'Cuisson homogène, la pyrolyse change la vie.',
+    p7: 'Efficace pour 25 m², un peu bruyant en pleine puissance.',
+    p8: 'Coffret très complet pour bricoler à la maison.',
+  }[id] ?? 'Bon produit, conforme à la description.';
+}
+
+// Surligne l'option de paiement choisie et affiche le bloc stockage si facture
+function surlignerOption(id) {
+  const stripeChoisi = document.querySelector(`input[name="pm-${id}"]:checked`).parentElement.id === 'optStripe';
+  $('#optStripe').className = `flex items-start gap-3 p-3 rounded-xl border-2 cursor-pointer ${stripeChoisi ? 'border-brand-600 bg-brand-50' : 'border-slate-200'}`;
+  $('#optFacture').className = `flex items-start gap-3 p-3 rounded-xl border-2 cursor-pointer ${!stripeChoisi ? 'border-brand-600 bg-brand-50' : 'border-slate-200'} ${connecte ? '' : 'opacity-60'}`;
+  $('#blocStockage').classList.toggle('hidden', stripeChoisi);
+  $('#blocStockage').classList.toggle('flex', !stripeChoisi);
+}
+
+/* ---------- 7. COMMANDES (simulation) ---------- */
+
+// Commande directe depuis la fiche produit (1 article)
+function commanderDirect(id) {
+  if (!connecte) return basculerConnexion();
+  const stockage = document.querySelector(`#stockage-${id}`)?.checked ?? false;
+  const mode = document.querySelector(`input[name="pm-${id}"]:checked`).parentElement.id === 'optStripe' ? 'STRIPE' : 'INVOICE';
+  creerCommande([{ id, quantity: 1 }], mode, stockage);
+  fermerFiche();
+  if (mode === 'STRIPE') notifier('Redirection vers Stripe Checkout… (démo)');
+}
+
+// Commande depuis le panier (tous les articles)
+function ouvrirCommande() {
+  fermerPanier();
+  if (!connecte) {
+    notifier('Activez la session démo pour commander', 'erreur');
+    return basculerConnexion();
+  }
+  // Demande le mode de paiement pour tout le panier
+  const mode = prompt(
+    'Mode de paiement :\n  — Tapez 1 pour Stripe (paiement immédiat)\n  — Tapez 2 pour Paiement après facture (30 jours, clients vérifiés)\n\nStockage en entrepôt : tapez S après le chiffre (ex : 2S)',
+    '1'
+  );
+  if (!mode) return;
+  const modeChoisi = mode.includes('2') ? 'INVOICE' : 'STRIPE';
+  const avecStockage = mode.includes('S') && modeChoisi === 'INVOICE';
+  creerCommande(panier.map((i) => ({ ...i })), modeChoisi, avecStockage);
+}
+
+// Crée la commande : réserve le stock, calcule l'échéance, enregistre
+function creerCommande(lignes, mode, stockage) {
+  // Vérification du stock
+  for (const l of lignes) {
+    const p = produitParId(l.id);
+    if (p.stock < l.quantity) return notifier(`Stock insuffisant pour « ${p.nom} »`, 'erreur');
+  }
+  // Paiement après facture : réservé aux comptes vérifiés
+  if (mode === 'INVOICE' && !connecte) {
+    return notifier('Paiement après facture réservé aux clients vérifiés', 'erreur');
+  }
+
+  const total = lignes.reduce((t, l) => t + produitParId(l.id).prix * l.quantity, 0);
+  const echeance = new Date(Date.now() + 30 * 86400000).toISOString();
+
+  commandes.push({
+    id: 'c' + Date.now(),
+    reference: 'CMD-' + Math.random().toString(36).slice(2, 8).toUpperCase(),
+    items: lignes, total, paymentMethod: mode,
+    status: mode === 'STRIPE' ? 'PAYEE' : (stockage ? 'EN_STOCKAGE' : 'FACTURE_EMISE'),
+    storageRequested: mode === 'INVOICE' && stockage,
+    echeance: mode === 'INVOICE' ? echeance : null,
+    date: new Date().toISOString(),
+  });
+
+  // Réservation du stock
+  for (const l of lignes) {
+    const p = produitParId(l.id);
+    p.stock -= l.quantity;
+  }
+  if (mode === 'STRIPE') panier = []; // panier vidé après paiement
+  ecrire('domorat_panier', panier); ecrire('domorat_commandes', commandes);
+  majCompteur(); dessinerPanier();
+
+  notifier(
+    mode === 'STRIPE'
+      ? 'Paiement Stripe confirmé (démo) — merci !'
+      : stockage
+        ? 'Produits réservés en entrepôt. Facture payable sous 30 jours.'
+        : 'Facture émise — paiement à 30 jours.'
+  );
+  location.hash = '#/compte';
+}
+
+/* ---------- 8. RETOURS ---------- */
+
+// Demande de retour : génère un bon de retour (statut initial "Demandé")
+function demanderRetour(orderId) {
+  const motif = document.querySelector(`#motif-${orderId}`).value.trim();
+  if (!motif) return notifier('Indiquez le motif du retour', 'erreur');
+  retours.push({
+    orderId, motif, status: 'DEMANDE',
+    bon: 'RET-' + Math.random().toString(36).slice(2, 8).toUpperCase(),
+    date: new Date().toISOString(),
+  });
+  ecrire('domorat_retours', retours);
+  notifier('Demande de retour enregistrée — bon de retour généré');
+  vue();
+}
+
+/* ---------- 9. AVIS ---------- */
+
+// Publie un avis (stocké par produit dans le localStorage)
+function publierAvis(id) {
+  const note = parseInt(document.querySelector(`#note-${id}`).value);
+  const commentaire = document.querySelector(`#commentaire-${id}`).value.trim();
+  if (!commentaire) return notifier('Écrivez un commentaire avant de publier', 'erreur');
+  if (!avis[id]) avis[id] = [];
+  avis[id].push({ rating: note, comment: commentaire, date: new Date().toISOString() });
+  ecrire('domorat_avis', avis);
+  notifier('Merci pour votre avis !');
+  ouvrirFiche(id); // rafraîchit la fiche
+}
+
+/* ---------- 10. SESSION DE DÉMONSTRATION ---------- */
+
+// Simule la connexion d'un client vérifié (éligible au paiement après facture)
+function basculerConnexion() {
+  connecte = !connecte;
+  ecrire('domorat_connecte', connecte);
+  majCompte();
+  notifier(connecte ? 'Session démo activée : client vérifié' : 'Déconnexion');
+  if (location.hash === '#/compte' || !location.hash) vue();
+}
+
+function majCompte() {
+  $('#libelleCompte').textContent = connecte ? 'Mon compte' : 'Connexion';
+  $('#btnCompte').classList.toggle('text-brand-600', connecte);
+}
+
+function reinitialiser() {
+  if (!confirm('Effacer toutes les données de démonstration (panier, commandes, retours, avis) ?')) return;
+  ['domorat_panier', 'domorat_commandes', 'domorat_retours', 'domorat_avis'].forEach((c) => localStorage.removeItem(c));
+  panier = []; commandes = []; retours = []; avis = {};
+  majCompteur(); dessinerPanier();
+  notifier('Données réinitialisées');
+  vue();
+}
+
+/* ---------- 11. ROUTEUR + INITIALISATION ---------- */
+
+function vue() {
+  const hash = location.hash || '#/';
+  const [chemin, requete] = hash.slice(1).split('?');
+  const params = new URLSearchParams(requete ?? '');
+
+  if (chemin === '/catalogue')        $('#app').innerHTML = vueCatalogue(params);
+  else if (chemin === '/compte')      $('#app').innerHTML = vueCompte();
+  else                                $('#app').innerHTML = vueAccueil();
+
+  fermerFiche();
+  rafraichirIcones();
+  window.scrollTo(0, 0);
+}
+
+function rechercher(e) {
+  e.preventDefault();
+  location.hash = '#/catalogue?q=' + encodeURIComponent($('#champRecherche').value.trim());
+}
+
+// Navigation par catégories dans l'en-tête
+$('#navCategories').innerHTML = CATEGORIES.map((c) =>
+  `<a href="#/catalogue?categorie=${c.valeur}" class="whitespace-nowrap px-3 py-1.5 rounded-lg text-slate-600 hover:bg-brand-50 hover:text-brand-700 font-medium">${c.label}</a>`
+).join('') + `<a href="#/catalogue" class="whitespace-nowrap px-3 py-1.5 rounded-lg text-brand-600 font-semibold">Tout voir</a>`;
+
+window.addEventListener('hashchange', vue);
+$('#annee').textContent = new Date().getFullYear();
+// Fermeture de la fiche produit avec la touche Échap
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') fermerFiche(); });
+
+majCompteur(); majCompte(); dessinerPanier(); vue();
+</script>
+</body>
+</html>
