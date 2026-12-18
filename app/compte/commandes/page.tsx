@@ -28,12 +28,9 @@ export default async function MesCommandes() {
 
       <div className="space-y-6">
         {commandes.map((cmd) => {
-          // Étape actuelle dans le suivi (mode facture : on part de la facture émise)
-          const idx =
-            cmd.paymentMethod === 'INVOICE'
-              ? ['FACTURE_EMISE', 'EN_STOCKAGE'].includes(cmd.status) ? 1
-              : ETAPES.indexOf(cmd.status as never) === -1 ? 4 : ETAPES.indexOf(cmd.status as never)
-              : Math.max(ETAPES.indexOf(cmd.status as never), 0);
+          // Étape actuelle dans le suivi (toutes les commandes démarrent en attente de paiement)
+          const idxBrut = ETAPES.indexOf(cmd.status as never);
+          const idx = idxBrut === -1 ? 4 : idxBrut;
 
           return (
             <div key={cmd.id} className="bg-white rounded-2xl border p-5">
@@ -62,8 +59,8 @@ export default async function MesCommandes() {
 
               {cmd.storageRequested && (
                 <p className="text-xs text-amber-700 bg-amber-50 border border-amber-200 rounded-lg p-2.5 mb-3 flex items-center gap-1.5">
-                  <Warehouse className="w-4 h-4" /> Produits réservés en entrepôt —
-                  facture payable avant le {cmd.invoiceDueDate?.toLocaleDateString('fr-FR')}.
+                  <Warehouse className="w-4 h-4" /> Produits réservés en entrepôt
+                  {cmd.storageMonths ? ` (${cmd.storageMonths} mois)` : ''} — livraison sur demande.
                 </p>
               )}
 

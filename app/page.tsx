@@ -35,8 +35,9 @@ export default async function Accueil() {
               Tout pour la maison et le bricolage, <span className="text-accent-500">à votre rythme.</span>
             </h1>
             <p className="text-blue-100 text-lg mb-8">
-              Électronique, outillage, literie, gros électroménager… Payez maintenant avec Stripe,
-              ou après facture sous 30 jours si vous êtes un client vérifié.
+              Électronique, outillage, literie, gros électroménager… Payez maintenant avec{' '}
+              <strong>Stripe</strong> ou <strong>PayPal</strong>, ou par <strong>virement après facture</strong>.
+              Réductions automatiques dès 3 articles différents : −5 %, −10 % dès 5, −15 % dès 10, −20 % dès 20.
             </p>
             <div className="flex flex-wrap gap-3">
               <Link

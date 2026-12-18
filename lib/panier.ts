@@ -1,6 +1,7 @@
 // Panier d'achat — store Zustand persisté dans le localStorage
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
+import { remisePourArticlesDistincts } from '@/lib/constants';
 
 export interface PanierItem {
   id: string;          // id du produit
@@ -21,6 +22,12 @@ interface PanierState {
   setOuvert: (ouvert: boolean) => void;
   total: () => number;
   nbArticles: () => number;
+  // --- Réductions volume (calculées sur les articles DIFFÉRENTS) ---
+  nbArticlesDistincts: () => number;
+  sousTotal: () => number;
+  remisePct: () => number;
+  montantRemise: () => number;
+  totalApresRemise: () => number;
 }
 
 export const usePanier = create<PanierState>()(
@@ -52,6 +59,11 @@ export const usePanier = create<PanierState>()(
       setOuvert: (ouvert) => set({ ouvert }),
       total: () => get().items.reduce((t, i) => t + i.prix * i.quantity, 0),
       nbArticles: () => get().items.reduce((t, i) => t + i.quantity, 0),
+      nbArticlesDistincts: () => get().items.length,
+      sousTotal: () => get().total(),
+      remisePct: () => remisePourArticlesDistincts(get().nbArticlesDistincts()),
+      montantRemise: () => (get().sousTotal() * get().remisePct()) / 100,
+      totalApresRemise: () => get().sousTotal() - get().montantRemise(),
     }),
     { name: 'domorat-panier' }
   )

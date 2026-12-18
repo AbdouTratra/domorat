@@ -80,11 +80,10 @@ export default async function FicheProduit({ params }: { params: { slug: string 
               prix: parseFloat(String(produit.prix)), image: produit.images[0] ?? null, stock: produit.stock,
             }} />
 
-            {/* Livrable 3 : choix entre Stripe et Paiement après facture (+ stockage) */}
+            {/* Livrable 3 : choix entre Stripe, PayPal et virement après facture (+ stockage) */}
             <PaymentSelector
               produit={{ id: produit.id, nom: produit.nom, prix: parseFloat(String(produit.prix)), stock: produit.stock }}
               connecte={!!user}
-              eligibleFacture={!!user?.isTrustedForInvoice}
             />
           </div>
         </div>

@@ -41,7 +41,7 @@ export async function utilisateurCourant() {
       where: { id: payload.sub },
       select: {
         id: true, nom: true, email: true, role: true,
-        isTrustedForInvoice: true, adresse: true, ville: true,
+        adresse: true, ville: true,
         codePostal: true, pays: true,
       },
     });

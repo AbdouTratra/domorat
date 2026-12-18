@@ -14,8 +14,6 @@ async function main() {
       nom: 'Client Démo',
       email: 'client@demo.fr',
       password,
-      // Ce client a validé son identité : il peut payer après facture
-      isTrustedForInvoice: true,
       adresse: '12 rue des Lilas',
       ville: 'Lyon',
       codePostal: '69003',

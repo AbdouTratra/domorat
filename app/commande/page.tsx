@@ -21,7 +21,6 @@ export default async function PageCommande() {
           id: p.id, nom: p.nom, prix: parseFloat(String(p.prix)), stock: p.stock,
         }))}
         connecte={true}
-        eligibleFacture={user.isTrustedForInvoice}
         adresse={[user.adresse, user.ville, user.codePostal, user.pays].filter(Boolean).join(', ') || null}
       />
     </div>
