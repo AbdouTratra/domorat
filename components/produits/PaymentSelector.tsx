@@ -102,8 +102,8 @@ export default function PaymentSelector({ produit, connecte }: Props) {
             <FileText className="w-4 h-4 text-brand-600" /> Virement bancaire après facture
           </p>
           <p className="text-xs text-slate-500">
-            Facture envoyée par e-mail avec notre IBAN/BIC et la référence de commande.
-            Vous payez quand vous le souhaitez — expédition dès réception des fonds.
+            Facture envoyée par e-mail avec la référence de commande ; coordonnées bancaires (IBAN/BIC)
+            communiquées sur demande. Vous payez quand vous le souhaitez — expédition dès réception des fonds.
           </p>
         </div>
       </label>

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2000 700" role="img" aria-label="Domorat">
+  <g transform="translate(70,90) scale(5.2)" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <polyline points="10,56 50,18 90,56" stroke="#0284C7" stroke-width="12"/>
+    <path d="M 55.07 54 A 8 8 0 1 1 55.07 62" stroke="#F59E0B" stroke-width="7"/>
+    <line x1="56.4" y1="63.6" x2="34" y2="84" stroke="#F59E0B" stroke-width="7"/>
+  </g>
+  <text x="740" y="350" font-family="Montserrat, Inter, Arial, sans-serif" font-weight="800" font-size="260" fill="#0C4A6E" dominant-baseline="central">Domorat</text>
+</svg>

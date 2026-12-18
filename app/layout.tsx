@@ -12,6 +12,15 @@ export const metadata: Metadata = {
   title: 'Domorat — Tout pour la maison et le bricolage',
   description:
     'Électronique, outillage, décoration, literie, cuisine, électroménager et climatisation. Payez maintenant ou après facture.',
+  icons: {
+    icon: [
+      { url: '/brand/favicon.ico' },
+      { url: '/brand/favicon-64.png', sizes: '64x64', type: 'image/png' },
+      { url: '/brand/favicon-32.png', sizes: '32x32', type: 'image/png' },
+      { url: '/brand/favicon-16.png', sizes: '16x16', type: 'image/png' },
+    ],
+    apple: [{ url: '/brand/favicon-64.png' }],
+  },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

@@ -9,7 +9,7 @@ export const metadata = {
 const QUESTIONS = [
   {
     q: 'Quels sont les moyens de paiement acceptés ?',
-    r: 'Trois options : Stripe (carte bancaire Visa/Mastercard, Apple Pay, Google Pay — 3D Secure), PayPal, ou virement bancaire après facture. Avec le virement, vous recevez une facture par e-mail avec notre IBAN et vous payez quand vous le souhaitez : la commande est préparée dès réception des fonds.',
+    r: 'Trois options : Stripe (carte bancaire Visa/Mastercard, Apple Pay, Google Pay — 3D Secure), PayPal, ou virement bancaire après facture. Avec le virement, vous recevez une facture par e-mail ; nos coordonnées bancaires vous sont communiquées sur demande et vous payez quand vous le souhaitez : la commande est préparée dès réception des fonds.',
   },
   {
     q: 'Comment fonctionnent les réductions automatiques ?',

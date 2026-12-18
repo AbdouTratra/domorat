@@ -209,12 +209,10 @@ const MODES_PAIEMENT = {
   FACTURE: 'Paiement après facture (virement bancaire)',
 };
 
-/* ---------- 3. COORDONNÉES BANCAIRES (démo — IBAN factice) ---------- */
+/* ---------- 3. COORDONNÉES BANCAIRES (jamais affichées : sur demande, incluses dans la facture) ---------- */
 const BANQUE = {
   titulaire: 'DOMORAT SAS',
   banque: 'BNP Paribas — Paris',
-  iban: 'FR76 3000 6000 0112 3456 7890 189',
-  bic: 'BNPAFRPPXXX',
   domiciliation: 'Paris, France',
 };
 
@@ -423,7 +421,7 @@ function envoyerChat() {
     } else if (t.includes('livraison') || t.includes('délai') || t.includes('dom') || t.includes('réunion') || t.includes('martinique') || t.includes('guadeloupe') || t.includes('espagne') || t.includes('europe')) {
       reponse = 'France : 48-72 h. DOM-TOM : 5-12 jours ouvrés. Espagne/Schengen : 3-8 jours ouvrés. Partenaires : Chronopost, Colissimo, DHL, FedEx, GLS, UPS.';
     } else if (t.includes('facture') || t.includes('virement') || t.includes('iban')) {
-      reponse = 'Paiement après facture : remplissez le formulaire dédié, une facture automatique vous est envoyée par e-mail avec IBAN/BIC. Virement sous 30 jours.';
+      reponse = 'Paiement après facture : remplissez le formulaire dédié, une facture automatique vous est envoyée par e-mail. Nos coordonnées bancaires vous sont communiquées sur demande et vous effectuez le virement quand vous le souhaitez.';
     } else if (t.includes('stripe') || t.includes('paypal') || t.includes('carte') || t.includes('cb')) {
       reponse = 'Paiement immédiat 100 % sécurisé : Stripe (CB, Apple Pay, 3D Secure) ou PayPal.';
     } else if (t.includes('alma')) {
@@ -617,7 +615,7 @@ function ouvrirChoixPaiement() {
           <i data-lucide="file-text" class="w-6 h-6 text-amber-600 mt-0.5"></i>
           <div>
             <p class="font-semibold text-slate-900">Paiement après facture (virement bancaire)</p>
-            <p class="text-xs text-slate-500">Remplissez le formulaire dédié. Facture envoyée par e-mail avec IBAN/BIC. Règlement sous 30 jours par virement.</p>
+            <p class="text-xs text-slate-500">Remplissez le formulaire dédié. Facture envoyée par e-mail ; coordonnées bancaires communiquées sur demande. Virement quand vous le souhaitez.</p>
           </div>
         </button>
       </div>
@@ -710,7 +708,7 @@ function ouvrirFormulaireFacture() {
           <ol class="list-decimal list-inside space-y-1">
             <li>Vous validez ce formulaire : une <strong>facture est générée automatiquement</strong> (imprimable en PDF).</li>
             <li>Elle est <strong>envoyée par e-mail</strong> à <span class="font-mono">contact@domorat.com</span> et à votre adresse.</li>
-            <li>Elle contient nos <strong>coordonnées bancaires (IBAN/BIC)</strong> pour le virement.</li>
+            <li>Nos <strong>coordonnées bancaires</strong> vous sont communiquées sur demande pour le virement.</li>
             <li>Vous disposez de <strong>30 jours</strong> pour effectuer le virement hors ligne.</li>
           </ol>
         </div>
@@ -822,9 +820,8 @@ function voirFacture(reference) {
         <dl class="grid grid-cols-1 md:grid-cols-2 gap-1">
           <div><dt class="text-slate-500">Titulaire</dt><dd class="font-mono text-slate-800">${BANQUE.titulaire}</dd></div>
           <div><dt class="text-slate-500">Banque</dt><dd class="font-mono text-slate-800">${BANQUE.banque}</dd></div>
-          <div><dt class="text-slate-500">IBAN</dt><dd class="font-mono text-slate-800">${BANQUE.iban}</dd></div>
-          <div><dt class="text-slate-500">BIC</dt><dd class="font-mono text-slate-800">${BANQUE.bic}</dd></div>
         </dl>
+        <p class="mt-2 text-slate-600">Nos coordonnées bancaires (IBAN/BIC) vous sont communiquées sur demande — elles sont incluses dans la facture envoyée par e-mail.</p>
         <p class="mt-2 text-slate-600">Référence à indiquer lors du virement : <span class="font-mono font-semibold">${f.numero}</span></p>
         <p class="mt-1 text-slate-400">Facture également envoyée par e-mail à ${f.client.email} et contact@domorat.com (simulation).</p>
       </div>
@@ -1099,9 +1096,8 @@ function vueAide() {
           <dl class="grid grid-cols-1 md:grid-cols-2 gap-1">
             <div><dt class="text-slate-500">Titulaire</dt><dd class="font-mono text-slate-800">${BANQUE.titulaire}</dd></div>
             <div><dt class="text-slate-500">Banque</dt><dd class="font-mono text-slate-800">${BANQUE.banque}</dd></div>
-            <div><dt class="text-slate-500">IBAN</dt><dd class="font-mono text-slate-800">${BANQUE.iban}</dd></div>
-            <div><dt class="text-slate-500">BIC</dt><dd class="font-mono text-slate-800">${BANQUE.bic}</dd></div>
           </dl>
+          <p class="mt-2 text-slate-600">Nos coordonnées bancaires (IBAN/BIC) ne sont pas affichées sur le site : elles vous sont communiquées sur demande et sont incluses dans la facture envoyée par e-mail.</p>
         </div>
       </div>
 

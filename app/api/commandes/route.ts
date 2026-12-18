@@ -277,7 +277,8 @@ export async function POST(req: Request) {
       badgeFideliteGagne: true,
       badgeUtilise,
       message:
-        'Commande enregistrée. Votre facture avec nos coordonnées bancaires (IBAN/BIC) vous est envoyée par e-mail. ' +
+        'Commande enregistrée. Votre facture vous est envoyée par e-mail ; nos coordonnées bancaires (IBAN/BIC) ' +
+        'vous sont communiquées sur demande. ' +
         'Effectuez le virement quand vous le souhaitez : la commande sera préparée et expédiée dès réception des fonds' +
         (stockageDemande ? ', puis conservée en entrepôt comme demandé.' : '.') +
         (badgeUtilise

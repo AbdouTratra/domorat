@@ -128,7 +128,7 @@ export default function RecapCommande({ catalogue, connecte, adresse }: Props) {
           <div>
             <p className="font-semibold text-sm flex items-center gap-1.5"><FileText className="w-4 h-4 text-brand-600" /> Virement bancaire après facture</p>
             <p className="text-xs text-slate-500">
-              Facture envoyée par e-mail avec notre IBAN. Vous effectuez le virement quand vous le souhaitez —
+              Facture envoyée par e-mail ; coordonnées bancaires communiquées sur demande. Vous effectuez le virement quand vous le souhaitez —
               la commande part dès réception des fonds.
             </p>
           </div>
