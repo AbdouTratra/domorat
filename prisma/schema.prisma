@@ -185,3 +185,19 @@ model Invoice {
 
   createdAt DateTime      @default(now())
 }
+
+// ---------- ADMIN / FIABILITÉ PAIEMENTS ----------
+
+// Générateur du schéma JSON pour le back-office next-admin.
+// S'exécute à chaque `prisma generate` (postinstall et build).
+generator nextadmin {
+  provider = "node node_modules/@premieroctet/next-admin-generator-prisma/dist/index.js"
+}
+
+// Journal des webhooks Stripe déjà traités : garantit l'idempotence
+// (Stripe peut renvoyer plusieurs fois le même événement).
+model WebhookEvent {
+  id        String   @id // id de l'événement Stripe (evt_...)
+  type      String
+  createdAt DateTime @default(now())
+}

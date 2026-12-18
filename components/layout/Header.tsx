@@ -1,21 +1,57 @@
 'use client';
 
-// En-tête : logo, barre de recherche intelligente, panier et compte
+// En-tête : logo, barre de recherche intelligente (auto-complétion), panier et compte
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Search, ShoppingCart, User, Menu } from 'lucide-react';
 import { usePanier } from '@/lib/panier';
 import { CATEGORIES } from '@/lib/constants';
 
+type Suggestion = { id: string; slug: string; nom: string; marque: string; prix: number; image: string | null };
+
 export default function Header() {
   const router = useRouter();
   const [recherche, setRecherche] = useState('');
+  const [suggestions, setSuggestions] = useState<Suggestion[]>([]);
+  const [suggestionsOuvertes, setSuggestionsOuvertes] = useState(false);
   const [menuMobile, setMenuMobile] = useState(false);
   const { nbArticles, setOuvert } = usePanier();
+  const boiteSuggestions = useRef<HTMLDivElement>(null);
+
+  // Auto-complétion : requête différée (debounce 250 ms) vers /api/recherche/suggestions
+  useEffect(() => {
+    if (recherche.trim().length < 2) {
+      setSuggestions([]);
+      return;
+    }
+    const minuteur = setTimeout(async () => {
+      try {
+        const res = await fetch(`/api/recherche/suggestions?q=${encodeURIComponent(recherche.trim())}`);
+        const data = await res.json();
+        setSuggestions(data.resultats ?? []);
+        setSuggestionsOuvertes(true);
+      } catch {
+        setSuggestions([]);
+      }
+    }, 250);
+    return () => clearTimeout(minuteur);
+  }, [recherche]);
+
+  // Ferme les suggestions au clic en dehors de la boîte
+  useEffect(() => {
+    function cliquerAilleurs(e: MouseEvent) {
+      if (boiteSuggestions.current && !boiteSuggestions.current.contains(e.target as Node)) {
+        setSuggestionsOuvertes(false);
+      }
+    }
+    document.addEventListener('mousedown', cliquerAilleurs);
+    return () => document.removeEventListener('mousedown', cliquerAilleurs);
+  }, []);
 
   function lancerRecherche(e: React.FormEvent) {
     e.preventDefault();
+    setSuggestionsOuvertes(false);
     router.push(`/produits?q=${encodeURIComponent(recherche)}`);
   }
 
@@ -28,18 +64,54 @@ export default function Header() {
           <span className="text-lg font-bold text-slate-900 hidden sm:block">Domorat</span>
         </Link>
 
-        {/* Recherche intelligente (redirige vers le catalogue filtré) */}
-        <form onSubmit={lancerRecherche} className="flex-1 max-w-2xl hidden md:flex">
-          <div className="relative w-full">
-            <Search className="absolute left-3 top-2.5 w-5 h-5 text-slate-400" />
-            <input
-              value={recherche}
-              onChange={(e) => setRecherche(e.target.value)}
-              placeholder="Rechercher un produit, une marque…"
-              className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-300 bg-slate-50 focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none text-sm"
-            />
-          </div>
-        </form>
+        {/* Recherche intelligente avec auto-complétion (Meilisearch ou repli SQL) */}
+        <div ref={boiteSuggestions} className="relative flex-1 max-w-2xl hidden md:block">
+          <form onSubmit={lancerRecherche}>
+            <div className="relative w-full">
+              <Search className="absolute left-3 top-2.5 w-5 h-5 text-slate-400" />
+              <input
+                value={recherche}
+                onChange={(e) => setRecherche(e.target.value)}
+                onFocus={() => suggestions.length > 0 && setSuggestionsOuvertes(true)}
+                onKeyDown={(e) => e.key === 'Escape' && setSuggestionsOuvertes(false)}
+                placeholder="Rechercher un produit, une marque…"
+                className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-300 bg-slate-50 focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none text-sm"
+              />
+            </div>
+          </form>
+          {suggestionsOuvertes && suggestions.length > 0 && (
+            <ul className="absolute left-0 right-0 top-full mt-1 bg-white border border-slate-200 rounded-xl shadow-lg overflow-hidden z-50">
+              {suggestions.map((s) => (
+                <li key={s.id}>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setSuggestionsOuvertes(false);
+                      router.push(`/produits/${s.slug}`);
+                    }}
+                    className="w-full flex items-center gap-3 px-3 py-2.5 hover:bg-brand-50 text-left"
+                  >
+                    {s.image && <img src={s.image} alt="" className="w-9 h-9 rounded-lg object-cover bg-slate-100" />}
+                    <span className="flex-1 min-w-0">
+                      <span className="block text-sm font-medium text-slate-900 truncate">{s.nom}</span>
+                      <span className="block text-xs text-slate-500">{s.marque}</span>
+                    </span>
+                    <span className="text-sm font-semibold text-brand-600">{s.prix.toFixed(2)} €</span>
+                  </button>
+                </li>
+              ))}
+              <li>
+                <button
+                  type="button"
+                  onClick={lancerRecherche}
+                  className="w-full px-3 py-2 text-xs text-brand-600 hover:bg-brand-50 text-left font-semibold"
+                >
+                  Voir tous les résultats pour « {recherche} »
+                </button>
+              </li>
+            </ul>
+          )}
+        </div>
 
         {/* Compte + panier */}
         <div className="flex items-center gap-2 ml-auto">

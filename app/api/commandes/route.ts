@@ -20,6 +20,7 @@ import { prisma } from '@/lib/prisma';
 import { stripe } from '@/lib/stripe';
 import { creerCommandePaypal } from '@/lib/paypal';
 import { utilisateurCourant } from '@/lib/auth';
+import { emailFactureVirement } from '@/lib/email';
 import {
   remisePourArticlesDistincts,
   remisePalierPrixPct,
@@ -265,7 +266,13 @@ export async function POST(req: Request) {
     return NextResponse.json({ urlPaiement: paypal.urlApprobation, commandeId: commande.id }, { status: 201 });
   }
 
-  // ----- 5c. Virement après facture : rien à payer en ligne -----
+  // ----- 5c. Virement après facture : envoi de la facture par e-mail -----
+  // La facture envoyée par e-mail contient les coordonnées bancaires (elles ne sont
+  // jamais affichées sur le site public).
+  if (paymentMethod === PaymentMethod.BANK_TRANSFER) {
+    await emailFactureVirement(user.email, commande);
+  }
+
   return NextResponse.json(
     {
       commandeId: commande.id,
