@@ -50,15 +50,7 @@ export default async function FicheProduit({ params }: { params: { slug: string 
             </p>
           )}
 
-          <p className="text-3xl font-bold text-slate-900 mt-4">
-            {formatPrix(produit.prix)}
-            {produit.prixBarre && (
-              <>
-                <span className="text-base font-normal text-slate-400 line-through ml-3">{formatPrix(produit.prixBarre)}</span>
-                <span className="align-middle bg-red-500 text-white text-xs font-bold px-2.5 py-1 rounded-full ml-2">−35 %</span>
-              </>
-            )}
-          </p>
+          <p className="text-3xl font-bold text-slate-900 mt-4">{formatPrix(produit.prix)}</p>
 
           <p className={`text-sm font-semibold mt-2 ${produit.stock > 0 ? 'text-green-600' : 'text-red-500'}`}>
             {produit.stock > 0 ? `✔ En stock (${produit.stock} disponibles)` : '✖ Rupture de stock'}
