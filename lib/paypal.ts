@@ -99,3 +99,18 @@ export async function capturerCommandePaypal(paypalOrderId: string): Promise<boo
   const data = (await res.json()) as { status: string };
   return data.status === 'COMPLETED';
 }
+
+/** Consulte le statut d'une commande PayPal (CREATED, APPROVED, COMPLETED, VOIDED…). */
+export async function statutCommandePaypal(paypalOrderId: string): Promise<string | null> {
+  try {
+    const jeton = await jetonAcces();
+    const res = await fetch(`${API_BASE}/v2/checkout/orders/${paypalOrderId}`, {
+      headers: { Authorization: `Bearer ${jeton}` },
+    });
+    if (!res.ok) return null;
+    const data = (await res.json()) as { status?: string };
+    return data.status ?? null;
+  } catch {
+    return null;
+  }
+}

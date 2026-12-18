@@ -12,17 +12,21 @@
     "postinstall": "prisma generate"
   },
   "dependencies": {
+    "@premieroctet/next-admin": "^8.4.3",
     "@prisma/client": "^5.19.0",
     "bcryptjs": "^2.4.3",
     "jose": "^5.8.0",
     "lucide-react": "^0.436.0",
+    "meilisearch": "^0.64.2",
     "next": "14.2.7",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
+    "resend": "^6.49.0",
     "stripe": "^16.10.0",
     "zustand": "^4.5.5"
   },
   "devDependencies": {
+    "@premieroctet/next-admin-generator-prisma": "^1.1.0",
     "@types/bcryptjs": "^2.4.6",
     "@types/node": "^20.15.0",
     "@types/react": "^18.3.4",

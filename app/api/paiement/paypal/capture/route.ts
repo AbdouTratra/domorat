@@ -5,6 +5,7 @@ import { NextResponse } from 'next/server';
 import { OrderStatus } from '@prisma/client';
 import { prisma } from '@/lib/prisma';
 import { capturerCommandePaypal } from '@/lib/paypal';
+import { emailPaiementConfirme } from '@/lib/email';
 
 export async function GET(req: Request) {
   const url = new URL(req.url);
@@ -32,6 +33,12 @@ export async function GET(req: Request) {
     where: { id: commande.id },
     data: { status: OrderStatus.PAYEE },
   });
+
+  const confirmee = await prisma.order.findUnique({
+    where: { id: commande.id },
+    include: { items: { include: { product: true } }, user: true },
+  });
+  if (confirmee) await emailPaiementConfirme(confirmee.user.email, confirmee);
 
   return NextResponse.redirect(new URL('/compte/commandes?paiement=ok', req.url));
 }
