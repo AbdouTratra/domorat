@@ -81,6 +81,15 @@ export default function Header() {
               {c.label}
             </Link>
           ))}
+          <Link href="/marques" className="whitespace-nowrap px-3 py-1.5 rounded-lg text-brand-600 hover:bg-brand-50 font-semibold">
+            Nos marques
+          </Link>
+          <Link href="/faq" className="whitespace-nowrap px-3 py-1.5 rounded-lg text-slate-600 hover:bg-brand-50 hover:text-brand-700 font-medium">
+            Aide / FAQ
+          </Link>
+          <Link href="/contact" className="whitespace-nowrap px-3 py-1.5 rounded-lg text-slate-600 hover:bg-brand-50 hover:text-brand-700 font-medium">
+            Contact
+          </Link>
         </div>
       </nav>
     </header>

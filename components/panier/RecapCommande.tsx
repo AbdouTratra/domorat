@@ -7,8 +7,8 @@ import { useRouter } from 'next/navigation';
 import { CreditCard, Wallet, FileText, Warehouse, Trash2 } from 'lucide-react';
 import { usePanier } from '@/lib/panier';
 import {
-  formatPrix, palierSuivant, fraisStockage, DUREES_STOCKAGE,
-  PRIX_STOCKAGE_EUR_M3_MOIS, VOLUME_MOYEN_M3_PAR_ARTICLE, SEUIL_GRAND_PANIER_EUR,
+  formatPrix, palierSuivant, palierPrixSuivant, fraisStockage, DUREES_STOCKAGE,
+  PRIX_STOCKAGE_EUR_M3_MOIS, VOLUME_MOYEN_M3_PAR_ARTICLE,
 } from '@/lib/constants';
 
 type ModePaiement = 'STRIPE' | 'PAYPAL' | 'BANK_TRANSFER';
@@ -21,7 +21,7 @@ interface Props {
 
 export default function RecapCommande({ catalogue, connecte, adresse }: Props) {
   const router = useRouter();
-  const { items, retirer, vider, nbArticles, sousTotal, remisePct, montantRemise, totalApresRemise, remiseGrandPanierPct, montantRemiseGrandPanier, totalFinal } = usePanier();
+  const { items, retirer, vider, nbArticles, sousTotal, remisePct, montantRemise, totalApresRemise, remisePalierPrixPct, montantRemisePalierPrix, totalFinal } = usePanier();
   const [mode, setMode] = useState<ModePaiement>('STRIPE');
   const [stockage, setStockage] = useState(false);
   const [moisStockage, setMoisStockage] = useState<number>(1);
@@ -29,11 +29,11 @@ export default function RecapCommande({ catalogue, connecte, adresse }: Props) {
   const [message, setMessage] = useState<{ type: 'erreur' | 'succes'; texte: string } | null>(null);
 
   const remise = remisePct();
-  const pctGrandPanier = remiseGrandPanierPct();
+  const pctPalierPrix = remisePalierPrixPct();
   const frais = stockage ? fraisStockage(nbArticles(), moisStockage) : 0;
   const totalFinalCommande = totalFinal() + frais;
   const prochain = palierSuivant(items.length);
-  const manquantsGrandPanier = Math.max(0, SEUIL_GRAND_PANIER_EUR - totalApresRemise());
+  const prochainPrix = palierPrixSuivant(totalApresRemise());
 
   async function commander() {
     setChargement(true);
@@ -178,15 +178,15 @@ export default function RecapCommande({ catalogue, connecte, adresse }: Props) {
               <span>−{formatPrix(montantRemise())}</span>
             </div>
           )}
-          {pctGrandPanier > 0 && (
+          {pctPalierPrix > 0 && (
             <div className="flex justify-between text-green-600 font-semibold">
-              <span>Grand panier −{pctGrandPanier} % (dès 999 €)</span>
-              <span>−{formatPrix(montantRemiseGrandPanier())}</span>
+              <span>Réduction montant −{pctPalierPrix} % (dès {pctPalierPrix === 20 ? '999 €' : '200 €'})</span>
+              <span>−{formatPrix(montantRemisePalierPrix())}</span>
             </div>
           )}
-          {pctGrandPanier === 0 && manquantsGrandPanier > 0 && (
+          {pctPalierPrix === 0 && prochainPrix && (
             <p className="text-xs text-amber-700">
-              Plus que <strong>{formatPrix(manquantsGrandPanier)}</strong> pour bénéficier de −20 % (dès 999 €, livraison incluse) !
+              Plus que <strong>{formatPrix(prochainPrix.manquants)}</strong> pour bénéficier de −{prochainPrix.pct} % !
             </p>
           )}
           {prochain && (
