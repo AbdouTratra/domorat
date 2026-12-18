@@ -24,6 +24,12 @@ export default async function Accueil() {
 
   return (
     <div>
+      {/* ---------- BANDEAU RÉDUCTION GRAND PANIER + FIDÉLITÉ ---------- */}
+      <div className="bg-accent-500 text-white text-center py-2.5 px-4 text-sm font-semibold">
+        🛒 −20 % sur toute commande de plus de 999 € (frais de livraison inclus) · 🏅 1 badge de fidélité par
+        commande = −5 % sur un futur achat
+      </div>
+
       {/* ---------- HERO ---------- */}
       <section className="bg-gradient-to-br from-brand-900 via-brand-700 to-brand-500 text-white">
         <div className="max-w-7xl mx-auto px-4 py-16 lg:py-24">

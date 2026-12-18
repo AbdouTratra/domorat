@@ -43,6 +43,7 @@ export async function utilisateurCourant() {
         id: true, nom: true, email: true, role: true,
         adresse: true, ville: true,
         codePostal: true, pays: true,
+        badgesFidelite: true,
       },
     });
   } catch {

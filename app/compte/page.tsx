@@ -1,7 +1,7 @@
 // Espace client : tableau de bord (commandes, factures en attente, retours)
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
-import { Package, FileText, RotateCcw } from 'lucide-react';
+import { Package, FileText, RotateCcw, Award } from 'lucide-react';
 import { prisma } from '@/lib/prisma';
 import { utilisateurCourant } from '@/lib/auth';
 import { formatPrix, STATUTS_COMMANDE, STATUTS_RETOUR } from '@/lib/constants';
@@ -32,6 +32,20 @@ export default async function EspaceClient() {
         <div>
           <h1 className="text-2xl font-bold text-slate-900">Bonjour, {user.nom} 👋</h1>
           <p className="text-slate-500 text-sm">Votre espace client Domorat.</p>
+        </div>
+        {/* Badge de fidélité : −5 % sur une future commande, 1 badge gagné par commande */}
+        <div className="flex items-center gap-3 bg-amber-50 border border-amber-200 rounded-xl px-4 py-2.5">
+          <Award className="w-6 h-6 text-amber-600" />
+          <div>
+            <p className="font-semibold text-sm text-slate-900">
+              {user.badgesFidelite} badge{user.badgesFidelite > 1 ? 's' : ''} de fidélité
+            </p>
+            <p className="text-xs text-slate-500">
+              {user.badgesFidelite > 0
+                ? '−5 % appliqués automatiquement sur votre prochaine commande.'
+                : 'Passez une commande pour gagner un badge : −5 % sur un futur achat.'}
+            </p>
+          </div>
         </div>
       </div>
 

@@ -22,6 +22,8 @@ import { creerCommandePaypal } from '@/lib/paypal';
 import { utilisateurCourant } from '@/lib/auth';
 import {
   remisePourArticlesDistincts,
+  remiseGrandPanierPct,
+  REMISE_FIDELITE_PCT,
   fraisStockage,
   coordonneesBancaires,
 } from '@/lib/constants';
@@ -88,7 +90,19 @@ export async function POST(req: Request) {
 
   // ----- 2. Réduction volume (articles DIFFÉRENTS = nombre de lignes) -----
   const remisePct = remisePourArticlesDistincts(items.length);
-  const remiseMontant = sousTotal.mul(remisePct).div(100);
+  let remiseMontant = sousTotal.mul(remisePct).div(100);
+
+  // ----- 2b. Réduction grand panier : −20 % dès 999 € (livraison incluse) -----
+  const totalApresVolume = sousTotal.sub(remiseMontant);
+  const pctGrandPanier = remiseGrandPanierPct(parseFloat(String(totalApresVolume)));
+
+  // ----- 2c. Fidélité : 1 badge consommé = −5 %, 1 badge gagné par commande -----
+  const badgeUtilise = user.badgesFidelite > 0;
+  const pctFidelite = badgeUtilise ? REMISE_FIDELITE_PCT : 0;
+
+  // Réduction totale (volume + grand panier + fidélité), recalculée sur le sous-total
+  const remisePctTotale = remisePct + pctGrandPanier + pctFidelite;
+  remiseMontant = sousTotal.mul(remisePctTotale).div(100);
 
   // ----- 3. Frais de stockage en entrepôt (€/mois par m³) -----
   const frais = stockageDemande && moisStockage ? fraisStockage(nbArticlesTotal, moisStockage) : 0;
@@ -106,6 +120,12 @@ export async function POST(req: Request) {
   // Statut initial : EN_ATTENTE_PAIEMENT pour Stripe/PayPal (session ouverte) et pour
   // BANK_TRANSFER (facture envoyée, virement pas encore reçu). Pas d'échéance imposée.
   const commande = await prisma.$transaction(async (tx) => {
+    // Fidélité : le badge consommé est décrémenté, un nouveau badge est gagné
+    await tx.user.update({
+      where: { id: user.id },
+      data: { badgesFidelite: { increment: badgeUtilise ? 0 : 1 } },
+    });
+
     const cmd = await tx.order.create({
       data: {
         userId: user.id,
@@ -158,6 +178,15 @@ export async function POST(req: Request) {
         data: { stock: { decrement: ligne.quantity } },
       });
     }
+
+    // Consommation du badge de fidélité (−5 % appliqué sur cette commande)
+    if (badgeUtilise) {
+      await tx.user.update({
+        where: { id: user.id },
+        data: { badgesFidelite: { decrement: 1 } },
+      });
+    }
+
     return cmd;
   });
 
@@ -187,14 +216,15 @@ export async function POST(req: Request) {
       });
     }
 
-    // La réduction volume est appliquée via un coupon Stripe à usage unique
+    // La réduction totale (volume + grand panier + fidélité) est appliquée
+    // via un coupon Stripe à usage unique
     let discounts: { coupon: string }[] | undefined;
-    if (remisePct > 0) {
+    if (remisePctTotale > 0) {
       const coupon = await stripe.coupons.create({
         amount_off: Math.round(parseFloat(String(remiseMontant)) * 100),
         currency: 'eur',
         duration: 'once',
-        name: `Réduction volume −${remisePct} %`,
+        name: `Réduction −${remisePctTotale} %`,
       });
       discounts = [{ coupon: coupon.id }];
     }
@@ -242,12 +272,17 @@ export async function POST(req: Request) {
       reference: commande.reference,
       status: commande.status,
       total: parseFloat(String(total)),
-      remisePct,
+      remisePct: remisePctTotale,
       fraisStockage: frais,
+      badgeFideliteGagne: true,
+      badgeUtilise,
       message:
         'Commande enregistrée. Votre facture avec nos coordonnées bancaires (IBAN/BIC) vous est envoyée par e-mail. ' +
         'Effectuez le virement quand vous le souhaitez : la commande sera préparée et expédiée dès réception des fonds' +
-        (stockageDemande ? ', puis conservée en entrepôt comme demandé.' : '.'),
+        (stockageDemande ? ', puis conservée en entrepôt comme demandé.' : '.') +
+        (badgeUtilise
+          ? ' Votre badge de fidélité a été utilisé (−5 %) : un nouveau badge vous est offert pour votre prochaine commande.'
+          : ' Un badge de fidélité vous a été offert : −5 % sur une future commande.'),
     },
     { status: 201 }
   );

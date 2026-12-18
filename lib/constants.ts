@@ -65,6 +65,20 @@ export function palierSuivant(nbArticlesDistincts: number): { pct: number; manqu
   return { pct: prochain.pct, manquants: prochain.min - nbArticlesDistincts };
 }
 
+/* ---------- RÉDUCTION GRAND PANIER ----------
+   −20 % dès 999 € d'achat, frais de livraison inclus dans le seuil. */
+export const SEUIL_GRAND_PANIER_EUR = 999;
+export const REMISE_GRAND_PANIER_PCT = 20;
+
+/** Pourcentage de réduction grand panier pour un total (livraison incluse) donné */
+export function remiseGrandPanierPct(totalApresRemises: number): number {
+  return totalApresRemises >= SEUIL_GRAND_PANIER_EUR ? REMISE_GRAND_PANIER_PCT : 0;
+}
+
+/* ---------- FIDÉLITÉ ----------
+   1 badge gagné par commande passée ; 1 badge consommé = −5 % sur la commande. */
+export const REMISE_FIDELITE_PCT = 5;
+
 /* ---------- STOCKAGE EN ENTREPÔT ---------- */
 
 /** Prix du stockage : 12 € par m³ et par mois */

@@ -48,6 +48,11 @@
   🎄 À partir du 18/12/2026 12h, pour toute nouvelle commande, nous serons en mesure de garantir une livraison avant Noël.
 </div>
 
+<!-- Bandeau réduction grand panier + fidélité -->
+<div class="bg-brand-600 text-white text-center py-2 px-4 text-sm font-semibold">
+  🛒 −20 % sur toute commande de plus de 999 €, frais de livraison inclus · 🏅 1 badge de fidélité par commande = −5 % sur un futur achat
+</div>
+
 <header class="sticky top-0 z-40 bg-white shadow-sm border-b border-slate-200">
   <div class="max-w-7xl mx-auto px-4 flex items-center gap-4 h-16">
     <a href="#/" class="flex items-center gap-2 shrink-0">
@@ -423,8 +428,10 @@ function envoyerChat() {
       reponse = 'Paiement immédiat 100 % sécurisé : Stripe (CB, Apple Pay, 3D Secure) ou PayPal.';
     } else if (t.includes('alma')) {
       reponse = 'Alma : paiement en 2x/3x/4x sans frais dès 50 €, 10x/24x dès 100 €, ou différé à 30 jours.';
+    } else if (t.includes('999') || t.includes('fidelite') || t.includes('fidélité') || t.includes('badge')) {
+      reponse = 'Grand panier : −20 % dès 999 € d\u2019achat, frais de livraison inclus. Fidélité : 1 badge par commande, 1 badge = −5 % sur une future commande.';
     } else if (t.includes('remise') || t.includes('réduction')) {
-      reponse = 'Réduction volume automatique : 5 % dès 3 articles, 10 % dès 5, 15 % dès 10, 20 % dès 20.';
+      reponse = 'Réduction volume automatique : 5 % dès 3 articles, 10 % dès 5, 15 % dès 10, 20 % dès 20. Et −20 % supplémentaires dès 999 € (livraison incluse) !';
     } else if (t.includes('panne')) {
       reponse = 'Formulaire de signalement : page « Signaler une panne ». Réponse sous 24 h ouvrées.';
     } else if (t.includes('whatsapp') || t.includes('appel') || t.includes('sms') || t.includes('contact')) {
@@ -443,7 +450,20 @@ function remisePanier() {
   const pct = remisePourQuantite(nbArticles());
   return sousTotalPanier() * pct / 100;
 }
-function totalPanier() { return sousTotalPanier() - remisePanier(); }
+// Réduction grand panier : −20 % dès 999 € (frais de livraison inclus dans le seuil)
+const REMISE_GRAND_PANIER = { seuil: 999, pct: 20 };
+const REMISE_FIDELITE_PCT = 5;
+function badgesFidelite() { return lire('domorat_badges', 0); }
+function remiseGrandPanierPct() {
+  return totalApresVolume() >= REMISE_GRAND_PANIER.seuil ? REMISE_GRAND_PANIER.pct : 0;
+}
+function remiseFidelitePct() { return badgesFidelite() > 0 ? REMISE_FIDELITE_PCT : 0; }
+function totalApresVolume() { return sousTotalPanier() - remisePanier(); }
+function remiseTotalePanier() {
+  const pctTotal = remisePourQuantite(nbArticles()) + remiseGrandPanierPct() + remiseFidelitePct();
+  return sousTotalPanier() * pctTotal / 100;
+}
+function totalPanier() { return sousTotalPanier() - remiseTotalePanier(); }
 
 function majCompteur() {
   const c = $('#compteurPanier');
@@ -529,6 +549,15 @@ function dessinerPanier() {
       <div class="flex justify-between text-sm text-green-600 font-semibold">
         <span>Réduction volume −${pct} %</span><span>−${eur(remise)}</span>
       </div>` : ''}
+    ${remiseGrandPanierPct() > 0 ? `
+      <div class="flex justify-between text-sm text-green-600 font-semibold">
+        <span>Grand panier −${remiseGrandPanierPct()} % (dès 999 €)</span><span>−${eur(totalApresVolume() * remiseGrandPanierPct() / 100)}</span>
+      </div>` : totalApresVolume() < REMISE_GRAND_PANIER.seuil ? `
+      <p class="text-xs text-amber-700 bg-amber-50 border border-amber-200 rounded-lg px-3 py-2">Plus que <strong>${eur(REMISE_GRAND_PANIER.seuil - totalApresVolume())}</strong> pour bénéficier de <strong>−20 %</strong> (dès 999 €, livraison incluse) !</p>` : ''}
+    ${remiseFidelitePct() > 0 ? `
+      <div class="flex justify-between text-sm text-green-600 font-semibold">
+        <span>🏅 Badge fidélité −${remiseFidelitePct()} %</span><span>−${eur(sousTotalPanier() * remiseFidelitePct() / 100)}</span>
+      </div>` : ''}
     <div class="flex justify-between font-bold text-lg">
       <span>Total</span><span class="text-brand-600">${eur(totalPanier())}</span>
     </div>
@@ -554,6 +583,8 @@ function ouvrirChoixPaiement() {
       <div class="bg-slate-50 rounded-xl border p-4 mb-4 text-sm">
         <div class="flex justify-between"><span>${nbArticles()} article(s)</span><span>${eur(sousTotalPanier())}</span></div>
         ${remisePourQuantite(nbArticles()) > 0 ? `<div class="flex justify-between text-green-600 font-semibold"><span>Réduction volume −${remisePourQuantite(nbArticles())} %</span><span>−${eur(remisePanier())}</span></div>` : ''}
+        ${remiseGrandPanierPct() > 0 ? `<div class="flex justify-between text-green-600 font-semibold"><span>Grand panier −${remiseGrandPanierPct()} % (dès 999 €)</span><span>−${eur(totalApresVolume() * remiseGrandPanierPct() / 100)}</span></div>` : ''}
+        ${remiseFidelitePct() > 0 ? `<div class="flex justify-between text-green-600 font-semibold"><span>🏅 Badge fidélité −${remiseFidelitePct()} %</span><span>−${eur(sousTotalPanier() * remiseFidelitePct() / 100)}</span></div>` : ''}
         <div class="flex justify-between font-bold text-lg mt-1 pt-2 border-t"><span>Total</span><span class="text-brand-600">${eur(totalPanier())}</span></div>
       </div>
 
@@ -661,6 +692,8 @@ function ouvrirFormulaireFacture() {
         <div class="bg-slate-50 rounded-xl border p-4 text-sm">
           <div class="flex justify-between"><span>${nbArticles()} article(s)</span><span>${eur(sousTotalPanier())}</span></div>
           ${remisePourQuantite(nbArticles()) > 0 ? `<div class="flex justify-between text-green-600 font-semibold"><span>Réduction volume −${remisePourQuantite(nbArticles())} %</span><span>−${eur(remisePanier())}</span></div>` : ''}
+          ${remiseGrandPanierPct() > 0 ? `<div class="flex justify-between text-green-600 font-semibold"><span>Grand panier −${remiseGrandPanierPct()} % (dès 999 €)</span><span>−${eur(totalApresVolume() * remiseGrandPanierPct() / 100)}</span></div>` : ''}
+          ${remiseFidelitePct() > 0 ? `<div class="flex justify-between text-green-600 font-semibold"><span>🏅 Badge fidélité −${remiseFidelitePct()} %</span><span>−${eur(sousTotalPanier() * remiseFidelitePct() / 100)}</span></div>` : ''}
           <div class="flex justify-between font-bold text-lg mt-1 pt-2 border-t"><span>Total à régler</span><span class="text-brand-600">${eur(totalPanier())}</span></div>
         </div>
 
@@ -771,7 +804,7 @@ function voirFacture(reference) {
       <div class="flex justify-end mt-4">
         <div class="w-64 text-sm space-y-1">
           <div class="flex justify-between"><span class="text-slate-500">Sous-total</span><span>${eur(cmd.sousTotal)}</span></div>
-          ${cmd.remise ? `<div class="flex justify-between text-green-600 font-semibold"><span>Réduction volume −${cmd.remise.pct} %</span><span>−${eur(cmd.remise.montant)}</span></div>` : ''}
+          ${cmd.remise ? `<div class="flex justify-between text-green-600 font-semibold"><span>Réduction −${cmd.remise.pct} %${cmd.remise.grandPanier ? ' (dont grand panier −' + cmd.remise.grandPanier + ' %' + (cmd.remise.fidelite ? ', fidélité −' + cmd.remise.fidelite + ' %' : '') + ')' : ''}</span><span>−${eur(cmd.remise.montant)}</span></div>` : ''}
           <div class="flex justify-between font-bold text-lg border-t pt-2"><span>Total à régler</span><span class="text-brand-700">${eur(cmd.total)}</span></div>
         </div>
       </div>
@@ -880,6 +913,16 @@ function vueAccueil() {
           </div>`).join('')}
       </div>
       <p class="text-xs text-slate-500 mt-3 text-center">La réduction est calculée automatiquement dans le panier.</p>
+      <div class="mt-6 bg-gradient-to-r from-accent-500 to-accent-600 text-white rounded-2xl p-5 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <p class="font-bold text-lg">🛒 −20 % dès 999 € d'achat</p>
+          <p class="text-xs opacity-90">Frais de livraison inclus dans le calcul du seuil. Cumulable avec les réductions volume.</p>
+        </div>
+        <div class="text-right">
+          <p class="font-bold text-lg">🏅 Badge fidélité</p>
+          <p class="text-xs opacity-90">1 badge par commande = −5 % sur un futur achat.</p>
+        </div>
+      </div>
     </section>
 
     <section class="max-w-7xl mx-auto px-4 pb-8">
@@ -1172,8 +1215,19 @@ function envoyerPanne(e) {
 function vueCompte() {
   return `
   <div class="max-w-5xl mx-auto px-4 py-10 vue">
-    <h1 class="text-2xl font-bold text-slate-900 mb-2">Mon espace client</h1>
-    <p class="text-slate-500 text-sm mb-8">Historique des commandes, factures et retours.</p>
+    <div class="flex flex-wrap items-center justify-between gap-4 mb-2">
+      <div>
+        <h1 class="text-2xl font-bold text-slate-900">Mon espace client</h1>
+        <p class="text-slate-500 text-sm">Historique des commandes, factures et retours.</p>
+      </div>
+      <div class="flex items-center gap-3 bg-amber-50 border border-amber-200 rounded-xl px-4 py-2.5">
+        <i data-lucide="award" class="w-6 h-6 text-amber-600"></i>
+        <div>
+          <p class="font-semibold text-sm text-slate-900">${badgesFidelite()} badge${badgesFidelite() > 1 ? 's' : ''} de fidélité</p>
+          <p class="text-xs text-slate-500">${badgesFidelite() > 0 ? '−5 % appliqués automatiquement sur votre prochaine commande.' : 'Passez une commande pour gagner un badge : −5 % sur un futur achat.'}</p>
+        </div>
+      </div>
+    </div>
 
     <h2 class="text-lg font-bold text-slate-900 mb-4">Commandes</h2>
     ${commandes.length === 0 ? '<p class="text-slate-500 text-sm mb-8">Aucune commande pour le moment.</p>' : `
@@ -1192,7 +1246,7 @@ function vueCompte() {
               <span class="text-xs font-semibold px-3 py-1.5 rounded-full ${cmd.status === 'FACTURE_EMISE' ? 'bg-amber-100 text-amber-800' : 'bg-brand-50 text-brand-700'}">${STATUTS_COMMANDE[cmd.status]}</span>
               <p class="font-bold text-brand-600">${eur(cmd.total)}</p>
             </div>
-            ${cmd.remise ? `<p class="text-xs text-green-600 mb-2">Réduction volume −${cmd.remise.pct} % : −${eur(cmd.remise.montant)}</p>` : ''}
+            ${cmd.remise ? `<p class="text-xs text-green-600 mb-2">Réduction −${cmd.remise.pct} % : −${eur(cmd.remise.montant)}${cmd.remise.grandPanier ? ' (grand panier −' + cmd.remise.grandPanier + ' %' + (cmd.remise.fidelite ? ', fidélité −' + cmd.remise.fidelite + ' %' : '') + ')' : ''}</p>` : ''}
             <p class="text-xs text-slate-500 mb-3 flex items-center gap-1.5">
               <i data-lucide="credit-card" class="w-3.5 h-3.5"></i>
               Paiement : <span class="font-semibold text-slate-700">${MODES_PAIEMENT[cmd.paymentMethod] || cmd.paymentMethod}</span>
@@ -1337,7 +1391,14 @@ function creerCommande(lignes, mode, infosFacture) {
   const nb = lignes.reduce((t, l) => t + l.quantity, 0);
   const sousTotal = lignes.reduce((t, l) => t + produitParId(l.id).prix * l.quantity, 0);
   const pct = remisePourQuantite(nb);
-  const remiseMontant = sousTotal * pct / 100;
+  const totalApresVolume = sousTotal - sousTotal * pct / 100;
+  // Réduction grand panier : −20 % dès 999 € (frais de livraison inclus)
+  const pctGrandPanier = totalApresVolume >= REMISE_GRAND_PANIER.seuil ? REMISE_GRAND_PANIER.pct : 0;
+  // Fidélité : 1 badge consommé = −5 %, 1 badge gagné par commande
+  const badgeUtilise = badgesFidelite() > 0;
+  const pctFidelite = badgeUtilise ? REMISE_FIDELITE_PCT : 0;
+  const pctTotal = pct + pctGrandPanier + pctFidelite;
+  const remiseMontant = sousTotal * pctTotal / 100;
   const total = sousTotal - remiseMontant;
 
   const commande = {
@@ -1345,12 +1406,15 @@ function creerCommande(lignes, mode, infosFacture) {
     reference: 'CMD-' + Math.random().toString(36).slice(2, 8).toUpperCase(),
     items: lignes,
     sousTotal,
-    remise: pct > 0 ? { pct, montant: remiseMontant } : null,
+    remise: pctTotal > 0 ? { pct: pctTotal, montant: remiseMontant, grandPanier: pctGrandPanier, fidelite: pctFidelite } : null,
     total,
     paymentMethod: mode,
     status: mode === 'FACTURE' ? 'FACTURE_EMISE' : 'PAYEE',
     date: new Date().toISOString(),
   };
+
+  // Fidélité : le badge consommé est retiré, un nouveau badge est gagné
+  ecrire('domorat_badges', badgesFidelite() - (badgeUtilise ? 1 : 0) + 1);
 
   // Facture : numéro, émission, échéance 30 jours, client
   if (mode === 'FACTURE' && infosFacture) {
@@ -1375,11 +1439,14 @@ function creerCommande(lignes, mode, infosFacture) {
 
   if (mode === 'FACTURE' && commande.facture) {
     notifier(`Facture ${commande.facture.numero} générée et envoyée à ${infosFacture.email} + contact@domorat.com`);
-    setTimeout(() => notifier('Retrouvez et imprimez votre facture dans Mon compte'), 2200);
+    setTimeout(() => notifier(badgeUtilise ? 'Badge fidélité utilisé (−5 %) : un nouveau badge vous est offert !' : '🏅 Badge de fidélité gagné : −5 % sur une future commande !'), 2200);
+    setTimeout(() => notifier('Retrouvez et imprimez votre facture dans Mon compte'), 4400);
   } else if (mode === 'STRIPE') {
     notifier('Paiement Stripe confirmé (démo) — merci !');
+    setTimeout(() => notifier(badgeUtilise ? 'Badge fidélité utilisé (−5 %) : un nouveau badge vous est offert !' : '🏅 Badge de fidélité gagné : −5 % sur une future commande !'), 2200);
   } else {
     notifier('Paiement PayPal confirmé (démo) — merci !');
+    setTimeout(() => notifier(badgeUtilise ? 'Badge fidélité utilisé (−5 %) : un nouveau badge vous est offert !' : '🏅 Badge de fidélité gagné : −5 % sur une future commande !'), 2200);
   }
 
   location.hash = '#/compte';
@@ -1414,7 +1481,7 @@ function publierAvis(id) {
 /* ---------- 21. RÉINITIALISATION ---------- */
 function reinitialiser() {
   if (!confirm('Effacer toutes les données de démonstration ?')) return;
-  ['domorat_panier', 'domorat_commandes', 'domorat_retours', 'domorat_avis', 'domorat_stock'].forEach((c) => localStorage.removeItem(c));
+  ['domorat_panier', 'domorat_commandes', 'domorat_retours', 'domorat_avis', 'domorat_stock', 'domorat_badges'].forEach((c) => localStorage.removeItem(c));
   panier = []; commandes = []; retours = []; avis = {}; stocks = {};
   majCompteur(); dessinerPanier();
   notifier('Données réinitialisées');
