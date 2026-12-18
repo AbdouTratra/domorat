@@ -1,4 +1,4 @@
-// Constantes et utilitaires partagés
+// Constantes et utilitaires partagés (client + serveur)
 import { Categorie } from '@prisma/client';
 
 /** Libellés et icônes des catégories (affichage) */
@@ -23,7 +23,6 @@ export const STATUTS_RETOUR = {
 export const STATUTS_COMMANDE = {
   EN_ATTENTE_PAIEMENT: 'En attente de paiement',
   PAYEE: 'Payée',
-  FACTURE_EMISE: 'Facture émise',
   EN_PREPARATION: 'En préparation',
   EN_STOCKAGE: 'En stockage',
   EXPEDIEE: 'Expédiée',
@@ -31,14 +30,72 @@ export const STATUTS_COMMANDE = {
   ANNULEE: 'Annulée',
 } as const;
 
-/** Formate un prix en euros */
-export function formatPrix(prix: number | string): string {
-  return new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'EUR' }).format(
-    typeof prix === 'string' ? parseFloat(prix) : prix
-  );
+/** Libellés des modes de paiement */
+export const LIBELLES_PAIEMENT = {
+  STRIPE: 'Stripe (carte bancaire, Apple Pay, Google Pay)',
+  PAYPAL: 'PayPal',
+  BANK_TRANSFER: 'Virement bancaire après facture',
+} as const;
+
+/* ---------- RÉDUCTIONS VOLUME AUTOMATIQUES ----------
+   Paliers basés sur le nombre d'articles DIFFÉRENTS du panier :
+   3 produits différents → −5 %, 5 → −10 %, 10 → −15 %, 20 → −20 %. */
+export const REMISES_PALIERS = [
+  { min: 20, pct: 20 },
+  { min: 10, pct: 15 },
+  { min: 5, pct: 10 },
+  { min: 3, pct: 5 },
+] as const;
+
+/** Pourcentage de réduction pour un nombre d'articles différents donné */
+export function remisePourArticlesDistincts(nbArticlesDistincts: number): number {
+  for (const palier of REMISES_PALIERS) {
+    if (nbArticlesDistincts >= palier.min) return palier.pct;
+  }
+  return 0;
 }
 
-/** Date de facture : +30 jours (paiement après facture) */
-export function dateEcheanceFacture(jours = 30): Date {
-  return new Date(Date.now() + jours * 24 * 60 * 60 * 1000);
+/** Prochain palier atteignable : { pct, manquants } ou null si le maximum est atteint */
+export function palierSuivant(nbArticlesDistincts: number): { pct: number; manquants: number } | null {
+  const prochains = [...REMISES_PALIERS].reverse().filter((p) => nbArticlesDistincts < p.min);
+  if (prochains.length === 0) return null;
+  const prochain = prochains[0];
+  return { pct: prochain.pct, manquants: prochain.min - nbArticlesDistincts };
+}
+
+/* ---------- STOCKAGE EN ENTREPÔT ---------- */
+
+/** Prix du stockage : 12 € par m³ et par mois */
+export const PRIX_STOCKAGE_EUR_M3_MOIS = 12;
+
+/** Durées de stockage proposées (en mois) */
+export const DUREES_STOCKAGE = [1, 3, 6, 12] as const;
+
+/** Volume estimé d'un article (en m³) — valeur moyenne pour le calcul des frais */
+export const VOLUME_MOYEN_M3_PAR_ARTICLE = 0.1;
+
+/**
+ * Frais de stockage estimés :
+ * volume total (m³) × prix du m³/mois × durée (mois), arrondi à l'euro.
+ */
+export function fraisStockage(nbArticles: number, mois: number): number {
+  const volume = Math.max(nbArticles, 1) * VOLUME_MOYEN_M3_PAR_ARTICLE;
+  return Math.round(volume * PRIX_STOCKAGE_EUR_M3_MOIS * mois);
+}
+
+/* ---------- COORDONNÉES BANCAIRES (factures / virements) ----------
+   Configurables via les variables d'environnement BANQUE_* . */
+export function coordonneesBancaires() {
+  return {
+    titulaire: process.env.BANQUE_TITULAIRE ?? 'DOMORAT SAS',
+    banque: process.env.BANQUE_NOM ?? 'BNP Paribas — Paris',
+    iban: process.env.BANQUE_IBAN ?? 'FR76 3000 6000 0112 3456 7890 189',
+    bic: process.env.BANQUE_BIC ?? 'BNPAFRPPXXX',
+  };
+}
+
+/** Formate un prix en euros (accepte number, string et Prisma.Decimal) */
+export function formatPrix(prix: number | string | { toString(): string }): string {
+  const valeur = typeof prix === 'number' ? prix : parseFloat(String(prix));
+  return new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'EUR' }).format(valeur);
 }

@@ -24,7 +24,7 @@ export default function Footer() {
         </div>
         <div>
           <h4 className="text-white font-semibold mb-2">Paiement</h4>
-          <p>Carte bancaire et Apple Pay via Stripe, ou paiement après facture sous 30 jours pour les clients vérifiés.</p>
+          <p>Stripe (carte bancaire, Apple Pay, Google Pay), PayPal, ou virement bancaire après facture — sans délai imposé, expédition dès réception des fonds.</p>
         </div>
       </div>
       <div className="border-t border-slate-800 py-4 text-center text-xs">

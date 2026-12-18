@@ -9,3 +9,20 @@
 body {
   @apply bg-slate-50 text-slate-800 antialiased;
 }
+
+/* Impression (factures, bons de retour) : seul le bloc #zoneImpression reste visible */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #zoneImpression,
+  #zoneImpression * {
+    visibility: visible;
+  }
+  #zoneImpression {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+  }
+}

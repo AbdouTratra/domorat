@@ -23,8 +23,6 @@ model User {
   email     String   @unique
   password  String // hash bcrypt
   role      Role     @default(CLIENT)
-  // Le paiement après facture est réservé aux clients vérifiés / Pro / fidèles
-  isTrustedForInvoice Boolean @default(false)
   // Adresse de livraison / de stockage
   adresse   String?
   ville     String?
@@ -72,19 +70,24 @@ model Product {
 // ---------- COMMANDES ----------
 
 enum PaymentMethod {
-  STRIPE   // paiement immédiat (carte, Apple Pay...)
-  INVOICE  // paiement après facture (30 jours ou à la livraison)
+  STRIPE        // paiement immédiat par carte (Visa, Mastercard, Apple Pay, Google Pay)
+  PAYPAL        // paiement immédiat via compte PayPal
+  BANK_TRANSFER // virement bancaire hors ligne après réception de la facture
 }
 
 enum OrderStatus {
-  EN_ATTENTE_PAIEMENT  // commande créée, session Stripe ouverte
-  PAYEE                // payée via Stripe
-  FACTURE_EMISE        // mode facture : facture émise, en attente de paiement
+  EN_ATTENTE_PAIEMENT  // session Stripe/PayPal ouverte ou facture envoyée, fonds non reçus
+  PAYEE                // payée (Stripe, PayPal ou virement validé)
   EN_PREPARATION
   EN_STOCKAGE          // réservée en entrepôt à la demande du client
   EXPEDIEE
   LIVREE
   ANNULEE
+}
+
+enum InvoiceStatus {
+  PENDING  // facture envoyée, virement non reçu
+  PAID     // virement reçu et validé
 }
 
 model Order {
@@ -93,16 +96,21 @@ model Order {
   userId           String
   user             User         @relation(fields: [userId], references: [id])
   total            Decimal      @db.Decimal(10, 2)
+  // Réduction volume automatique (d'après le nombre d'articles DIFFÉRENTS)
+  remisePct        Float        @default(0)
+  remiseMontant    Decimal      @db.Decimal(10, 2) @default(0)
+  // Option "stockage en entrepôt" : produits réservés, facturés au mois
+  storageRequested Boolean      @default(false)
+  storageMonths    Int?         // durée de stockage souhaitée (en mois)
+  fraisStockage    Decimal      @db.Decimal(10, 2) @default(0)
   paymentMethod    PaymentMethod
   status           OrderStatus  @default(EN_ATTENTE_PAIEMENT)
-  // Option "stockage en entrepôt" : le produit est réservé, la facture émise avec délai
-  storageRequested Boolean      @default(false)
-  invoiceDueDate   DateTime?    // échéance de paiement de la facture (30 jours)
   stripeSessionId  String?      @unique
+  paypalOrderId    String?      @unique
   adresseLivraison String
 
   items            OrderItem[]
-  reviews          Review[]
+  invoices         Invoice[]
   returns          ReturnRequest[]
 
   createdAt        DateTime     @default(now())
@@ -156,4 +164,20 @@ model ReturnRequest {
   // Numéro de bon de retour imprimable
   returnLabel String       @default(cuid())
   date        DateTime     @default(now())
+}
+
+// ---------- FACTURES (paiement par virement bancaire) ----------
+
+model Invoice {
+  id        String        @id @default(cuid())
+  orderId   String
+  order     Order         @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  // Coordonnées bancaires figurant sur la facture
+  iban      String
+  bic       String
+  reference String        // référence de virement à indiquer (= référence commande)
+  amount    Decimal       @db.Decimal(10, 2)
+  status    InvoiceStatus @default(PENDING)
+
+  createdAt DateTime      @default(now())
 }

@@ -6,7 +6,7 @@ import { formatPrix } from '@/lib/constants';
 interface Props {
   produit: {
     id: string; slug: string; nom: string; marque: string;
-    prix: string | number; images: string[]; stock: number;
+    prix: string | number | { toString(): string }; images: string[]; stock: number;
   };
 }
 
