@@ -6,16 +6,20 @@
 import Link from 'next/link';
 import { X, Trash2, Minus, Plus, PartyPopper } from 'lucide-react';
 import { usePanier } from '@/lib/panier';
-import { formatPrix, palierSuivant } from '@/lib/constants';
+import { formatPrix, palierSuivant, SEUIL_GRAND_PANIER_EUR } from '@/lib/constants';
 
 export default function CartDrawer() {
   const {
     items, ouvert, setOuvert, retirer, changerQuantite,
     nbArticles, sousTotal, remisePct, montantRemise, totalApresRemise,
+    remiseGrandPanierPct, montantRemiseGrandPanier, totalFinal,
   } = usePanier();
 
   const pct = remisePct();
+  const pctGrandPanier = remiseGrandPanierPct();
   const prochain = palierSuivant(items.length);
+  // Progression vers le seuil grand panier (−20 % dès 999 €, livraison incluse)
+  const manquantsGrandPanier = Math.max(0, SEUIL_GRAND_PANIER_EUR - totalApresRemise());
 
   return (
     <>
@@ -99,6 +103,14 @@ export default function CartDrawer() {
                 </div>
               )}
 
+              {/* Réduction grand panier : −20 % dès 999 € (livraison incluse) */}
+              {pctGrandPanier > 0 && (
+                <div className="flex justify-between text-sm text-green-600 font-semibold">
+                  <span>Grand panier −{pctGrandPanier} % (dès 999 €)</span>
+                  <span>−{formatPrix(montantRemiseGrandPanier())}</span>
+                </div>
+              )}
+
               {/* Message de progression vers le prochain palier */}
               {prochain ? (
                 <p className="text-xs text-amber-700 bg-amber-50 border border-amber-200 rounded-lg px-3 py-2">
@@ -111,9 +123,16 @@ export default function CartDrawer() {
                 </p>
               )}
 
+              {/* Progression vers la réduction grand panier */}
+              {pctGrandPanier === 0 && manquantsGrandPanier > 0 && (
+                <p className="text-xs text-amber-700 bg-amber-50 border border-amber-200 rounded-lg px-3 py-2">
+                  Plus que <strong>{formatPrix(manquantsGrandPanier)}</strong> pour bénéficier de <strong>−20 %</strong> (dès 999 €, livraison incluse) !
+                </p>
+              )}
+
               <div className="flex justify-between font-bold text-lg">
                 <span>Total</span>
-                <span className="text-brand-600">{formatPrix(totalApresRemise())}</span>
+                <span className="text-brand-600">{formatPrix(totalFinal())}</span>
               </div>
 
               <Link

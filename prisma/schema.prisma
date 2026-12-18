@@ -28,6 +28,8 @@ model User {
   ville     String?
   codePostal String?
   pays      String?  @default("France")
+  // Fidélité : 1 badge gagné par commande, 1 badge consommé = −5 % sur une commande
+  badgesFidelite Int   @default(0)
 
   orders    Order[]
   reviews   Review[]

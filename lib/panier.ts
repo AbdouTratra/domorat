@@ -1,7 +1,7 @@
 // Panier d'achat — store Zustand persisté dans le localStorage
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
-import { remisePourArticlesDistincts } from '@/lib/constants';
+import { remisePourArticlesDistincts, remiseGrandPanierPct } from '@/lib/constants';
 
 export interface PanierItem {
   id: string;          // id du produit
@@ -28,6 +28,11 @@ interface PanierState {
   remisePct: () => number;
   montantRemise: () => number;
   totalApresRemise: () => number;
+  // --- Réduction grand panier (−20 % dès 999 €, livraison incluse) ---
+  remiseGrandPanierPct: () => number;
+  montantRemiseGrandPanier: () => number;
+  // --- Total final après toutes les réductions ---
+  totalFinal: () => number;
 }
 
 export const usePanier = create<PanierState>()(
@@ -64,6 +69,9 @@ export const usePanier = create<PanierState>()(
       remisePct: () => remisePourArticlesDistincts(get().nbArticlesDistincts()),
       montantRemise: () => (get().sousTotal() * get().remisePct()) / 100,
       totalApresRemise: () => get().sousTotal() - get().montantRemise(),
+      remiseGrandPanierPct: () => remiseGrandPanierPct(get().totalApresRemise()),
+      montantRemiseGrandPanier: () => (get().totalApresRemise() * get().remiseGrandPanierPct()) / 100,
+      totalFinal: () => get().totalApresRemise() - get().montantRemiseGrandPanier(),
     }),
     { name: 'domorat-panier' }
   )
