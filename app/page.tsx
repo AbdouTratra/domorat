@@ -24,9 +24,9 @@ export default async function Accueil() {
 
   return (
     <div>
-      {/* ---------- BANDEAU RÉDUCTION GRAND PANIER + FIDÉLITÉ ---------- */}
+      {/* ---------- BANDEAU RÉDUCTION PAR MONTANT + FIDÉLITÉ ---------- */}
       <div className="bg-accent-500 text-white text-center py-2.5 px-4 text-sm font-semibold">
-        🛒 −20 % sur toute commande de plus de 999 € (frais de livraison inclus) · 🏅 1 badge de fidélité par
+        🛒 −5 % dès 200 € et −20 % dès 999 € (frais de livraison inclus) · 🏅 1 badge de fidélité par
         commande = −5 % sur un futur achat
       </div>
 

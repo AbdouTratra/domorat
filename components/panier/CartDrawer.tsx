@@ -6,20 +6,20 @@
 import Link from 'next/link';
 import { X, Trash2, Minus, Plus, PartyPopper } from 'lucide-react';
 import { usePanier } from '@/lib/panier';
-import { formatPrix, palierSuivant, SEUIL_GRAND_PANIER_EUR } from '@/lib/constants';
+import { formatPrix, palierSuivant, palierPrixSuivant } from '@/lib/constants';
 
 export default function CartDrawer() {
   const {
     items, ouvert, setOuvert, retirer, changerQuantite,
     nbArticles, sousTotal, remisePct, montantRemise, totalApresRemise,
-    remiseGrandPanierPct, montantRemiseGrandPanier, totalFinal,
+    remisePalierPrixPct, montantRemisePalierPrix, totalFinal,
   } = usePanier();
 
   const pct = remisePct();
-  const pctGrandPanier = remiseGrandPanierPct();
+  const pctPalierPrix = remisePalierPrixPct();
   const prochain = palierSuivant(items.length);
-  // Progression vers le seuil grand panier (−20 % dès 999 €, livraison incluse)
-  const manquantsGrandPanier = Math.max(0, SEUIL_GRAND_PANIER_EUR - totalApresRemise());
+  // Progression vers le prochain palier de prix (−5 % dès 200 €, −20 % dès 999 €)
+  const prochainPrix = palierPrixSuivant(totalApresRemise());
 
   return (
     <>
@@ -103,11 +103,11 @@ export default function CartDrawer() {
                 </div>
               )}
 
-              {/* Réduction grand panier : −20 % dès 999 € (livraison incluse) */}
-              {pctGrandPanier > 0 && (
+              {/* Réduction par montant : −5 % dès 200 €, −20 % dès 999 € (livraison incluse) */}
+              {pctPalierPrix > 0 && (
                 <div className="flex justify-between text-sm text-green-600 font-semibold">
-                  <span>Grand panier −{pctGrandPanier} % (dès 999 €)</span>
-                  <span>−{formatPrix(montantRemiseGrandPanier())}</span>
+                  <span>Réduction montant −{pctPalierPrix} % (dès {pctPalierPrix === 20 ? '999 €' : '200 €'})</span>
+                  <span>−{formatPrix(montantRemisePalierPrix())}</span>
                 </div>
               )}
 
@@ -123,10 +123,10 @@ export default function CartDrawer() {
                 </p>
               )}
 
-              {/* Progression vers la réduction grand panier */}
-              {pctGrandPanier === 0 && manquantsGrandPanier > 0 && (
+              {/* Progression vers le prochain palier de prix */}
+              {pctPalierPrix === 0 && prochainPrix && (
                 <p className="text-xs text-amber-700 bg-amber-50 border border-amber-200 rounded-lg px-3 py-2">
-                  Plus que <strong>{formatPrix(manquantsGrandPanier)}</strong> pour bénéficier de <strong>−20 %</strong> (dès 999 €, livraison incluse) !
+                  Plus que <strong>{formatPrix(prochainPrix.manquants)}</strong> pour bénéficier de <strong>−{prochainPrix.pct} %</strong> !
                 </p>
               )}
 

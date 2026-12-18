@@ -65,14 +65,28 @@ export function palierSuivant(nbArticlesDistincts: number): { pct: number; manqu
   return { pct: prochain.pct, manquants: prochain.min - nbArticlesDistincts };
 }
 
-/* ---------- RÉDUCTION GRAND PANIER ----------
-   −20 % dès 999 € d'achat, frais de livraison inclus dans le seuil. */
-export const SEUIL_GRAND_PANIER_EUR = 999;
-export const REMISE_GRAND_PANIER_PCT = 20;
+/* ---------- RÉDUCTION PAR MONTANT DU PANIER ----------
+   Paliers appliqués au total (frais de livraison inclus), le meilleur s'applique :
+   −5 % dès 200 €, −20 % dès 999 €. Cumulables avec les réductions volume. */
+export const PALIERS_PRIX = [
+  { seuil: 999, pct: 20 },
+  { seuil: 200, pct: 5 },
+] as const;
 
-/** Pourcentage de réduction grand panier pour un total (livraison incluse) donné */
-export function remiseGrandPanierPct(totalApresRemises: number): number {
-  return totalApresRemises >= SEUIL_GRAND_PANIER_EUR ? REMISE_GRAND_PANIER_PCT : 0;
+/** Meilleur pourcentage de réduction par montant pour un total (livraison incluse) donné */
+export function remisePalierPrixPct(totalApresRemises: number): number {
+  for (const palier of PALIERS_PRIX) {
+    if (totalApresRemises >= palier.seuil) return palier.pct;
+  }
+  return 0;
+}
+
+/** Palier de prix suivant atteignable : { pct, manquants } ou null si le maximum est atteint */
+export function palierPrixSuivant(totalApresRemises: number): { pct: number; manquants: number } | null {
+  const prochains = [...PALIERS_PRIX].reverse().filter((p) => totalApresRemises < p.seuil);
+  if (prochains.length === 0) return null;
+  const prochain = prochains[0];
+  return { pct: prochain.pct, manquants: prochain.seuil - totalApresRemises };
 }
 
 /* ---------- FIDÉLITÉ ----------

@@ -22,7 +22,7 @@ import { creerCommandePaypal } from '@/lib/paypal';
 import { utilisateurCourant } from '@/lib/auth';
 import {
   remisePourArticlesDistincts,
-  remiseGrandPanierPct,
+  remisePalierPrixPct,
   REMISE_FIDELITE_PCT,
   fraisStockage,
   coordonneesBancaires,
@@ -92,16 +92,16 @@ export async function POST(req: Request) {
   const remisePct = remisePourArticlesDistincts(items.length);
   let remiseMontant = sousTotal.mul(remisePct).div(100);
 
-  // ----- 2b. Réduction grand panier : −20 % dès 999 € (livraison incluse) -----
+  // ----- 2b. Réduction par montant : −5 % dès 200 €, −20 % dès 999 € (livraison incluse) -----
   const totalApresVolume = sousTotal.sub(remiseMontant);
-  const pctGrandPanier = remiseGrandPanierPct(parseFloat(String(totalApresVolume)));
+  const pctPalierPrix = remisePalierPrixPct(parseFloat(String(totalApresVolume)));
 
   // ----- 2c. Fidélité : 1 badge consommé = −5 %, 1 badge gagné par commande -----
   const badgeUtilise = user.badgesFidelite > 0;
   const pctFidelite = badgeUtilise ? REMISE_FIDELITE_PCT : 0;
 
-  // Réduction totale (volume + grand panier + fidélité), recalculée sur le sous-total
-  const remisePctTotale = remisePct + pctGrandPanier + pctFidelite;
+  // Réduction totale (volume + palier de prix + fidélité), recalculée sur le sous-total
+  const remisePctTotale = remisePct + pctPalierPrix + pctFidelite;
   remiseMontant = sousTotal.mul(remisePctTotale).div(100);
 
   // ----- 3. Frais de stockage en entrepôt (€/mois par m³) -----
