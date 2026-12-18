@@ -130,7 +130,12 @@ export default async function Accueil() {
               <div className="p-4">
                 <p className="text-xs text-slate-400 font-medium uppercase">{p.marque}</p>
                 <h3 className="font-semibold text-sm text-slate-900 line-clamp-2 mb-2">{p.nom}</h3>
-                <p className="text-lg font-bold text-brand-600">{formatPrix(p.prix)}</p>
+                <p className="text-lg font-bold text-brand-600">
+                  {formatPrix(p.prix)}
+                  {p.prixBarre && (
+                    <span className="text-sm font-normal text-slate-400 line-through ml-2">{formatPrix(p.prixBarre)}</span>
+                  )}
+                </p>
               </div>
             </Link>
           ))}
