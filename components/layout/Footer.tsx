@@ -25,6 +25,7 @@ export default function Footer() {
           <h4 className="text-white font-semibold mb-2">Aide &amp; informations</h4>
           <ul className="space-y-1.5">
             <li><Link href="/faq" className="hover:text-white">Questions fréquentes</Link></li>
+            <li><Link href="/blog" className="hover:text-white">Blog &amp; conseils</Link></li>
             <li><Link href="/livraison" className="hover:text-white">Livraison : zones et délais</Link></li>
             <li><Link href="/retours" className="hover:text-white">Retours &amp; remboursements</Link></li>
             <li><Link href="/contact" className="hover:text-white">Nous contacter</Link></li>
