@@ -1,6 +1,7 @@
-// Sitemap dynamique : pages statiques + fiches produits
+// Sitemap dynamique : pages statiques + fiches produits + articles du blog
 import type { MetadataRoute } from 'next';
 import { prisma } from '@/lib/prisma';
+import { listerArticles } from '@/lib/blog';
 
 const BASE = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://www.domorat.com';
 
@@ -10,6 +11,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const statiques: MetadataRoute.Sitemap = [
     '',
     '/produits',
+    '/blog',
     '/marques',
     '/faq',
     '/contact',
@@ -22,8 +24,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   ].map((chemin) => ({
     url: `${BASE}${chemin}`,
     lastModified: new Date(),
-    changeFrequency: chemin === '' || chemin === '/produits' ? 'daily' : 'monthly',
+    changeFrequency: chemin === '' || chemin === '/produits' || chemin === '/blog' ? 'daily' : 'monthly',
     priority: chemin === '' ? 1 : 0.7,
+  }));
+
+  const articles: MetadataRoute.Sitemap = listerArticles().map((a) => ({
+    url: `${BASE}/blog/${a.slug}`,
+    lastModified: a.date,
+    changeFrequency: 'monthly' as const,
+    priority: 0.6,
   }));
 
   let produits: MetadataRoute.Sitemap = [];
@@ -43,5 +52,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     // base indisponible (build local sans DB) : sitemap limité aux pages statiques
   }
 
-  return [...statiques, ...produits];
+  return [...statiques, ...articles, ...produits];
 }
