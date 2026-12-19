@@ -1,0 +1,16 @@
+// Configuration Cloudflare Workers — adaptateur OpenNext (Next.js)
+// Docs : https://opennext.js/cloudflare
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "domorat",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2025-03-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  "observability": {
+    "enabled": true
+  }
+}
