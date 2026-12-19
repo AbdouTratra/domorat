@@ -7,6 +7,8 @@ import {
 } from 'lucide-react';
 import { prisma } from '@/lib/prisma';
 import { CATEGORIES, formatPrix } from '@/lib/constants';
+import { jsonLdOrganisation, jsonLdSiteWeb } from '@/lib/seo';
+import JsonLd from '@/components/seo/JsonLd';
 
 const ICONES: Record<string, React.ComponentType<{ className?: string }>> = {
   Tv, Wrench, Sofa, BedDouble, ChefHat, Refrigerator, Wind,
@@ -24,6 +26,9 @@ export default async function Accueil() {
 
   return (
     <div>
+      {/* Données structurées : organisation (logo/contact) + boîte de recherche dans Google */}
+      <JsonLd data={jsonLdOrganisation()} />
+      <JsonLd data={jsonLdSiteWeb()} />
       {/* ---------- BANDEAU RÉDUCTION PAR MONTANT + FIDÉLITÉ ---------- */}
       <div className="bg-accent-500 text-white text-center py-2.5 px-4 text-sm font-semibold">
         🛒 −5 % dès 200 € et −20 % dès 999 € (frais de livraison inclus) · 🏅 1 badge de fidélité par

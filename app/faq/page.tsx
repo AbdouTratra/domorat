@@ -1,5 +1,7 @@
 // Page FAQ : questions fréquentes
 import Link from 'next/link';
+import JsonLd from '@/components/seo/JsonLd';
+import { jsonLdFaq } from '@/lib/seo';
 
 export const metadata = {
   title: 'FAQ — Questions fréquentes — Domorat',
@@ -44,6 +46,8 @@ const QUESTIONS = [
 export default function PageFaq() {
   return (
     <div className="max-w-3xl mx-auto px-4 py-10">
+      {/* Données structurées : la FAQ se déplie directement dans les résultats Google */}
+      <JsonLd data={jsonLdFaq(QUESTIONS)} />
       <h1 className="text-3xl font-bold text-slate-900 mb-2">Questions fréquentes</h1>
       <p className="text-slate-500 mb-8">Vous ne trouvez pas votre réponse ? <Link href="/contact" className="text-brand-600 underline">Contactez-nous</Link>.</p>
 

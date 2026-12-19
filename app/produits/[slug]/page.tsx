@@ -1,14 +1,36 @@
 // Fiche produit : images, specs, avis et sélecteur de mode de paiement
 import { notFound } from 'next/navigation';
+import type { Metadata } from 'next';
 import Image from 'next/image';
 import { prisma } from '@/lib/prisma';
 import { utilisateurCourant } from '@/lib/auth';
 import { formatPrix } from '@/lib/constants';
+import { jsonLdFilAriane, jsonLdProduit, labelCategorie, urlBase, urlProduit } from '@/lib/seo';
+import JsonLd from '@/components/seo/JsonLd';
 import AjouterAuPanier from '@/components/produits/AjouterAuPanier';
 import PaymentSelector from '@/components/produits/PaymentSelector';
 import SectionAvis from '@/components/produits/SectionAvis';
 
 export const dynamic = 'force-dynamic';
+
+export async function generateMetadata({ params }: { params: { slug: string } }): Promise<Metadata> {
+  const produit = await prisma.product.findUnique({ where: { slug: params.slug } });
+  if (!produit) return { title: 'Produit introuvable — Domorat' };
+
+  const description = produit.description.slice(0, 155);
+  return {
+    title: `${produit.nom} — ${produit.marque} — Domorat`,
+    description,
+    alternates: { canonical: urlProduit(produit.slug) },
+    openGraph: {
+      title: produit.nom,
+      description,
+      type: 'website',
+      url: urlProduit(produit.slug),
+      images: produit.images[0] ? [{ url: produit.images[0] }] : undefined,
+    },
+  };
+}
 
 export default async function FicheProduit({ params }: { params: { slug: string } }) {
   const produit = await prisma.product.findUnique({
@@ -29,6 +51,24 @@ export default async function FicheProduit({ params }: { params: { slug: string 
 
   return (
     <div className="max-w-7xl mx-auto px-4 py-8">
+      {/* Données structurées : prix + étoiles dans les résultats Google, fil d'Ariane */}
+      <JsonLd data={jsonLdProduit({
+        slug: produit.slug,
+        nom: produit.nom,
+        description: produit.description,
+        marque: produit.marque,
+        categorie: produit.categorie,
+        prix: produit.prix,
+        stock: produit.stock,
+        images: produit.images,
+        noteMoyenne: noteMoyenne ? parseFloat(noteMoyenne) : null,
+        nbAvis: produit.reviews.length,
+      })} />
+      <JsonLd data={jsonLdFilAriane([
+        { nom: 'Accueil', url: urlBase() },
+        { nom: labelCategorie(produit.categorie), url: `${urlBase()}/produits?categorie=${produit.categorie}` },
+        { nom: produit.nom },
+      ])} />
       <div className="grid lg:grid-cols-2 gap-10">
         {/* Galerie image */}
         <div>
