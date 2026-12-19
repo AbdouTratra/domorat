@@ -5,11 +5,16 @@ import './globals.css';
 import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
 import CartDrawer from '@/components/panier/CartDrawer';
+import { urlBase } from '@/lib/seo';
 
 const inter = Inter({ subsets: ['latin'] });
 
 export const metadata: Metadata = {
-  title: 'Domorat — Tout pour la maison et le bricolage',
+  metadataBase: new URL(urlBase()),
+  title: {
+    default: 'Domorat — Tout pour la maison et le bricolage',
+    template: '%s',
+  },
   description:
     'Électronique, outillage, décoration, literie, cuisine, électroménager et climatisation. Payez maintenant ou après facture.',
   icons: {
