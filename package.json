@@ -31,13 +31,13 @@
     "resend": "^6.49.0",
     "stripe": "^16.10.0",
     "zustand": "^4.5.5"
-  }
-,
+  },
   "devDependencies": {
     "@opennextjs/cloudflare": "^1.15.0",
     "@premieroctet/next-admin-generator-prisma": "^1.1.0",
     "@types/bcryptjs": "^2.4.6",
     "@types/node": "^20.15.0",
+    "@types/pg": "^8.23.1",
     "@types/react": "^18.3.4",
     "@types/react-dom": "^18.3.0",
     "autoprefixer": "^10.4.20",
