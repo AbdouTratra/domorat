@@ -6,6 +6,7 @@ import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
 import CartDrawer from '@/components/panier/CartDrawer';
 import { urlBase } from '@/lib/seo';
+export const dynamic = "force-dynamic";
 
 const inter = Inter({ subsets: ['latin'] });
 
