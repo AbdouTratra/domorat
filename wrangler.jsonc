@@ -10,6 +10,10 @@
   },
   "compatibility_date": "2025-03-01",
   "compatibility_flags": ["nodejs_compat"],
+  "observability": {
+    "enabled": true,
+    "invocation_logs": true
+  },
   "hyperdrive": [
     {
       "binding": "HYPERDRIVE",
