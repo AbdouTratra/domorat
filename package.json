@@ -11,6 +11,7 @@
     "db:seed": "tsx prisma/seed.ts",
     "postinstall": "prisma generate",
     "build:cloudflare": "opennextjs-cloudflare build",
+    "build:cf": "prisma generate && opennextjs-cloudflare build && node scripts/patch-prisma-wasm.mjs",
     "deploy:cloudflare": "opennextjs-cloudflare deploy",
     "preview:cloudflare": "opennextjs-cloudflare preview"
   },
