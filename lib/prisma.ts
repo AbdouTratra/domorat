@@ -22,8 +22,17 @@ function chaineConnexion(): string | undefined {
   return process.env.DATABASE_URL;
 }
 
-// Pool partagé : une seule instance par processus
-const pool = globalForPrisma.pool ?? new Pool({ connectionString: chaineConnexion() });
+// Pool partagé : une seule instance par processus.
+// Hors Hyperdrive (Vercel, dev) : le pooler Supabase présente une chaîne de
+// certificats auto-signée — on chiffre la connexion sans vérification de CA.
+const hyperdrive = process.env.HYPERDRIVE as unknown as { connectionString?: string } | undefined;
+const viaHyperdrive = Boolean(hyperdrive && typeof hyperdrive.connectionString === 'string');
+const pool =
+  globalForPrisma.pool ??
+  new Pool({
+    connectionString: chaineConnexion(),
+    ssl: viaHyperdrive ? undefined : { rejectUnauthorized: false },
+  });
 if (process.env.NODE_ENV !== 'production') globalForPrisma.pool = pool;
 
 const adapter = new PrismaPg(pool);
