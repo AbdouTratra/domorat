@@ -12,6 +12,19 @@ export const CATEGORIES: { valeur: Categorie; label: string; icone: string }[] =
   { valeur: 'CLIMATISATION', label: 'Climatisation', icone: 'Wind' },
   { valeur: 'MOBILITE_URBANE', label: 'Mobilité urbaine', icone: 'Bike' },
   { valeur: 'PERIPHERIQUES', label: 'Périphériques & impression', icone: 'Printer' },
+  { valeur: 'MOBILIER', label: 'Mobilier', icone: 'Sofa' },
+  { valeur: 'JARDIN', label: 'Jardin', icone: 'Trees' },
+  { valeur: 'PISCINE', label: 'Piscine & bien-être', icone: 'Waves' },
+  { valeur: 'ANIMALERIE', label: 'Animalerie', icone: 'PawPrint' },
+];
+
+export const PROMOTIONS_VARIABLES: { categorie: Categorie; titre: string; detail: string; precision: string }[] = [
+  { categorie: 'GROS_ELECTROMENAGER', titre: 'Lave-linge / sèche-linge (gamme Darty)', detail: 'Jusqu’à -40 %', precision: 'Remise variable selon les modèles.' },
+  { categorie: 'GROS_ELECTROMENAGER', titre: 'Cuisinières / fours encastrables AEG, Bosch', detail: 'Jusqu’à -200 € remboursés', precision: 'Offre fournisseur, selon les modèles éligibles.' },
+  { categorie: 'CUISINE', titre: 'Robot de cuisine / mixeur', detail: '-10 % à -40 %', precision: 'Remise variable selon les modèles.' },
+  { categorie: 'GROS_ELECTROMENAGER', titre: 'Gamme globale gros électroménager Darty', detail: '-10 % à -40 %', precision: 'Dès le 6 janvier, selon les modèles.' },
+  { categorie: 'CUISINE', titre: 'Accessoires Kenwood (hachoirs, fouets)', detail: 'Jusqu’à -30 %', precision: 'Remise variable selon les accessoires.' },
+  { categorie: 'CUISINE', titre: 'Bons plans Mathon', detail: 'Jusqu’à -50 %', precision: 'Avec le code promo ANNIV.' },
 ];
 
 export const STATUTS_RETOUR = {
@@ -122,6 +135,16 @@ export function coordonneesBancaires() {
     iban: process.env.BANQUE_IBAN ?? 'FR76 3000 6000 0112 3456 7890 189',
     bic: process.env.BANQUE_BIC ?? 'BNPAFRPPXXX',
   };
+}
+
+export function calculRemise(
+  prix: number | string | { toString(): string },
+  prixNormal?: number | string | { toString(): string } | null,
+): number {
+  const valeur = parseFloat(String(prix));
+  const normal = prixNormal ? parseFloat(String(prixNormal)) : 0;
+  if (!Number.isFinite(valeur) || !Number.isFinite(normal) || normal <= valeur) return 0;
+  return Math.round((1 - valeur / normal) * 100);
 }
 
 /** Formate un prix en euros (accepte number, string et Prisma.Decimal) */

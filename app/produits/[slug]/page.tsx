@@ -4,7 +4,7 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import { prisma } from '@/lib/prisma';
 import { utilisateurCourant } from '@/lib/auth';
-import { formatPrix } from '@/lib/constants';
+import { calculRemise, formatPrix } from '@/lib/constants';
 import { jsonLdFilAriane, jsonLdProduit, labelCategorie, urlBase, urlProduit } from '@/lib/seo';
 import JsonLd from '@/components/seo/JsonLd';
 import AjouterAuPanier from '@/components/produits/AjouterAuPanier';
@@ -48,6 +48,7 @@ export default async function FicheProduit({ params }: { params: { slug: string 
       : null;
 
   const specs = produit.specs as Record<string, string>;
+  const remise = calculRemise(produit.prix, produit.prixNormal);
 
   return (
     <div className="max-w-7xl mx-auto px-4 py-8">
@@ -90,7 +91,17 @@ export default async function FicheProduit({ params }: { params: { slug: string 
             </p>
           )}
 
-          <p className="text-3xl font-bold text-slate-900 mt-4">{formatPrix(produit.prix)}</p>
+          <div className="flex flex-wrap items-center gap-3 mt-4">
+            <p className="text-3xl font-bold text-slate-900">{formatPrix(produit.prix)}</p>
+            {produit.prixNormal && (
+              <p className="text-sm text-slate-400 line-through">{formatPrix(produit.prixNormal)}</p>
+            )}
+            {remise > 0 && (
+              <span className="bg-accent-500 text-white text-xs font-bold px-2.5 py-1 rounded-full">
+                -{remise} %
+              </span>
+            )}
+          </div>
 
           <p className={`text-sm font-semibold mt-2 ${produit.stock > 0 ? 'text-green-600' : 'text-red-500'}`}>
             {produit.stock > 0 ? `✔ En stock (${produit.stock} disponibles)` : '✖ Rupture de stock'}

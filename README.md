@@ -4,7 +4,7 @@ Base complète d'un site e-commerce moderne : **Next.js 14 (App Router) + Tailwi
 
 ## ✨ Fonctionnalités
 
-- **Catalogue** : 7 catégories (électronique, bricolage, déco, literie, cuisine, gros électroménager, climatisation), fiches produits avec specs techniques, recherche et filtres (catégorie, marque, prix).
+- **Catalogue** : 13 catégories et 106 produits de démonstration synchronisés avec le catalogue HTML, fiches produits avec specs techniques, recherche et filtres (catégorie, marque, prix).
 - **3 modes de paiement uniquement** :
   1. *Stripe* — paiement immédiat par carte (Visa, Mastercard, Apple Pay, Google Pay) via Stripe Checkout + webhook de confirmation. La réduction volume est appliquée via un coupon Stripe.
   2. *PayPal* — paiement immédiat via compte PayPal (API REST v2, capture automatique au retour).

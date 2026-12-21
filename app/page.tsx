@@ -1,17 +1,18 @@
 // Page d'accueil : Hero + grille de catégories + produits populaires
 import Link from 'next/link';
-import Image from 'next/image';
 import {
   Tv, Wrench, Sofa, BedDouble, ChefHat, Refrigerator, Wind,
-  Truck, ShieldCheck, Warehouse,
+  Trees, Waves, PawPrint, Truck, ShieldCheck, Warehouse,
 } from 'lucide-react';
 import { prisma } from '@/lib/prisma';
-import { CATEGORIES, formatPrix } from '@/lib/constants';
+import { CATEGORIES } from '@/lib/constants';
 import { jsonLdOrganisation, jsonLdSiteWeb } from '@/lib/seo';
 import JsonLd from '@/components/seo/JsonLd';
+import ProductCard from '@/components/produits/ProductCard';
 
 const ICONES: Record<string, React.ComponentType<{ className?: string }>> = {
   Tv, Wrench, Sofa, BedDouble, ChefHat, Refrigerator, Wind,
+  Trees, Waves, PawPrint,
 };
 
 export const dynamic = 'force-dynamic';
@@ -122,29 +123,7 @@ export default async function Accueil() {
           </Link>
         </div>
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-5">
-          {produits.map((p) => (
-            <Link
-              key={p.id}
-              href={`/produits/${p.slug}`}
-              className="group bg-white rounded-2xl border border-slate-200 overflow-hidden hover:shadow-xl transition"
-            >
-              <div className="relative aspect-[4/3] bg-slate-100">
-                {p.images[0] && (
-                  <Image
-                    src={p.images[0]}
-                    alt={p.nom}
-                    fill
-                    className="object-cover group-hover:scale-105 transition duration-300"
-                  />
-                )}
-              </div>
-              <div className="p-4">
-                <p className="text-xs text-slate-400 font-medium uppercase">{p.marque}</p>
-                <h3 className="font-semibold text-sm text-slate-900 line-clamp-2 mb-2">{p.nom}</h3>
-                <p className="text-lg font-bold text-brand-600">{formatPrix(p.prix)}</p>
-              </div>
-            </Link>
-          ))}
+          {produits.map((p) => <ProductCard key={p.id} produit={p} />)}
         </div>
       </section>
     </div>

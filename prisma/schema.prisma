@@ -53,6 +53,10 @@ enum Categorie {
   CLIMATISATION
   MOBILITE_URBANE
   PERIPHERIQUES
+  MOBILIER
+  JARDIN
+  PISCINE
+  ANIMALERIE
 }
 
 model Product {
@@ -63,6 +67,7 @@ model Product {
   categorie   Categorie
   marque      String
   prix        Decimal   @db.Decimal(10, 2) // prix en euros
+  prixNormal  Decimal?  @db.Decimal(10, 2)
   stock       Int       @default(0)
   images      String[]  // URLs des images
   // Spécifications techniques (ex: { "puissance": "2000W", "garantie": "2 ans" })
