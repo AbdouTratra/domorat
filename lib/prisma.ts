@@ -7,6 +7,8 @@ import { Pool } from 'pg';
 
 const globalForPrisma = globalThis as unknown as { prisma?: PrismaClient; pool?: Pool };
 
+const useHyperdrive = process.env.USE_HYPERDRIVE === 'true';
+
 /**
  * Chaîne de connexion :
  *  - Workers   : le binding Hyperdrive (exposé dans process.env par OpenNext) fournit
@@ -15,7 +17,9 @@ const globalForPrisma = globalThis as unknown as { prisma?: PrismaClient; pool?:
  *  - Node/dev  : variable d'environnement DATABASE_URL classique.
  */
 function chaineConnexion(): string | undefined {
-  const hyperdrive = process.env.HYPERDRIVE as unknown as { connectionString?: string } | undefined;
+  const hyperdrive = useHyperdrive
+    ? (process.env.HYPERDRIVE as unknown as { connectionString?: string } | undefined)
+    : undefined;
   if (hyperdrive && typeof hyperdrive.connectionString === 'string') {
     return hyperdrive.connectionString;
   }
@@ -25,7 +29,9 @@ function chaineConnexion(): string | undefined {
 // Pool partagé : une seule instance par processus.
 // Hors Hyperdrive (Vercel, dev) : le pooler Supabase présente une chaîne de
 // certificats auto-signée — on chiffre la connexion sans vérification de CA.
-const hyperdrive = process.env.HYPERDRIVE as unknown as { connectionString?: string } | undefined;
+const hyperdrive = useHyperdrive
+  ? (process.env.HYPERDRIVE as unknown as { connectionString?: string } | undefined)
+  : undefined;
 const viaHyperdrive = Boolean(hyperdrive && typeof hyperdrive.connectionString === 'string');
 const connectionString = chaineConnexion();
 
