@@ -102,6 +102,12 @@ npm run dev
 | `client@demo.fr` | `demo1234` | CLIENT |
 | `admin@demo.fr` | `demo1234` | ADMIN |
 
+### Relances clients
+
+Le back-office propose la page `/admin/relances`, réservée aux comptes `ADMIN`. Elle permet de rechercher les commandes, de consulter leurs informations et de préparer un e-mail de suivi.
+
+Pour activer l’envoi, configurez `RESEND_API_KEY` et `MAIL_FROM` avec l’adresse professionnelle vérifiée. L’API recharge le destinataire depuis la commande en base et exige une confirmation explicite avant chaque envoi ; elle ne réutilise pas l’adresse de démonstration Resend.
+
 ## 💳 Tester les 3 paiements
 
 - **Stripe** : clés de test (`sk_test_...`), carte de test `4242 4242 4242 4242` (date/CVC quelconques). Redirection vers Stripe Checkout, puis webhook qui passe la commande en `PAYEE`.

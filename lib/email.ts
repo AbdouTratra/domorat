@@ -36,6 +36,33 @@ export async function envoyerEmail(to: string, sujet: string, html: string) {
   }
 }
 
+export async function envoyerRelance({
+  to,
+  reference,
+  subject,
+  message,
+}: {
+  to: string;
+  reference: string;
+  subject: string;
+  message: string;
+}) {
+  const from = process.env.MAIL_FROM;
+  if (!resend || !from) {
+    throw new Error('RESEND_API_KEY et MAIL_FROM doivent être configurés.');
+  }
+  const result = await resend.emails.send({
+    from,
+    to,
+    subject,
+    text: `${message}\n\nRéférence de commande : ${reference}`,
+  });
+  if (result.error) {
+    throw new Error('Resend a refusé l’envoi.');
+  }
+  return result.data;
+}
+
 function tableauArticles(cmd: CommandeEmail) {
   const lignes = cmd.items
     .map(
