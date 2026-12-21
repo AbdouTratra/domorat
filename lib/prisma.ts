@@ -27,11 +27,23 @@ function chaineConnexion(): string | undefined {
 // certificats auto-signée — on chiffre la connexion sans vérification de CA.
 const hyperdrive = process.env.HYPERDRIVE as unknown as { connectionString?: string } | undefined;
 const viaHyperdrive = Boolean(hyperdrive && typeof hyperdrive.connectionString === 'string');
+const connectionString = chaineConnexion();
+
+function estHoteSupabase(chaine?: string): boolean {
+  if (!chaine) return false;
+  try {
+    const hote = new URL(chaine).hostname;
+    return hote.endsWith('.supabase.co') || hote.endsWith('.supabase.com');
+  } catch {
+    return false;
+  }
+}
+
 const pool =
   globalForPrisma.pool ??
   new Pool({
-    connectionString: chaineConnexion(),
-    ssl: viaHyperdrive ? undefined : { rejectUnauthorized: false },
+    connectionString,
+    ssl: viaHyperdrive && !estHoteSupabase(connectionString) ? undefined : { rejectUnauthorized: false },
   });
 if (process.env.NODE_ENV !== 'production') globalForPrisma.pool = pool;
 
