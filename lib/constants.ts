@@ -14,6 +14,18 @@ export const CATEGORIES: { valeur: Categorie; label: string; icone: string }[] =
   { valeur: 'PERIPHERIQUES', label: 'Périphériques & impression', icone: 'Printer' },
 ];
 
+export const LIBELLES_TYPES_DEMANDE = {
+  CONTACT: 'Message de contact',
+  FACTURE: 'Relance de facture',
+  PERSONNALISE: 'Demande personnalisée',
+} as const;
+
+export const LIBELLES_STATUTS_DEMANDE = {
+  NOUVELLE: 'Nouvelle',
+  EN_COURS: 'En cours',
+  TRAITEE: 'Traitée',
+} as const;
+
 export const STATUTS_RETOUR = {
   DEMANDE: 'Demandé',
   EN_TRANSIT: 'En transit',

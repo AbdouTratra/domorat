@@ -5,6 +5,7 @@ Base complète d'un site e-commerce moderne : **Next.js 14 (App Router) + Tailwi
 ## ✨ Fonctionnalités
 
 - **Catalogue** : 7 catégories (électronique, bricolage, déco, literie, cuisine, gros électroménager, climatisation), fiches produits avec specs techniques, recherche et filtres (catégorie, marque, prix).
+- **Demandes test** : formulaire public sur `/contact` et consultation administrateur sur `/admin/relances` (rôle `ADMIN`).
 - **3 modes de paiement uniquement** :
   1. *Stripe* — paiement immédiat par carte (Visa, Mastercard, Apple Pay, Google Pay) via Stripe Checkout + webhook de confirmation. La réduction volume est appliquée via un coupon Stripe.
   2. *PayPal* — paiement immédiat via compte PayPal (API REST v2, capture automatique au retour).
@@ -56,7 +57,7 @@ domorat/
 │   ├── panier.ts                   # store Zustand persisté + calculs de remise
 │   └── constants.ts                # catégories, statuts, paliers de remise, frais stockage
 ├── prisma/
-│   ├── schema.prisma               # User, Product, Order, OrderItem, Invoice, Review, ReturnRequest
+│   ├── schema.prisma               # User, Product, Order, OrderItem, Invoice, Review, ReturnRequest, Demande
 │   └── seed.ts                     # données de démonstration
 └── .env.example
 ```
@@ -97,10 +98,21 @@ npm run dev
 ```
 
 ### Comptes de démonstration
-| Compte | Mot de passe | Rôle |
-|---|---|---|
-| `client@demo.fr` | `demo1234` | CLIENT |
-| `admin@demo.fr` | `demo1234` | ADMIN |
+Les comptes de démonstration sont créés par `npm run db:seed`. Pour un environnement partagé, réinitialisez leurs mots de passe avec la procédure ci-dessous.
+
+### Réinitialiser le mot de passe d’un administrateur
+
+Exécutez ces commandes depuis la racine du projet, avec les dépendances installées. Les valeurs saisies ne sont pas affichées :
+
+```bash
+read -rsp "DATABASE_URL : " DATABASE_URL; echo; export DATABASE_URL
+read -r -p "E-mail administrateur : " ADMIN_EMAIL; echo; export ADMIN_EMAIL
+read -rsp "Nouveau mot de passe (12 caractères minimum) : " NEW_ADMIN_PASSWORD; echo; export NEW_ADMIN_PASSWORD
+npm run admin:reset-password
+unset DATABASE_URL ADMIN_EMAIL NEW_ADMIN_PASSWORD
+```
+
+Le script vérifie que le compte existe et possède le rôle `ADMIN`, puis met à jour uniquement son mot de passe.
 
 ## 💳 Tester les 3 paiements
 

@@ -1,5 +1,6 @@
-// Page contact : coordonnées et formulaire de contact (envoi par e-mail)
+// Page contact : coordonnées et formulaire de demande test enregistré en base
 import { Mail, Phone, MapPin, Clock } from 'lucide-react';
+import FormulaireDemande from '@/components/ui/FormulaireDemande';
 
 export const metadata = {
   title: 'Contact — Domorat',
@@ -41,6 +42,8 @@ export default function PageContact() {
           </p>
         </div>
       </div>
+
+      <FormulaireDemande />
     </div>
   );
 }
