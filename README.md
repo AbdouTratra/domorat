@@ -5,6 +5,7 @@ Base complète d'un site e-commerce moderne : **Next.js 14 (App Router) + Tailwi
 ## ✨ Fonctionnalités
 
 - **Catalogue** : 7 catégories (électronique, bricolage, déco, literie, cuisine, gros électroménager, climatisation), fiches produits avec specs techniques, recherche et filtres (catégorie, marque, prix).
+- **Demandes test** : formulaire public sur `/contact` et consultation administrateur sur `/admin/relances` (rôle `ADMIN`).
 - **3 modes de paiement uniquement** :
   1. *Stripe* — paiement immédiat par carte (Visa, Mastercard, Apple Pay, Google Pay) via Stripe Checkout + webhook de confirmation. La réduction volume est appliquée via un coupon Stripe.
   2. *PayPal* — paiement immédiat via compte PayPal (API REST v2, capture automatique au retour).
@@ -56,7 +57,7 @@ domorat/
 │   ├── panier.ts                   # store Zustand persisté + calculs de remise
 │   └── constants.ts                # catégories, statuts, paliers de remise, frais stockage
 ├── prisma/
-│   ├── schema.prisma               # User, Product, Order, OrderItem, Invoice, Review, ReturnRequest
+│   ├── schema.prisma               # User, Product, Order, OrderItem, Invoice, Review, ReturnRequest, Demande
 │   └── seed.ts                     # données de démonstration
 └── .env.example
 ```

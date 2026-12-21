@@ -119,6 +119,7 @@ model Order {
   items            OrderItem[]
   invoices         Invoice[]
   returns          ReturnRequest[]
+  demandes         Demande[]
 
   createdAt        DateTime     @default(now())
   updatedAt        DateTime     @updatedAt
@@ -186,7 +187,36 @@ model Invoice {
   amount    Decimal       @db.Decimal(10, 2)
   status    InvoiceStatus @default(PENDING)
 
+  demandes  Demande[]
+
   createdAt DateTime      @default(now())
+}
+
+enum DemandeType {
+  CONTACT
+  FACTURE
+  PERSONNALISE
+}
+
+enum DemandeStatut {
+  NOUVELLE
+  EN_COURS
+  TRAITEE
+}
+
+model Demande {
+  id        String       @id @default(cuid())
+  type      DemandeType  @default(CONTACT)
+  nom       String
+  email     String
+  message   String
+  statut    DemandeStatut @default(NOUVELLE)
+  orderId   String?
+  order     Order?        @relation(fields: [orderId], references: [id], onDelete: SetNull)
+  invoiceId String?
+  invoice   Invoice?      @relation(fields: [invoiceId], references: [id], onDelete: SetNull)
+  createdAt DateTime      @default(now())
+  updatedAt DateTime      @updatedAt
 }
 
 // ---------- ADMIN / FIABILITÉ PAIEMENTS ----------
