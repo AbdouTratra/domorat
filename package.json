@@ -13,7 +13,7 @@
     "postinstall": "prisma generate",
     "build:cloudflare": "opennextjs-cloudflare build",
     "build:cf": "prisma generate && opennextjs-cloudflare build && node scripts/patch-prisma-wasm.mjs",
-    "deploy:cloudflare": "wrangler deploy --config wrangler.jsonc",
+    "deploy:cloudflare": "wrangler deploy --config wrangler.jsonc --experimental-autoconfig=false",
     "preview:cloudflare": "opennextjs-cloudflare preview"
   },
   "dependencies": {
