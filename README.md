@@ -98,10 +98,21 @@ npm run dev
 ```
 
 ### Comptes de démonstration
-| Compte | Mot de passe | Rôle |
-|---|---|---|
-| `client@demo.fr` | `demo1234` | CLIENT |
-| `admin@demo.fr` | `demo1234` | ADMIN |
+Les comptes de démonstration sont créés par `npm run db:seed`. Pour un environnement partagé, réinitialisez leurs mots de passe avec la procédure ci-dessous.
+
+### Réinitialiser le mot de passe d’un administrateur
+
+Exécutez ces commandes depuis la racine du projet, avec les dépendances installées. Les valeurs saisies ne sont pas affichées :
+
+```bash
+read -rsp "DATABASE_URL : " DATABASE_URL; echo; export DATABASE_URL
+read -r -p "E-mail administrateur : " ADMIN_EMAIL; echo; export ADMIN_EMAIL
+read -rsp "Nouveau mot de passe (12 caractères minimum) : " NEW_ADMIN_PASSWORD; echo; export NEW_ADMIN_PASSWORD
+npm run admin:reset-password
+unset DATABASE_URL ADMIN_EMAIL NEW_ADMIN_PASSWORD
+```
+
+Le script vérifie que le compte existe et possède le rôle `ADMIN`, puis met à jour uniquement son mot de passe.
 
 ## 💳 Tester les 3 paiements
 
