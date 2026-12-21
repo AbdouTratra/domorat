@@ -45,11 +45,25 @@ function estHoteSupabase(chaine?: string): boolean {
   }
 }
 
+function avecSslSansVerification(chaine: string | undefined): string | undefined {
+  if (!chaine) return undefined;
+  try {
+    const url = new URL(chaine);
+    url.searchParams.set('sslmode', 'no-verify');
+    return url.toString();
+  } catch {
+    return chaine;
+  }
+}
+
+const sslSansVerification = !viaHyperdrive || estHoteSupabase(connectionString);
+const connectionStringPool = sslSansVerification ? avecSslSansVerification(connectionString) : connectionString;
+
 const pool =
   globalForPrisma.pool ??
   new Pool({
-    connectionString,
-    ssl: viaHyperdrive && !estHoteSupabase(connectionString) ? undefined : { rejectUnauthorized: false },
+    connectionString: connectionStringPool,
+    ssl: sslSansVerification ? { rejectUnauthorized: false } : undefined,
   });
 if (process.env.NODE_ENV !== 'production') globalForPrisma.pool = pool;
 
