@@ -1,5 +1,6 @@
 // Back-office /admin — généré depuis le schéma Prisma par next-admin.
 // Accès réservé au rôle ADMIN (le reste du site n'y a pas accès).
+import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { NextAdmin } from '@premieroctet/next-admin';
 import { getNextAdminProps } from '@premieroctet/next-admin/appRouter';
@@ -23,5 +24,14 @@ export default async function PageAdmin({ params, searchParams }: Props) {
     locale: 'fr',
   });
 
-  return <NextAdmin {...adminProps} />;
+  return (
+    <>
+      <div className="bg-white border-b border-slate-200 px-4 py-3">
+        <Link href="/admin/relances" className="text-sm font-semibold text-brand-600 hover:underline">
+          Relances clients
+        </Link>
+      </div>
+      <NextAdmin {...adminProps} />
+    </>
+  );
 }
