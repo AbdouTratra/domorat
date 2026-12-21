@@ -19,7 +19,7 @@ export const options: NextAdminOptions = {
     Product: {
       title: 'Produits',
       list: {
-        display: ['nom', 'marque', 'categorie', 'prix', 'stock'],
+        display: ['nom', 'marque', 'categorie', 'prix', 'prixNormal', 'stock'],
         search: ['nom', 'marque', 'slug'],
         filters: [{ name: 'En stock', active: false, value: { stock: { gt: 0 } } }],
       },

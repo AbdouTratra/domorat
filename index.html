@@ -196,6 +196,7 @@ const CATEGORIES = [
   { valeur: 'DECORATION',      label: 'Décoration',          icone: 'sofa' },
   { valeur: 'BRICOLAGE',       label: 'Bricolage',           icone: 'wrench' },
   { valeur: 'JARDIN',          label: 'Jardin',              icone: 'trees' },
+  { valeur: 'PISCINE',         label: 'Piscine & bien-être', icone: 'waves' },
   { valeur: 'ANIMALERIE',      label: 'Animalerie',          icone: 'paw-print' },
   { valeur: 'CLIMATISATION',   label: 'Climatisation',       icone: 'wind' },
   { valeur: 'MOBILITE',        label: 'Mobilité urbaine',    icone: 'bike' },
@@ -264,6 +265,29 @@ const img = (id) => `https://images.unsplash.com/photo-${id}?w=800&q=80`;
 const IMG_FALLBACK = 'https://placehold.co/600x450/e2e8f0/64748b?text=Image+indisponible';
 
 const PRODUITS = [
+  { id:'promo-bissell-crosswave', nom:'Bissell CrossWave (lave, aspire et sèche)', categorie:'ELECTROMENAGER', marque:'Bissell', prix:129, prixNormal:299, stock:12, note:5, description:'Nettoyeur vapeur 3-en-1 qui lave, aspire et sèche les sols durs.', image: img('1581578731548-c64695cc6952'), specs:{'Fonctions':'Lave, aspire et sèche','Type':'Nettoyeur de sol'} },
+  { id:'promo-shark-sans-fil', nom:'Aspirateur sans fil Shark', categorie:'ELECTROMENAGER', marque:'Shark', prix:379.99, prixNormal:549.99, stock:8, note:5, description:'Aspirateur balai sans fil polyvalent pour l’entretien quotidien du logement.', image: img('1558317374-067fb5f30001'), specs:{'Alimentation':'Sans fil','Usage':'Sols et textiles'} },
+  { id:'promo-ninja-double-stack-xl', nom:'Air Fryer Ninja Double Stack XL', categorie:'CUISINE', marque:'Ninja', prix:129.99, prixNormal:199.99, stock:10, note:5, description:'Friteuse à air chaud double niveau pour cuisiner plusieurs aliments ensemble.', image: img('1556911220-e15b29be8c8f'), specs:{'Capacité':'Double niveau XL','Cuisson':'Air chaud'} },
+  { id:'promo-haier-hfr3718enmm', nom:'Réfrigérateur Haier HFR3718ENMM 402 L No Frost', categorie:'ELECTROMENAGER', marque:'Haier', prix:519.99, prixNormal:599.99, stock:6, note:4, description:'Réfrigérateur combiné 402 L avec technologie No Frost.', image: img('1571175443880-49e1d25b2bc5'), specs:{'Volume':'402 L','Technologie':'No Frost'} },
+  { id:'promo-bosch-kgn392lcf', nom:'Frigo Bosch KGN392LCF Serie 4 Total No-Frost 440 L', categorie:'ELECTROMENAGER', marque:'Bosch', prix:799, prixNormal:899, stock:5, note:5, description:'Réfrigérateur Serie 4 de 440 L avec froid total No-Frost.', image: img('1571175443880-49e1d25b2bc5'), specs:{'Volume':'440 L','Technologie':'Total No-Frost','Gamme':'Serie 4'} },
+  { id:'promo-lave-vaisselle-encastrable', nom:'Lave-vaisselle encastrable Coolblue classe E', categorie:'ELECTROMENAGER', marque:'Coolblue', prix:603, prixNormal:700, stock:4, note:4, description:'Lave-vaisselle encastrable de classe énergétique E.', image: img('1586201375761-83865001e31c'), specs:{'Installation':'Encastrable','Classe énergétique':'E'} },
+  { id:'promo-ravil-rince-douche', nom:'Rince-douche pluie 3 jets Ravil', categorie:'PISCINE', marque:'Ravil', prix:19.99, prixNormal:34.99, stock:20, note:4, description:'Rince-douche extérieur à trois jets pluie pour rincer avant la piscine.', image: img('1576013551627-0cc20b96c2a7'), specs:{'Jets':'3','Type':'Pluie'} },
+  { id:'promo-douche-sur-pied', nom:'Douche sur pied (2 jets)', categorie:'PISCINE', marque:'Non précisée', prix:24.99, prixNormal:39.99, stock:16, note:4, description:'Douche sur pied pratique avec deux jets pour la terrasse ou le pourtour de piscine.', image: img('1560089000-7433a4ebbd64'), specs:{'Jets':'2','Installation':'Sur pied'} },
+  { id:'promo-baignoire-gonflable-familiale', nom:'Baignoire gonflable familiale 100 cm', categorie:'PISCINE', marque:'Non précisée', prix:19.99, prixNormal:34.99, stock:25, note:4, description:'Baignoire gonflable familiale de 100 cm pour les moments de jeux dans l’eau.', image: img('1572331165267-854da2b10ccc'), specs:{'Diamètre':'100 cm','Usage':'Familial'} },
+  { id:'promo-chambre-a-air-enfant', nom:'Chambre à air gonflable enfant (2 places)', categorie:'PISCINE', marque:'Non précisée', prix:49.90, prixNormal:79.90, stock:14, note:4, description:'Chambre à air gonflable deux places pour les jeux et la détente des enfants.', image: img('1544551763-46a013bb70d5'), specs:{'Places':'2','Usage':'Enfant'} },
+  { id:'promo-kit-trousse-a-eau', nom:'Trousse à eau + ballons gonflables (kit)', categorie:'PISCINE', marque:'Non précisée', prix:12.99, prixNormal:24.99, stock:30, note:4, description:'Kit complet avec trousse à eau et ballons gonflables pour les jeux dehors.', image: img('1500375592092-40eb2168fd21'), specs:{'Contenu':'Trousse à eau et ballons','Usage':'Jeux extérieurs'} },
+  { id:'promo-casseroles-poeles-mathon', nom:'Casseroles / poêles (lots Mathon)', categorie:'CUISINE', marque:'Mathon', prix:22.99, prixNormal:32.84, stock:18, note:4, description:'Lot de casseroles et poêles Mathon pour équiper la cuisine.', image: img('1556909114-f6e7ad7d3136'), specs:{'Contenu':'Lot casseroles et poêles','Marque':'Mathon'} },
+  { id:'promo-moules-patisserie-mathon', nom:'Moules à pâtisserie (lots Mathon)', categorie:'CUISINE', marque:'Mathon', prix:18.10, prixNormal:32.91, stock:22, note:4, description:'Lot de moules à pâtisserie Mathon pour toutes vos préparations.', image: img('1490645935967-10de6ba17061'), specs:{'Contenu':'Lot de moules','Usage':'Pâtisserie'} },
+  { id:'promo-zesteur-rape-agrumes', nom:'Zesteur & râpe agrumes Amazon Basics', categorie:'CUISINE', marque:'Amazon Basics', prix:7.63, prixNormal:12.03, stock:35, note:4, description:'Zesteur et râpe agrumes Amazon Basics pour la cuisine quotidienne.', image: img('1556912172-45b7abe8b7e1'), specs:{'Fonctions':'Zesteur et râpe','Usage':'Agrumes'} },
+  { id:'promo-coupe-oeuf-dotz', nom:'Coupe-œuf Dotz', categorie:'CUISINE', marque:'Dotz', prix:3.29, prixNormal:4.70, stock:40, note:4, description:'Coupe-œuf pratique Dotz pour préparer vos œufs rapidement.', image: img('1556909114-f6e7ad7d3136'), specs:{'Usage':'Œufs','Marque':'Dotz'} },
+  { id:'promo-entonnoir-silicone-dotz', nom:'Entonnoir pliable silicone aqua Dotz', categorie:'CUISINE', marque:'Dotz', prix:4.50, prixNormal:6.43, stock:45, note:4, description:'Entonnoir pliable en silicone aqua Dotz, facile à ranger.', image: img('1556911220-bff31c812dba'), specs:{'Matière':'Silicone pliable','Couleur':'Aqua'} },
+  { id:'promo-pataugeoire-120', nom:'Pataugeoire rectangulaire 120 cm', categorie:'PISCINE', marque:'Non précisée', prix:34.99, prixNormal:54.99, stock:12, note:4, description:'Pataugeoire rectangulaire de 120 cm pour les jeux des enfants.', image: img('1576013551627-0cc20b96c2a7'), specs:{'Longueur':'120 cm','Forme':'Rectangulaire'} },
+  { id:'promo-tapis-antiderapant-douche', nom:'Tapis antidérapant de douche (lot de 2)', categorie:'PISCINE', marque:'Non précisée', prix:7.99, prixNormal:12.99, stock:28, note:4, description:'Lot de deux tapis antidérapants pour sécuriser la douche et son pourtour.', image: img('1560089000-7433a4ebbd64'), specs:{'Contenu':'2 tapis','Surface':'Antidérapante'} },
+  { id:'promo-tuyau-arrosage-25m', nom:'Tuyau arrosage 25 m + embouts', categorie:'JARDIN', marque:'Non précisée', prix:19.99, prixNormal:34.99, stock:20, note:4, description:'Tuyau d’arrosage de 25 mètres avec embouts pour toutes vos envies de jardin.', image: img('1416879595882-3373a0480b5b'), specs:{'Longueur':'25 m','Contenu':'Embouts inclus'} },
+  { id:'promo-barbecue-gaz-3-bruleurs', nom:'Barbecue gaz 3 brûleurs Borel/Lancelot', categorie:'JARDIN', marque:'Borel/Lancelot', prix:99.99, prixNormal:149.99, stock:7, note:5, description:'Barbecue gaz trois brûleurs Borel/Lancelot pour cuisiner dehors.', image: img('1585320806297-9794b3e4eeae'), specs:{'Brûleurs':'3','Énergie':'Gaz'} },
+  { id:'promo-barbecue-charbon', nom:'Barbecue charbon avec cendrier', categorie:'JARDIN', marque:'Non précisée', prix:29.99, prixNormal:44.99, stock:15, note:4, description:'Barbecue au charbon avec cendrier pour vos repas au jardin.', image: img('1585320806297-9794b3e4eeae'), specs:{'Énergie':'Charbon','Accessoire':'Cendrier inclus'} },
+  { id:'promo-kit-grilles-brosse', nom:'Kit grilles + brosse nettoyage', categorie:'JARDIN', marque:'Non précisée', prix:9.99, prixNormal:15.99, stock:24, note:4, description:'Kit entretien barbecue avec grilles de rechange et brosse de nettoyage.', image: img('1585320806297-9794b3e4eeae'), specs:{'Contenu':'Grilles et brosse','Usage':'Entretien barbecue'} },
+  { id:'promo-housses-barbecue', nom:'Housses barbecue thermorésistantes', categorie:'JARDIN', marque:'Non précisée', prix:14.99, prixNormal:24.99, stock:18, note:4, description:'Housses thermorésistantes pour protéger votre barbecue.', image: img('1585320806297-9794b3e4eeae'), specs:{'Matière':'Thermorésistante','Usage':'Protection barbecue'} },
   { id:'e1', nom:'Écran 27" 4K IPS', categorie:'HIGH_TECH', marque:'ViewSonic', prix:214.49, stock:24, note:5, description:'Écran 27 pouces 4K UHD, dalle IPS, 99 % sRGB.', image: img('1527443224154-c4a3942d3acf'), specs:{'Taille':'27 pouces','Résolution':'3840×2160','Garantie':'3 ans'} },
   { id:'g1', nom:'Four encastrable pyrolyse 71L', categorie:'ELECTROMENAGER', marque:'ElectroLine', prix:356.85, stock:10, note:4, description:'Four pyrolyse 71 L, 10 modes.', image: img('1622288432450-1d4283d3e10f'), specs:{'Volume':'71 L','Nettoyage':'Pyrolyse','Classe':'A+'} },
   { id:'c1', nom:'Robot cuisine multifonction 1200W', categorie:'CUISINE', marque:'KitchenChef', prix:181.94, stock:18, note:5, description:'Robot pâtissier 6,5 L avec 10 accessoires.', image: img('1570222094114-d054a817e56b'), specs:{'Puissance':'1200W','Capacité':'6,5 L'} },
@@ -348,6 +372,15 @@ const PRODUITS = [
   { id:'i10', nom:'Imprimante multifonction couleur Laser A4 XC4342', categorie:'PERIPHERIQUES', marque:'LEXMARK', prix:1189.44, stock:3, note:4, description:'Multifonction laser couleur A4 XC4342, haute capacité.', image: img('1612817159949-195b6eb9e31a'), specs:{'Format':'A4','Couleur':'Oui'} },
 ];
 
+const PROMOTIONS_VARIABLES = [
+  { categorie:'ELECTROMENAGER', titre:'Lave-linge / sèche-linge (gamme Darty)', detail:'Jusqu’à -40 %', precision:'Remise variable selon les modèles.' },
+  { categorie:'ELECTROMENAGER', titre:'Cuisinières / fours encastrables AEG, Bosch', detail:'Jusqu’à -200 € remboursés', precision:'Offre fournisseur, selon les modèles éligibles.' },
+  { categorie:'CUISINE', titre:'Robot de cuisine / mixeur', detail:'-10 % à -40 %', precision:'Remise variable selon les modèles.' },
+  { categorie:'ELECTROMENAGER', titre:'Gamme globale gros électroménager Darty', detail:'-10 % à -40 %', precision:'Dès le 6 janvier, selon les modèles.' },
+  { categorie:'CUISINE', titre:'Accessoires Kenwood (hachoirs, fouets)', detail:'Jusqu’à -30 %', precision:'Remise variable selon les accessoires.' },
+  { categorie:'CUISINE', titre:'Bons plans Mathon', detail:'Jusqu’à -50 %', precision:'Avec le code promo ANNIV.' },
+];
+
 /* ---------- 8. STATUTS & PERSISTANCE ---------- */
 const STATUTS_COMMANDE = {
   PAYEE: 'Payée', FACTURE_EMISE: 'Facture émise — paiement par virement',
@@ -379,6 +412,10 @@ function majStock(produitId, delta) {
 
 /* ---------- 9. UTILITAIRES ---------- */
 const eur = (n) => new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'EUR' }).format(n);
+function remiseProduit(p) {
+  if (!p.prixNormal || p.prixNormal <= p.prix) return 0;
+  return Math.round((1 - p.prix / p.prixNormal) * 100);
+}
 const $   = (sel) => document.querySelector(sel);
 const produitParId = (id) => PRODUITS.find((p) => p.id === id);
 const dateFr = (iso) => new Date(iso).toLocaleDateString('fr-FR');
@@ -844,17 +881,22 @@ function voirFacture(reference) {
 function carteProduit(p) {
   const stock = stockDe(p);
   const rupture = stock === 0;
+  const remise = remiseProduit(p);
   return `
   <div onclick="ouvrirFiche('${p.id}')" class="cursor-pointer group bg-white rounded-2xl border border-slate-200 overflow-hidden hover:shadow-xl transition">
     <div class="relative aspect-[4/3] bg-slate-100 overflow-hidden">
       <img src="${p.image}" alt="${p.nom}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-300"
            onerror="this.onerror=null;this.src='${IMG_FALLBACK}'">
       ${rupture ? '<span class="absolute top-3 left-3 bg-red-500 text-white text-xs font-bold px-2.5 py-1 rounded-full">Rupture de stock</span>' : ''}
+      ${remise ? `<span class="absolute top-3 right-3 bg-accent-500 text-white text-xs font-bold px-2.5 py-1 rounded-full">-${remise} %</span>` : ''}
     </div>
     <div class="p-4">
       <p class="text-xs text-slate-400 font-medium uppercase">${p.marque}</p>
       <h3 class="font-semibold text-sm text-slate-900 line-clamp-2 mb-2">${p.nom}</h3>
-      <p class="text-lg font-bold text-brand-600">${eur(p.prix)}</p>
+      <div class="flex flex-wrap items-baseline gap-x-2 gap-y-1">
+        <p class="text-lg font-bold text-brand-600">${eur(p.prix)}</p>
+        ${p.prixNormal ? `<p class="text-xs text-slate-400 line-through">${eur(p.prixNormal)}</p>` : ''}
+      </div>
     </div>
   </div>`;
 }
@@ -986,6 +1028,9 @@ function vueCatalogue(params) {
   const titre = categorie
     ? CATEGORIES.find((c) => c.valeur === categorie)?.label
     : (q ? `Résultats pour « ${q} »` : 'Tout le catalogue');
+  const promotionsVariables = !q
+    ? PROMOTIONS_VARIABLES.filter((p) => !categorie || p.categorie === categorie)
+    : [];
 
   const construireUrl = (p) => {
     const u = new URLSearchParams(params);
@@ -1011,6 +1056,23 @@ function vueCatalogue(params) {
         </select>
       </div>
     </div>
+
+    ${promotionsVariables.length ? `
+      <section class="mb-8 rounded-2xl border border-amber-200 bg-amber-50 p-5">
+        <div class="flex items-center justify-between gap-3 mb-4">
+          <h2 class="text-lg font-bold text-slate-900">Promotions spéciales</h2>
+          <span class="text-xs font-semibold text-amber-700">Offres variables</span>
+        </div>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
+          ${promotionsVariables.map((promo) => `
+            <div class="bg-white rounded-xl border p-4">
+              <p class="text-xs text-slate-400 font-medium uppercase">${CATEGORIES.find((c) => c.valeur === promo.categorie)?.label ?? promo.categorie}</p>
+              <h3 class="font-semibold text-sm text-slate-900 mt-1">${promo.titre}</h3>
+              <p class="text-lg font-bold text-accent-600 mt-2">${promo.detail}</p>
+              <p class="text-xs text-slate-500 mt-1">${promo.precision}</p>
+            </div>`).join('')}
+        </div>
+      </section>` : ''}
 
     ${resultat.length === 0
       ? '<p class="text-slate-500">Aucun produit ne correspond à votre recherche.</p>'
@@ -1306,6 +1368,7 @@ function ouvrirFiche(id) {
     { rating: p.note, comment: aStatique(p.id), auteur: 'Client Domorat' },
   ];
   const stock = stockDe(p);
+  const remise = remiseProduit(p);
 
   $('#contenuModalProduit').innerHTML = `
   <div class="grid md:grid-cols-2 gap-8 p-6 lg:p-8">
@@ -1321,7 +1384,11 @@ function ouvrirFiche(id) {
       </div>
       <h1 class="text-2xl font-bold text-slate-900 mt-1">${p.nom}</h1>
       <p class="text-sm text-slate-500 mt-2"><span class="text-accent-500">${etoiles(p.note)}</span> ${p.note}/5</p>
-      <p class="text-3xl font-bold text-slate-900 mt-4">${eur(p.prix)}</p>
+      <div class="flex flex-wrap items-center gap-3 mt-4">
+        <p class="text-3xl font-bold text-slate-900">${eur(p.prix)}</p>
+        ${p.prixNormal ? `<p class="text-sm text-slate-400 line-through">${eur(p.prixNormal)}</p>` : ''}
+        ${remise ? `<span class="bg-accent-500 text-white text-xs font-bold px-2.5 py-1 rounded-full">-${remise} %</span>` : ''}
+      </div>
       <p class="text-sm font-semibold mt-2 ${stock > 0 ? 'text-green-600' : 'text-red-500'}">${stock > 0 ? `✔ En stock (${stock})` : '✖ Rupture'}</p>
       <p class="text-slate-600 mt-4 leading-relaxed text-sm">${p.description}</p>
 
