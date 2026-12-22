@@ -35,16 +35,6 @@ const hyperdrive = useHyperdrive
 const viaHyperdrive = Boolean(hyperdrive && typeof hyperdrive.connectionString === 'string');
 const connectionString = chaineConnexion();
 
-function estHoteSupabase(chaine?: string): boolean {
-  if (!chaine) return false;
-  try {
-    const hote = new URL(chaine).hostname;
-    return hote.endsWith('.supabase.co') || hote.endsWith('.supabase.com');
-  } catch {
-    return false;
-  }
-}
-
 function avecSslSansVerification(chaine: string | undefined): string | undefined {
   if (!chaine) return undefined;
   try {
@@ -56,7 +46,7 @@ function avecSslSansVerification(chaine: string | undefined): string | undefined
   }
 }
 
-const sslSansVerification = !viaHyperdrive || estHoteSupabase(connectionString);
+const sslSansVerification = !viaHyperdrive;
 const connectionStringPool = sslSansVerification ? avecSslSansVerification(connectionString) : connectionString;
 
 const pool =
