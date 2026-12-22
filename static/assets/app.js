@@ -1,0 +1,312 @@
+const produits = window.DOMORAT_PRODUCTS ?? [];
+const categories = window.DOMORAT_CATEGORIES ?? [];
+const eur = new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'EUR' });
+const $ = (selector, root = document) => root.querySelector(selector);
+const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
+const clePanier = 'domorat_static_panier';
+
+function echapper(value) {
+  return String(value)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function lirePanier() {
+  try {
+    const valeur = JSON.parse(localStorage.getItem(clePanier));
+    return Array.isArray(valeur) ? valeur : [];
+  } catch {
+    return [];
+  }
+}
+
+let panier = lirePanier();
+
+function sauverPanier() {
+  localStorage.setItem(clePanier, JSON.stringify(panier));
+  majCompteur();
+  rendrePanier();
+}
+
+function produitParId(id) {
+  return produits.find((produit) => produit.id === id);
+}
+
+function totalPanier() {
+  return panier.reduce((total, ligne) => total + (produitParId(ligne.id)?.prix ?? 0) * ligne.quantite, 0);
+}
+
+function resumePanier() {
+  const lignes = panier.map((ligne) => {
+    const produit = produitParId(ligne.id);
+    return produit ? `${ligne.quantite} × ${produit.nom} — ${eur.format(produit.prix * ligne.quantite)}` : '';
+  }).filter(Boolean);
+  return `${lignes.join('\n')}\nTotal : ${eur.format(totalPanier())}`;
+}
+
+function majCompteur() {
+  const nombre = panier.reduce((total, ligne) => total + ligne.quantite, 0);
+  $$('[data-cart-count]').forEach((element) => {
+    element.textContent = nombre > 0 ? String(nombre) : '';
+    element.hidden = nombre === 0;
+  });
+}
+
+function rendrePanier() {
+  const conteneur = $('#cart-lines');
+  if (!conteneur) return;
+  if (panier.length === 0) {
+    conteneur.innerHTML = '<p class="muted">Votre panier est vide.</p>';
+  } else {
+    conteneur.innerHTML = panier.map((ligne) => {
+      const produit = produitParId(ligne.id);
+      if (!produit) return '';
+      return `<div class="cart-line">
+        <div><strong>${echapper(produit.nom)}</strong><span class="muted small">${eur.format(produit.prix)}</span></div>
+        <div class="quantity">
+          <button type="button" data-qty="${produit.id}" data-delta="-1" aria-label="Diminuer">−</button>
+          <span>${ligne.quantite}</span>
+          <button type="button" data-qty="${produit.id}" data-delta="1" aria-label="Augmenter">+</button>
+        </div>
+      </div>`;
+    }).join('');
+  }
+  const total = $('#cart-total');
+  if (total) total.innerHTML = `<p><strong>Total : ${eur.format(totalPanier())}</strong></p>`;
+  const contact = $('#cart-contact');
+  if (contact) contact.href = `contact.html?commande=${encodeURIComponent(resumePanier())}`;
+}
+
+function ajouterPanier(id) {
+  const ligne = panier.find((item) => item.id === id);
+  if (ligne) ligne.quantite += 1;
+  else panier.push({ id, quantite: 1 });
+  sauverPanier();
+  notifier('Produit ajouté au panier.');
+  ouvrirPanier();
+}
+
+function changerQuantite(id, delta) {
+  const ligne = panier.find((item) => item.id === id);
+  if (!ligne) return;
+  ligne.quantite += delta;
+  if (ligne.quantite <= 0) panier = panier.filter((item) => item.id !== id);
+  sauverPanier();
+}
+
+function ouvrirPanier() {
+  const dialogue = $('#cart-dialog');
+  if (!dialogue) return;
+  if (typeof dialogue.showModal === 'function') dialogue.showModal();
+  else dialogue.setAttribute('open', '');
+}
+
+function fermerPanier() {
+  const dialogue = $('#cart-dialog');
+  if (!dialogue) return;
+  if (typeof dialogue.close === 'function') dialogue.close();
+  else dialogue.removeAttribute('open');
+}
+
+let minuteurToast;
+function notifier(texte) {
+  const toast = $('#toast');
+  if (!toast) return;
+  toast.textContent = texte;
+  toast.classList.add('visible');
+  clearTimeout(minuteurToast);
+  minuteurToast = setTimeout(() => toast.classList.remove('visible'), 3000);
+}
+
+function injecterStructure() {
+  const page = location.pathname.split('/').pop() || 'index.html';
+  const header = $('#site-header');
+  if (header) {
+    header.innerHTML = `<header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="index.html"><img src="assets/logo.svg" alt="">Domorat</a>
+        <button class="menu-toggle" type="button" data-menu-toggle aria-label="Ouvrir le menu">Menu</button>
+        <nav class="main-nav" id="main-nav" aria-label="Navigation principale">
+          ${[['index.html', 'Accueil'], ['produits.html', 'Catalogue'], ['a-propos.html', 'À propos'], ['faq.html', 'FAQ'], ['contact.html', 'Contact']]
+            .map(([href, label]) => `<a href="${href}" class="${page === href ? 'active' : ''}">${label}</a>`).join('')}
+        </nav>
+        <div class="header-actions">
+          <button class="button small cart-button" type="button" data-open-cart>Panier <span class="cart-count" data-cart-count hidden></span></button>
+        </div>
+      </div>
+    </header>`;
+  }
+
+  const footer = $('#site-footer');
+  if (footer) {
+    footer.innerHTML = `<footer class="site-footer">
+      <div class="container footer-grid">
+        <div><a class="brand" href="index.html"><img src="assets/logo.svg" alt="">Domorat</a><p>Version HTML statique de démonstration.</p></div>
+        <div><h3>Boutique</h3><ul><li><a href="produits.html">Catalogue</a></li><li><a href="index.html#categories">Catégories</a></li></ul></div>
+        <div><h3>Aide</h3><ul><li><a href="faq.html">FAQ</a></li><li><a href="livraison.html">Livraison</a></li><li><a href="retours.html">Retours</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+        <div><h3>Informations</h3><ul><li><a href="a-propos.html">À propos</a></li><li><a href="cgv.html">CGV</a></li><li><a href="confidentialite.html">Confidentialité</a></li><li><a href="mentions-legales.html">Mentions légales</a></li></ul></div>
+      </div>
+      <div class="container footer-bottom">© <span data-year></span> Domorat — Tous droits réservés.</div>
+    </footer>`;
+  }
+
+  if (!$('#cart-dialog')) {
+    document.body.insertAdjacentHTML('beforeend', `<dialog id="cart-dialog" class="cart-dialog">
+      <div class="cart-content">
+        <div class="cart-header"><h2>Votre panier</h2><button class="icon-button" type="button" data-close-cart aria-label="Fermer">×</button></div>
+        <div id="cart-lines" class="cart-lines"></div>
+        <div id="cart-total"></div>
+        <p class="notice">Version statique de démonstration : la demande de commande est envoyée par e-mail, sans paiement en ligne.</p>
+        <a id="cart-contact" class="button" href="contact.html">Demander une commande</a>
+        <button class="button secondary" type="button" data-close-cart>Continuer mes achats</button>
+      </div>
+    </dialog><div id="toast" class="toast" role="status"></div>`);
+  }
+
+  $$('[data-year]').forEach((element) => { element.textContent = String(new Date().getFullYear()); });
+  const recherche = $('#header-search');
+  if (recherche) {
+    recherche.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const valeur = $('#header-search-input')?.value.trim() ?? '';
+      location.href = `produits.html?q=${encodeURIComponent(valeur)}`;
+    });
+  }
+  $('[data-menu-toggle]')?.addEventListener('click', () => $('#main-nav')?.classList.toggle('open'));
+}
+
+function carteProduit(produit) {
+  return `<article class="product-card">
+    <a href="produit.html?id=${encodeURIComponent(produit.id)}"><img src="${produit.image}" alt="${echapper(produit.nom)}" loading="lazy"></a>
+    <div class="product-card-body">
+      <p class="muted small">${echapper(produit.marque)}</p>
+      <h3><a href="produit.html?id=${encodeURIComponent(produit.id)}">${echapper(produit.nom)}</a></h3>
+      <p class="price">${eur.format(produit.prix)}</p>
+      <button class="button small" type="button" data-add="${produit.id}">Ajouter au panier</button>
+    </div>
+  </article>`;
+}
+
+function initialiserAccueil() {
+  const grilleCategories = $('#category-grid');
+  if (grilleCategories) {
+    grilleCategories.innerHTML = categories.map((categorie) => `<a class="category-card" href="produits.html?categorie=${encodeURIComponent(categorie.valeur)}">
+      <span class="category-icon">◆</span><span>${echapper(categorie.label)}</span>
+    </a>`).join('');
+  }
+  const produitsVedettes = $('#featured-products');
+  if (produitsVedettes) produitsVedettes.innerHTML = produits.slice(0, 8).map(carteProduit).join('');
+}
+
+function initialiserCatalogue() {
+  const grille = $('#catalog-grid');
+  if (!grille) return;
+  const recherche = $('#catalog-search');
+  const categorie = $('#catalog-category');
+  const marque = $('#catalog-brand');
+  const tri = $('#catalog-sort');
+  const compteur = $('#catalog-count');
+  const params = new URLSearchParams(location.search);
+  recherche.value = params.get('q') ?? '';
+  categorie.innerHTML = '<option value="">Toutes les catégories</option>' + categories.map((item) => `<option value="${item.valeur}">${echapper(item.label)}</option>`).join('');
+  categorie.value = params.get('categorie') ?? '';
+  const marques = [...new Set(produits.map((produit) => produit.marque))].sort((a, b) => a.localeCompare(b, 'fr'));
+  marque.innerHTML = '<option value="">Toutes les marques</option>' + marques.map((item) => `<option value="${echapper(item)}">${echapper(item)}</option>`).join('');
+  marque.value = params.get('marque') ?? '';
+
+  function filtrer() {
+    const terme = recherche.value.trim().toLocaleLowerCase('fr');
+    let resultat = produits.filter((produit) => {
+      const correspondTerme = !terme || `${produit.nom} ${produit.description} ${produit.marque}`.toLocaleLowerCase('fr').includes(terme);
+      return correspondTerme && (!categorie.value || produit.categorie === categorie.value) && (!marque.value || produit.marque === marque.value);
+    });
+    if (tri.value === 'prix-asc') resultat = [...resultat].sort((a, b) => a.prix - b.prix);
+    if (tri.value === 'prix-desc') resultat = [...resultat].sort((a, b) => b.prix - a.prix);
+    if (tri.value === 'nom') resultat = [...resultat].sort((a, b) => a.nom.localeCompare(b.nom, 'fr'));
+    compteur.textContent = `${resultat.length} produit(s) trouvé(s)`;
+    grille.innerHTML = resultat.length ? resultat.map(carteProduit).join('') : '<p class="muted">Aucun produit ne correspond à votre recherche.</p>';
+    const paramsMaj = new URLSearchParams();
+    if (recherche.value) paramsMaj.set('q', recherche.value);
+    if (categorie.value) paramsMaj.set('categorie', categorie.value);
+    if (marque.value) paramsMaj.set('marque', marque.value);
+    try { history.replaceState(null, '', `${location.pathname}${paramsMaj.size ? `?${paramsMaj}` : ''}`); } catch {}
+  }
+
+  $('#catalog-filters').addEventListener('submit', (event) => event.preventDefault());
+  $('#catalog-filters').addEventListener('reset', () => setTimeout(filtrer, 0));
+  [recherche, categorie, marque, tri].forEach((element) => {
+    element.addEventListener('input', filtrer);
+    element.addEventListener('change', filtrer);
+  });
+  filtrer();
+}
+
+function initialiserProduit() {
+  const conteneur = $('#product-detail');
+  if (!conteneur) return;
+  const id = new URLSearchParams(location.search).get('id');
+  const produit = produitParId(id);
+  if (!produit) {
+    conteneur.innerHTML = '<p class="notice">Produit introuvable. <a href="produits.html">Retour au catalogue</a>.</p>';
+    return;
+  }
+  document.title = `${produit.nom} — Domorat`;
+  const nom = $('#product-name');
+  if (nom) nom.textContent = produit.nom;
+  const specs = Object.entries(produit.specs ?? {}).map(([cle, valeur]) => `<tr><th>${echapper(cle)}</th><td>${echapper(valeur)}</td></tr>`).join('');
+  conteneur.innerHTML = `<div class="product-detail">
+    <img src="${produit.image}" alt="${echapper(produit.nom)}">
+    <div>
+      <p class="muted">${echapper(produit.marque)}</p>
+      <h1>${echapper(produit.nom)}</h1>
+      <p class="price-large">${eur.format(produit.prix)}</p>
+      <p class="${produit.stock > 0 ? 'muted' : ''}">${produit.stock > 0 ? `En stock (${produit.stock} disponibles)` : 'Rupture de stock'}</p>
+      <p>${echapper(produit.description)}</p>
+      ${specs ? `<table class="specs"><tbody>${specs}</tbody></table>` : ''}
+      <p><button class="button" type="button" data-add="${produit.id}" ${produit.stock <= 0 ? 'disabled' : ''}>Ajouter au panier</button></p>
+    </div>
+  </div>`;
+}
+
+function initialiserContact() {
+  const formulaire = $('#contact-form');
+  if (!formulaire) return;
+  const commande = new URLSearchParams(location.search).get('commande');
+  if (commande) $('#contact-message').value = `Bonjour,\n\nJe souhaite passer la commande suivante :\n${commande}\n\n`;
+  formulaire.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const nom = $('#contact-name').value.trim();
+    const email = $('#contact-email').value.trim();
+    const message = $('#contact-message').value.trim();
+    const sujet = `Demande Domorat de ${nom}`;
+    const corps = `Nom : ${nom}\nE-mail : ${email}\n\n${message}`;
+    location.href = `mailto:contact@domorat.com?subject=${encodeURIComponent(sujet)}&body=${encodeURIComponent(corps)}`;
+  });
+}
+
+document.addEventListener('click', (event) => {
+  const ajout = event.target.closest('[data-add]');
+  if (ajout) ajouterPanier(ajout.dataset.add);
+  const quantite = event.target.closest('[data-qty]');
+  if (quantite) changerQuantite(quantite.dataset.qty, Number(quantite.dataset.delta));
+  if (event.target.closest('[data-open-cart]')) ouvrirPanier();
+  if (event.target.closest('[data-close-cart]')) fermerPanier();
+});
+
+document.addEventListener('error', (event) => {
+  if (event.target instanceof HTMLImageElement && !event.target.dataset.fallback) {
+    event.target.dataset.fallback = 'true';
+    event.target.src = 'https://placehold.co/600x450/e2e8f0/64748b?text=Image+indisponible';
+  }
+}, true);
+
+injecterStructure();
+majCompteur();
+rendrePanier();
+initialiserAccueil();
+initialiserCatalogue();
+initialiserProduit();
+initialiserContact();

@@ -97,6 +97,40 @@ npm run dev
 #    → http://localhost:3000
 ```
 
+### Configuration Gmail et Auth0
+
+#### Gmail pour les formulaires et e-mails
+
+1. Activez la validation en deux étapes sur le compte Gmail.
+2. Créez un **mot de passe d’application** dans les paramètres de sécurité de Google.
+3. Renseignez dans `.env.local` :
+
+```bash
+GMAIL_USER="votre-address@gmail.com"
+GMAIL_APP_PASSWORD="votre-mot-de-passe-application"
+GMAIL_NOTIFICATION_TO="votre-address@gmail.com"
+MAIL_FROM="Domorat <votre-address@gmail.com>"
+```
+
+Le formulaire de contact envoie une notification à `GMAIL_NOTIFICATION_TO`. Les e-mails de commande utilisent `MAIL_FROM`, qui doit être une adresse Gmail autorisée. Sans `GMAIL_USER` et `GMAIL_APP_PASSWORD`, le site utilise Resend si `RESEND_API_KEY` est configuré.
+
+#### Auth0 pour les comptes clients
+
+1. Créez une application **Regular Web Application** dans Auth0.
+2. Renseignez dans `.env.local` :
+
+```bash
+AUTH0_DOMAIN="votre-tenant.us.auth0.com"
+AUTH0_CLIENT_ID="votre-client-id"
+AUTH0_CLIENT_SECRET="votre-client-secret"
+NEXT_PUBLIC_APP_URL="https://votre-domaine.exemple"
+```
+
+3. Ajoutez `https://votre-domaine.exemple/api/auth/auth0/callback` dans **Allowed Callback URLs** de l’application Auth0.
+4. Vérifiez que les scopes `openid profile email` sont activés.
+
+Lorsque Auth0 est configuré, la page `/connexion` propose la connexion et la création de compte via Auth0. Sans configuration Auth0, l’ancienne connexion par e-mail et mot de passe reste active.
+
 ### Comptes de démonstration
 Les comptes de démonstration sont créés par `npm run db:seed`. Pour un environnement partagé, réinitialisez leurs mots de passe avec la procédure ci-dessous.
 

@@ -5,7 +5,7 @@ import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { Wrench } from 'lucide-react';
 
-export default function FormulaireAuth({ suivant }: { suivant: string }) {
+export default function FormulaireAuth({ suivant, auth0 = false }: { suivant: string; auth0?: boolean }) {
   const router = useRouter();
   const [onglet, setOnglet] = useState<'connexion' | 'inscription'>('connexion');
   const [chargement, setChargement] = useState(false);
@@ -30,6 +30,36 @@ export default function FormulaireAuth({ suivant }: { suivant: string }) {
       setErreur((await res.json()).erreur ?? 'Erreur');
     }
     setChargement(false);
+  }
+
+  if (auth0) {
+    const destination = encodeURIComponent(suivant);
+    return (
+      <div className="bg-white rounded-2xl border shadow-sm overflow-hidden">
+        <div className="bg-brand-600 p-6 text-center text-white">
+          <Wrench className="w-10 h-10 mx-auto mb-2" />
+          <h1 className="text-xl font-bold">Domorat</h1>
+          <p className="text-blue-100 text-sm">Connexion sécurisée par Auth0</p>
+        </div>
+        <div className="p-6 space-y-4">
+          <a
+            href={`/api/auth/auth0?suivant=${destination}`}
+            className="block w-full bg-brand-600 hover:bg-brand-700 text-white font-bold py-3 rounded-xl transition text-center"
+          >
+            Se connecter avec Auth0
+          </a>
+          <a
+            href={`/api/auth/auth0?suivant=${destination}&screen_hint=signup`}
+            className="block w-full border border-brand-600 text-brand-700 hover:bg-brand-50 font-semibold py-3 rounded-xl transition text-center"
+          >
+            Créer un compte
+          </a>
+          <p className="text-xs text-slate-400 text-center">
+            Vos identifiants sont saisis directement sur Auth0.
+          </p>
+        </div>
+      </div>
+    );
   }
 
   return (

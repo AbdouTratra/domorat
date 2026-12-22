@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { DemandeType } from '@prisma/client';
 import { prisma } from '@/lib/prisma';
+import { envoyerEmail } from '@/lib/email';
 
 export async function POST(req: Request) {
   let body: Record<string, unknown>;
@@ -32,6 +33,21 @@ export async function POST(req: Request) {
     data: { type: DemandeType.CONTACT, nom, email, message },
     select: { id: true, createdAt: true },
   });
+
+  const destinataire = process.env.GMAIL_NOTIFICATION_TO ?? process.env.GMAIL_USER;
+  if (destinataire) {
+    const echapper = (value: string) => value
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+    await envoyerEmail(
+      destinataire,
+      `Nouvelle demande Domorat de ${nom}`,
+      `<p><strong>Nom :</strong> ${echapper(nom)}</p><p><strong>E-mail :</strong> ${echapper(email)}</p><p><strong>Message :</strong></p><p>${echapper(message).replace(/\n/g, '<br>')}</p>`,
+    );
+  }
 
   return NextResponse.json(
     { ok: true, id: demande.id, message: 'Votre demande test a bien été enregistrée.' },
