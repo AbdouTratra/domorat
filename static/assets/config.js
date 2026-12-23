@@ -1,1 +1,0 @@
-window.DOMORAT_FORMSPREE_ENDPOINT = '';

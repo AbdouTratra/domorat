@@ -7,10 +7,8 @@ import { Resend } from 'resend';
 import { PaymentMethod } from '@prisma/client';
 import { coordonneesBancaires } from '@/lib/constants';
 import { formatPrix, STATUTS_COMMANDE } from '@/lib/constants';
-import { envoyerViaGmail } from '@/lib/smtp';
 
 const resend = process.env.RESEND_API_KEY ? new Resend(process.env.RESEND_API_KEY) : null;
-const gmailConfigure = Boolean(process.env.GMAIL_USER && process.env.GMAIL_APP_PASSWORD);
 const expediteur = process.env.MAIL_FROM ?? 'Domorat <onboarding@resend.dev>';
 const urlApp = process.env.NEXT_PUBLIC_APP_URL ?? 'http://localhost:3000';
 
@@ -27,16 +25,8 @@ type CommandeEmail = {
 
 /** Envoie un e-mail ; ne casse jamais le flux de commande en cas d'échec. */
 export async function envoyerEmail(to: string, sujet: string, html: string) {
-  if (gmailConfigure) {
-    try {
-      await envoyerViaGmail({ to, subject: sujet, html });
-    } catch (erreur) {
-      console.error('[email:echec-gmail]', erreur);
-    }
-    return;
-  }
   if (!resend) {
-    console.log(`[email:desactive] Gmail et Resend non configurés — e-mail non envoyé à ${to} : ${sujet}`);
+    console.log(`[email:desactive] RESEND_API_KEY absente — e-mail non envoyé à ${to} : ${sujet}`);
     return;
   }
   try {

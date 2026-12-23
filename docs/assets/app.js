@@ -159,7 +159,7 @@ function injecterStructure() {
         <div class="cart-header"><h2>Votre panier</h2><button class="icon-button" type="button" data-close-cart aria-label="Fermer">×</button></div>
         <div id="cart-lines" class="cart-lines"></div>
         <div id="cart-total"></div>
-        <p class="notice">Version statique de démonstration : la demande de commande est envoyée par e-mail, sans paiement en ligne.</p>
+        <p class="notice">Votre demande de commande sera envoyée par e-mail. Une facture pour virement hors ligne vous sera ensuite transmise.</p>
         <a id="cart-contact" class="button" href="contact.html">Demander une commande</a>
         <button class="button secondary" type="button" data-close-cart>Continuer mes achats</button>
       </div>
@@ -287,7 +287,7 @@ function initialiserContact() {
     if (!endpoint) {
       const sujet = `Demande Domorat de ${nom}`;
       const corps = `Nom : ${nom}\nE-mail : ${email}\n\n${message}`;
-      location.href = `mailto:contact@domorat.com?subject=${encodeURIComponent(sujet)}&body=${encodeURIComponent(corps)}`;
+      location.href = `mailto:support@domorat.com?subject=${encodeURIComponent(sujet)}&body=${encodeURIComponent(corps)}`;
       return;
     }
     bouton.disabled = true;
@@ -304,13 +304,13 @@ function initialiserContact() {
       if (!reponse.ok) throw new Error('Envoi impossible');
       if (feedback) {
         feedback.className = 'small success';
-        feedback.textContent = 'Votre demande a bien été envoyée. Nous vous répondrons par e-mail.';
+        feedback.textContent = 'Votre demande a bien été envoyée. Nous vous enverrons la facture par e-mail.';
       }
       formulaire.reset();
     } catch {
       if (feedback) {
         feedback.className = 'small error';
-        feedback.textContent = 'Envoi impossible. Vous pouvez aussi écrire à contact@domorat.com.';
+        feedback.textContent = 'Envoi impossible. Vous pouvez aussi écrire à support@domorat.com.';
       }
     } finally {
       bouton.disabled = false;
