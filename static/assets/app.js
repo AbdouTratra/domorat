@@ -276,14 +276,45 @@ function initialiserContact() {
   if (!formulaire) return;
   const commande = new URLSearchParams(location.search).get('commande');
   if (commande) $('#contact-message').value = `Bonjour,\n\nJe souhaite passer la commande suivante :\n${commande}\n\n`;
-  formulaire.addEventListener('submit', (event) => {
+  const feedback = $('#contact-feedback');
+  const bouton = $('button[type="submit"]', formulaire);
+  formulaire.addEventListener('submit', async (event) => {
     event.preventDefault();
     const nom = $('#contact-name').value.trim();
     const email = $('#contact-email').value.trim();
     const message = $('#contact-message').value.trim();
-    const sujet = `Demande Domorat de ${nom}`;
-    const corps = `Nom : ${nom}\nE-mail : ${email}\n\n${message}`;
-    location.href = `mailto:contact@domorat.com?subject=${encodeURIComponent(sujet)}&body=${encodeURIComponent(corps)}`;
+    const endpoint = window.DOMORAT_FORMSPREE_ENDPOINT;
+    if (!endpoint) {
+      const sujet = `Demande Domorat de ${nom}`;
+      const corps = `Nom : ${nom}\nE-mail : ${email}\n\n${message}`;
+      location.href = `mailto:contact@domorat.com?subject=${encodeURIComponent(sujet)}&body=${encodeURIComponent(corps)}`;
+      return;
+    }
+    bouton.disabled = true;
+    if (feedback) {
+      feedback.className = 'muted small';
+      feedback.textContent = 'Envoi en cours…';
+    }
+    try {
+      const reponse = await fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
+        body: JSON.stringify({ nom, email, message, _subject: `Demande Domorat de ${nom}` }),
+      });
+      if (!reponse.ok) throw new Error('Envoi impossible');
+      if (feedback) {
+        feedback.className = 'small success';
+        feedback.textContent = 'Votre demande a bien été envoyée. Nous vous répondrons par e-mail.';
+      }
+      formulaire.reset();
+    } catch {
+      if (feedback) {
+        feedback.className = 'small error';
+        feedback.textContent = 'Envoi impossible. Vous pouvez aussi écrire à contact@domorat.com.';
+      }
+    } finally {
+      bouton.disabled = false;
+    }
   });
 }
 

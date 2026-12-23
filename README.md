@@ -131,6 +131,24 @@ NEXT_PUBLIC_APP_URL="https://votre-domaine.exemple"
 
 Lorsque Auth0 est configuré, la page `/connexion` propose la connexion et la création de compte via Auth0. Sans configuration Auth0, l’ancienne connexion par e-mail et mot de passe reste active.
 
+#### Formspree pour les formulaires
+
+1. Créez un formulaire sur [Formspree](https://formspree.io/) et configurez la réception des notifications sur votre adresse e-mail.
+2. Copiez son URL, généralement `https://formspree.io/f/votre-formulaire`.
+3. Pour le formulaire Next.js, renseignez dans `.env.local` :
+
+```bash
+NEXT_PUBLIC_FORMSPREE_ENDPOINT="https://formspree.io/f/votre-formulaire"
+```
+
+4. Pour le site statique, collez la même URL dans `static/assets/config.js` :
+
+```js
+window.DOMORAT_FORMSPREE_ENDPOINT = 'https://formspree.io/f/votre-formulaire';
+```
+
+Sans URL Formspree, le site statique utilise toujours la messagerie du visiteur et le formulaire Next.js utilise l’API interne.
+
 ### Comptes de démonstration
 Les comptes de démonstration sont créés par `npm run db:seed`. Pour un environnement partagé, réinitialisez leurs mots de passe avec la procédure ci-dessous.
 

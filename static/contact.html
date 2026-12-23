@@ -7,6 +7,7 @@
   <meta name="description" content="Contactez le service client Domorat par e-mail ou téléphone.">
   <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/styles.css">
+  <script src="assets/config.js" defer></script>
   <script src="assets/products.js" defer></script>
   <script src="assets/app.js" defer></script>
 </head>
@@ -21,14 +22,15 @@
     </div>
     <section class="card">
       <h2>Envoyer une demande</h2>
-      <p class="muted">Le bouton ouvre votre logiciel de messagerie avec votre message prérempli.</p>
+      <p class="muted">Envoyez votre demande ou votre commande par e-mail via Formspree.</p>
       <form id="contact-form" class="space">
         <div class="grid-2">
           <label>Nom<input id="contact-name" class="input" required maxlength="120" autocomplete="name"></label>
           <label>E-mail<input id="contact-email" class="input" type="email" required maxlength="254" autocomplete="email"></label>
         </div>
         <label>Message<textarea id="contact-message" class="textarea" required maxlength="5000"></textarea></label>
-        <button class="button" type="submit">Ouvrir ma messagerie</button>
+        <button class="button" type="submit">Envoyer ma demande</button>
+        <p id="contact-feedback" class="muted small" role="status"></p>
       </form>
     </section>
     <p class="muted small">Adresse postale : DOMORAT SAS, Service client, Paris, France. Consultez aussi la <a href="faq.html">FAQ</a>.</p>

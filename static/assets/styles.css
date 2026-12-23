@@ -53,6 +53,8 @@ button, input, select, textarea { font: inherit; }
 .product-card h3 a { color: var(--text); }
 .product-card .price { margin: auto 0 0; color: var(--brand-dark); font-size: 20px; font-weight: 800; }
 .muted { color: var(--muted); }
+.success { color: #15803d; }
+.error { color: #b91c1c; }
 .small { font-size: 14px; }
 .notice { padding: 14px 16px; border: 1px solid #bae6fd; border-radius: 12px; background: #f0f9ff; color: #075985; }
 .card { padding: 22px; border: 1px solid var(--border); border-radius: 16px; background: #fff; }
