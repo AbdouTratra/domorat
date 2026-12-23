@@ -14,9 +14,9 @@ Site e-commerce statique en HTML, CSS et JavaScript, sans base de données ni Au
 Le site est disponible dans le dossier `docs/`. Après la fusion de la PR :
 
 1. Ouvrez **Settings → Pages** du dépôt GitHub.
-2. Choisissez **Deploy from a branch**.
-3. Sélectionnez `main` et le dossier `/docs`.
-4. Enregistrez.
+2. Dans **Source**, choisissez **GitHub Actions**.
+3. Sélectionnez le workflow **Deploy GitHub Pages** (`.github/workflows/pages.yml`).
+4. Après la fusion sur `main`, le workflow déploie automatiquement le site.
 
 GitHub Pages fournit automatiquement le HTTPS à l’adresse `https://abdoutratra.github.io/domorat/`.
 
