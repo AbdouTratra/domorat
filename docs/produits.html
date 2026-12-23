@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Catalogue — Domorat</title>
+  <meta name="description" content="Catalogue de démonstration Domorat avec recherche, filtres et tri.">
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script src="assets/products.js" defer></script>
+  <script src="assets/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Aller au contenu</a>
+  <div id="site-header"></div>
+  <main id="main-content" class="container page">
+    <h1>Catalogue</h1>
+    <p class="lead">Recherchez parmi les produits de démonstration.</p>
+    <form id="catalog-filters" class="filters">
+      <label>Recherche<input id="catalog-search" class="input" type="search" placeholder="Produit, marque…"></label>
+      <label>Catégorie<select id="catalog-category"></select></label>
+      <label>Marque<select id="catalog-brand"></select></label>
+      <label>Tri<select id="catalog-sort">
+        <option value="">Par défaut</option>
+        <option value="prix-asc">Prix croissant</option>
+        <option value="prix-desc">Prix décroissant</option>
+        <option value="nom">Nom A–Z</option>
+      </select></label>
+      <button class="button secondary" type="reset">Réinitialiser</button>
+    </form>
+    <p id="catalog-count" class="muted"></p>
+    <div id="catalog-grid" class="product-grid"></div>
+  </main>
+  <div id="site-footer"></div>
+  <noscript><p class="noscript">Activez JavaScript pour utiliser le catalogue.</p></noscript>
+</body>
+</html>
