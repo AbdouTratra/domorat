@@ -1,0 +1,283 @@
+{
+  "scope": "Site statique publié dans docs/, catalogue docs/assets/products.js et licences.csv",
+  "command": "node scripts/audit-catalogue.mjs",
+  "summary": {
+    "products": 83,
+    "duplicateIds": 0,
+    "duplicateNames": 0,
+    "sharedImageGroups": 11,
+    "sharedImageProducts": 32,
+    "exactDuplicateFileGroups": 6,
+    "exactDuplicateFiles": 13,
+    "missingLocalImages": 0,
+    "productAltIssues": 0,
+    "photoALaFournirMentions": 0,
+    "photoIllustrationMentions": 0,
+    "remoteIllustrationCandidates": 73,
+    "licencesToComplete": 10,
+    "invalidPrices": 0,
+    "promoWithoutInitial": 1,
+    "staticJsonLdBlocks": 12,
+    "staticJsonLdIssues": 0,
+    "productSchemasChecked": 83,
+    "productJsonLdIssues": 0,
+    "htmlFilesChecked": 12,
+    "accessibilityIssues": 0,
+    "errors": 0,
+    "warnings": 28
+  },
+  "duplicates": {
+    "ids": [],
+    "names": []
+  },
+  "images": {
+    "shared": [
+      {
+        "image": "https://images.unsplash.com/photo-1493663284031-b7e3aefcae8e",
+        "products": [
+          "m4 — Bureau réglable assis-debout",
+          "d5 — Rideaux occultants thermiques"
+        ]
+      },
+      {
+        "image": "https://images.unsplash.com/photo-1519710164239-da123dc03ef4",
+        "products": [
+          "d4 — Tapis de salon 160 × 230 cm",
+          "d7 — Lot de coussins décoratifs"
+        ]
+      },
+      {
+        "image": "https://images.unsplash.com/photo-1570222094114-d054a817e56b",
+        "products": [
+          "c1 — Robot cuisine multifonction 1200W",
+          "c3 — Blender haute puissance"
+        ]
+      },
+      {
+        "image": "https://images.unsplash.com/photo-1581147036324-c1c2aebd8d1",
+        "products": [
+          "b3 — Scie circulaire 1200 W",
+          "b7 — Ponceuse excentrique 300 W"
+        ]
+      },
+      {
+        "image": "https://images.unsplash.com/photo-1581578731548-c64695cc6952",
+        "products": [
+          "g2 — Aspirateur balai sans fil",
+          "cl4 — Purificateur d’air HEPA connecté"
+        ]
+      },
+      {
+        "image": "https://images.unsplash.com/photo-1584622650111-993a426fbf0a",
+        "products": [
+          "g5 — Aspirateur robot connecté",
+          "cl3 — Déshumidificateur 20 L par jour",
+          "cl7 — Radiateur soufflant céramique connecté"
+        ]
+      },
+      {
+        "image": "https://images.unsplash.com/photo-1591857177580-dc82b9ac4e1e",
+        "products": [
+          "j5 — Serre de jardin 6 m²",
+          "j7 — Récupérateur d’eau de pluie 300 L"
+        ]
+      },
+      {
+        "image": "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0",
+        "products": [
+          "d3 — Miroir mural rond 80 cm",
+          "d6 — Vase décoratif en céramique"
+        ]
+      },
+      {
+        "image": "https://images.unsplash.com/photo-1612817159949-195b6eb9e31a",
+        "products": [
+          "i1 — Imprimante laser B415 4-en-1 Mono 47ppm R/V LAN/WiFi",
+          "i2 — Imprimante laser B310 Mono 40ppm R/V LAN/WiFi",
+          "i3 — Unité stabilisatrice à roulettes pour imprimante Brother HL-S7000DN",
+          "i4 — Imprimante 4-en-1 laser monochrome 40 ppm USB/LAN/WiFi",
+          "i5 — Imprimante 4-en-1 couleur 15/10 ppm rechargeable LAN/WiFi",
+          "i6 — Imprimante 3-en-1 photo MegaTank USB/WiFi AirPrint",
+          "i7 — Imprimante laser monochrome 40 ppm recto/verso USB/LAN/WiFi",
+          "i8 — Imprimante multifonction jet d’encre 4 en 1 MAXIFY GX7140",
+          "i9 — Imprimante multifonction monochrome Laser A4 XM3350",
+          "i10 — Imprimante multifonction couleur Laser A4 XC4342"
+        ]
+      },
+      {
+        "image": "https://images.unsplash.com/photo-1621905251918-48416bd8575a",
+        "products": [
+          "b5 — Niveau laser croix avec trépied",
+          "cl6 — Climatiseur split inverter 12000 BTU"
+        ]
+      },
+      {
+        "image": "https://images.unsplash.com/photo-1631545806609-c2b997657e6c",
+        "products": [
+          "cl1 — Climatiseur mobile 9000 BTU",
+          "cl2 — Ventilateur sur pied silencieux",
+          "cl5 — Rafraîchisseur d’air mobile"
+        ]
+      }
+    ],
+    "exactDuplicateFiles": [
+      {
+        "sha256": "12b02f020eec83ab73b7dbbe86600a3a6eb0b28209d89c3d4163f77fbb34e87f",
+        "files": [
+          "public/images/produits/p026.jpg",
+          "public/images/produits/p030.jpg"
+        ]
+      },
+      {
+        "sha256": "3822094b01d27d10d660db386d5282509e9c8ed38ff6d60f424807b6d7dafd8d",
+        "files": [
+          "public/images/produits/p002.jpg",
+          "public/images/produits/p004.jpg"
+        ]
+      },
+      {
+        "sha256": "7371ddba44a4e434c830d285e3a4b00409097139c3f85f2c840e5feb5bf535c8",
+        "files": [
+          "public/images/produits/p029.jpg",
+          "public/images/produits/p033.jpg"
+        ]
+      },
+      {
+        "sha256": "7d781509514b8d13c5c3824a3e521069df31e9416a0ce73d68c79fc2ebf4540f",
+        "files": [
+          "public/images/produits/p001.jpg",
+          "public/images/produits/p003.jpg",
+          "public/images/produits/p005.jpg"
+        ]
+      },
+      {
+        "sha256": "8d5b40d80bb29bf6bed223363d746512dcd2f12a2ae7a14a410bbc4006764eb2",
+        "files": [
+          "public/images/produits/p027.jpg",
+          "public/images/produits/p035.jpg"
+        ]
+      },
+      {
+        "sha256": "eeb080e7d83cefa43642ccc4c4131f64220b0609f439cac756d5054a3f1ee694",
+        "files": [
+          "public/images/produits/p020.jpg",
+          "public/images/produits/p032.jpg"
+        ]
+      }
+    ],
+    "missingLocal": []
+  },
+  "alt": {
+    "checked": 83,
+    "issues": []
+  },
+  "mentions": {
+    "photoALaFournir": [],
+    "illustration": [],
+    "licencesToComplete": [
+      "t1 - Trottinette électrique 110 Pro Dakar 1800W 48V/18Ah",
+      "t2 - Trottinette électrique 120a 650W 40km noir",
+      "t3 - Trottinette électrique TX2 double moteur 500 W",
+      "t4 - Trottinette électrique 80N EVO+ gris",
+      "t5 - Chambre à air pour trottinettes électriques 10 pouces",
+      "t6 - Trottinette électrique Evo9 Fighter 7,5 A 400W Gris/Rose",
+      "t7 - Trottinette électrique GT3 Max 400 W noir",
+      "t8 - Casque de protection avec feu de route et stop taille S/M (54-58)",
+      "t9 - Casque de protection avec feu de route et stop taille L/XL (58-61)",
+      "t10 - Trottinette électrique 100A Sport 750W Noir"
+    ],
+    "remoteIllustrationCandidates": [
+      "e1 — Écran 27\" 4K IPS",
+      "g1 — Four encastrable pyrolyse 71L",
+      "c1 — Robot cuisine multifonction 1200W",
+      "m1 — Canapé 3 places en tissu",
+      "d1 — Lampe de salon en rotin",
+      "b1 — Perceuse-visseuse sans fil 18V",
+      "j1 — Tondeuse thermique 140 cc",
+      "a1 — Croquettes chien 15 kg",
+      "cl1 — Climatiseur mobile 9000 BTU",
+      "e2 — Ordinateur portable 15 pouces",
+      "e3 — Appareil photo hybride avec objectif",
+      "e4 — Casque Bluetooth à réduction de bruit",
+      "e5 — Écouteurs sans fil avec boîtier de charge",
+      "e6 — Montre connectée GPS",
+      "e7 — Smartphone 128 Go",
+      "g2 — Aspirateur balai sans fil",
+      "g3 — Lave-linge hublot 8 kg",
+      "g4 — Lave-vaisselle 60 cm",
+      "g5 — Aspirateur robot connecté",
+      "g6 — Réfrigérateur combiné 300 L",
+      "g7 — Cafetière expresso automatique",
+      "c2 — Friteuse à air chaud 6 L",
+      "c3 — Blender haute puissance",
+      "c4 — Machine expresso compacte",
+      "c5 — Bouilloire inox température réglable",
+      "c6 — Grille-pain 2 fentes extra-larges",
+      "c7 — Robot cuiseur multifonction connecté",
+      "m2 — Lit coffre 160 × 200 cm",
+      "m3 — Matelas mémoire de forme 140 × 190 cm",
+      "m4 — Bureau réglable assis-debout",
+      "m5 — Chaise de bureau ergonomique",
+      "m6 — Table à manger extensible 6 à 8 places",
+      "m7 — Fauteuil lounge avec repose-pieds",
+      "d2 — Suspension design en fibres naturelles",
+      "d3 — Miroir mural rond 80 cm",
+      "d4 — Tapis de salon 160 × 230 cm",
+      "d5 — Rideaux occultants thermiques",
+      "d6 — Vase décoratif en céramique",
+      "d7 — Lot de coussins décoratifs",
+      "b2 — Visseuse à chocs sans fil 18 V",
+      "b3 — Scie circulaire 1200 W",
+      "b4 — Nettoyeur haute pression 150 bars",
+      "b5 — Niveau laser croix avec trépied",
+      "b6 — Coffret d’outils 120 pièces",
+      "b7 — Ponceuse excentrique 300 W",
+      "j2 — Robot tondeuse connecté",
+      "j3 — Barbecue à gaz 4 brûleurs",
+      "j4 — Taille-haie électrique 600 W",
+      "j5 — Serre de jardin 6 m²",
+      "j6 — Salon de jardin 4 places",
+      "j7 — Récupérateur d’eau de pluie 300 L",
+      "a2 — Fontaine à eau filtrante pour chat",
+      "a3 — Arbre à chat avec plateformes",
+      "a4 — Harnais réglable et laisse pour chien",
+      "a5 — Coussin orthopédique pour chien",
+      "a6 — Bac à litière fermé anti-odeurs",
+      "a7 — Sac de transport respirant pour animal",
+      "cl2 — Ventilateur sur pied silencieux",
+      "cl3 — Déshumidificateur 20 L par jour",
+      "cl4 — Purificateur d’air HEPA connecté",
+      "cl5 — Rafraîchisseur d’air mobile",
+      "cl6 — Climatiseur split inverter 12000 BTU",
+      "cl7 — Radiateur soufflant céramique connecté",
+      "i1 — Imprimante laser B415 4-en-1 Mono 47ppm R/V LAN/WiFi",
+      "i2 — Imprimante laser B310 Mono 40ppm R/V LAN/WiFi",
+      "i3 — Unité stabilisatrice à roulettes pour imprimante Brother HL-S7000DN",
+      "i4 — Imprimante 4-en-1 laser monochrome 40 ppm USB/LAN/WiFi",
+      "i5 — Imprimante 4-en-1 couleur 15/10 ppm rechargeable LAN/WiFi",
+      "i6 — Imprimante 3-en-1 photo MegaTank USB/WiFi AirPrint",
+      "i7 — Imprimante laser monochrome 40 ppm recto/verso USB/LAN/WiFi",
+      "i8 — Imprimante multifonction jet d’encre 4 en 1 MAXIFY GX7140",
+      "i9 — Imprimante multifonction monochrome Laser A4 XM3350",
+      "i10 — Imprimante multifonction couleur Laser A4 XC4342"
+    ]
+  },
+  "prices": {
+    "invalid": [],
+    "promoWithoutInitial": [
+      {
+        "product": "t2 — Trottinette électrique 120a 650W 40km noir",
+        "price": 439,
+        "initialPrice": null
+      }
+    ]
+  },
+  "jsonLd": {
+    "static": {
+      "blocks": 12,
+      "issues": []
+    },
+    "products": []
+  },
+  "accessibility": []
+}
