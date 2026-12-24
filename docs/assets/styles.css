@@ -61,6 +61,7 @@ button, input, select, textarea { font: inherit; }
 .avis-card blockquote { margin: 0; }
 .avis-auteur { display: flex; flex-direction: column; gap: 4px; margin-top: auto; color: var(--avis-muted); font-size: 14px; }
 .avis-auteur strong { color: var(--avis-text); }
+.avis-etoiles { color: var(--accent); letter-spacing: 2px; }
 .carrousel-controles { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 12px; margin-top: 16px; }
 .carrousel-dots { display: flex; gap: 8px; }
 .carrousel-dot { position: relative; width: 44px; height: 44px; padding: 0; border: 0; background: transparent; }
