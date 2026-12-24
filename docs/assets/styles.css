@@ -182,3 +182,25 @@ details.faq-item p { padding: 0 16px 16px; color: var(--muted); }
   .filters, .footer-grid { grid-template-columns: 1fr; }
   .product-grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); }
 }
+
+.order-form { width: 100%; max-width: 576px; margin: 0 auto; }
+.order-form .form-section + .form-section { margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--border); }
+.order-form .form-section h3 { margin: 0 0 16px; font-size: 20px; line-height: 1.3; }
+.order-form .form-field { margin-bottom: 16px; }
+.order-form .form-label { display: block; margin-bottom: 4px; color: #374151; font-size: 14px; font-weight: 500; }
+.order-form .form-input { display: block; width: 100%; min-height: 44px; border: 1px solid #cbd5e1; border-radius: 8px; background: #fff; padding: 10px 12px; color: var(--text); }
+.order-form fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+.order-form .form-check { display: flex; align-items: flex-start; gap: 8px; margin-bottom: 16px; }
+.order-form .form-check input { flex: 0 0 auto; width: 20px; height: 20px; margin: 2px 0 0; }
+.order-form .form-check label { flex: 1; font-size: 14px; line-height: 1.5; }
+.order-form .form-help { margin: 4px 0 16px; color: var(--muted); font-size: 14px; }
+.order-form .form-submit { width: 100%; min-height: 44px; }
+.order-form .form-feedback { margin-top: 16px; }
+.order-form .required { color: #b91c1c; }
+.order-form input:focus, .order-form select:focus, .order-form button:focus, .order-form a:focus { outline: 3px solid #000; outline-offset: 2px; }
+.order-form [aria-invalid="true"] { border-color: #b91c1c; }
+.order-form .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .order-form *, .order-form *::before, .order-form *::after { scroll-behavior: auto !important; transition: none !important; animation: none !important; }
+}

@@ -12,6 +12,7 @@
   const champQuantite = document.querySelector('#order-quantity');
   const feedback = document.querySelector('#order-feedback');
   const bouton = formulaire.querySelector('button[type="submit"]');
+  const confirmationChamp = formulaire.elements.email_confirm;
 
   if (resume) {
     champResume.value = resume;
@@ -21,15 +22,20 @@
   if (produit) champProduit.value = produit;
   if (quantite) champQuantite.value = quantite;
 
+  confirmationChamp.addEventListener('input', () => confirmationChamp.removeAttribute('aria-invalid'));
+
   formulaire.addEventListener('submit', async (event) => {
     event.preventDefault();
     const email = formulaire.elements.email.value.trim();
-    const confirmation = formulaire.elements.email_confirm.value.trim();
+    const confirmation = confirmationChamp.value.trim();
     if (email !== confirmation) {
       feedback.className = 'small error';
       feedback.textContent = 'Les deux adresses e-mail ne correspondent pas.';
+      confirmationChamp.setAttribute('aria-invalid', 'true');
+      confirmationChamp.focus();
       return;
     }
+    confirmationChamp.removeAttribute('aria-invalid');
 
     const donnees = Object.fromEntries(new FormData(formulaire).entries());
     const endpoint = window.DOMORAT_FORMSPREE_ENDPOINT;

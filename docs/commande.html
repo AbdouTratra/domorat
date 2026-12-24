@@ -18,87 +18,152 @@
   <div id="site-header"></div>
   <main id="main-content" class="container page space">
     <div><h1>Valider ma commande</h1><p class="lead">Complétez vos informations de contact et de livraison. Vous recevrez ensuite votre facture par e-mail.</p></div>
-    <p id="commande-resume" class="notice" hidden></p>
-    <form id="order-form" class="space">
+    <form id="order-form" class="order-form">
       <input type="hidden" name="produit_ref" id="order-product-ref" value="PANIER">
       <input type="hidden" name="commande_resume" id="order-resume" value="">
-      <label>Quantité<input id="order-quantity" type="number" name="quantite" min="1" value="1" required></label>
-      <div class="grid-2">
-        <label>Nom complet <input type="text" name="nom" required autocomplete="name"></label>
-        <label>E-mail <input type="email" name="email" required autocomplete="email"></label>
-      </div>
-      <label>Confirmer l’e-mail <input type="email" name="email_confirm" required autocomplete="email"></label>
-      <label>Téléphone <input type="tel" name="tel" autocomplete="tel"></label>
-      <label>Adresse <input type="text" name="adresse1" required autocomplete="address-line1"></label>
-      <label>Complément <input type="text" name="adresse2" autocomplete="address-line2"></label>
-      <div class="grid-2">
-        <label>Code postal <input type="text" name="cp" required autocomplete="postal-code"></label>
-        <label>Ville <input type="text" name="ville" required autocomplete="address-level2"></label>
-      </div>
-      <label>Pays
-        <select name="pays" required autocomplete="country">
-          <option value="">-- Choisissez un pays --</option>
-          <optgroup label="France & territoires d’outre-mer">
-            <option value="FR">France métropolitaine</option>
-            <option value="RE">La Réunion</option>
-            <option value="MQ">Martinique</option>
-            <option value="GP">Guadeloupe</option>
-            <option value="MF">Saint-Martin</option>
-            <option value="BL">Saint-Barthélemy</option>
-          </optgroup>
-          <optgroup label="Espace Schengen">
-            <option value="DE">Allemagne</option>
-            <option value="AT">Autriche</option>
-            <option value="BE">Belgique</option>
-            <option value="BG">Bulgarie</option>
-            <option value="HR">Croatie</option>
-            <option value="DK">Danemark</option>
-            <option value="ES">Espagne</option>
-            <option value="EE">Estonie</option>
-            <option value="FI">Finlande</option>
-            <option value="GR">Grèce</option>
-            <option value="HU">Hongrie</option>
-            <option value="IS">Islande</option>
-            <option value="IT">Italie</option>
-            <option value="LV">Lettonie</option>
-            <option value="LI">Liechtenstein</option>
-            <option value="LT">Lituanie</option>
-            <option value="LU">Luxembourg</option>
-            <option value="MT">Malte</option>
-            <option value="NO">Norvège</option>
-            <option value="NL">Pays-Bas</option>
-            <option value="PL">Pologne</option>
-            <option value="PT">Portugal</option>
-            <option value="CZ">République tchèque</option>
-            <option value="RO">Roumanie</option>
-            <option value="SK">Slovaquie</option>
-            <option value="SI">Slovénie</option>
-            <option value="SE">Suède</option>
-            <option value="CH">Suisse</option>
-          </optgroup>
-          <optgroup label="Autres destinations">
-            <option value="MU">Île Maurice</option>
-          </optgroup>
-        </select>
-      </label>
-      <label>Mode de livraison
-        <select name="livraison" required>
-          <option value="domicile">Livraison à domicile</option>
-          <option value="relais">Point relais</option>
-          <option value="retrait">Retrait en boutique</option>
-        </select>
-      </label>
-      <fieldset>
-        <legend>Mode de paiement</legend>
-        <label><input type="radio" name="paiement" value="virement" checked required> Règlement par virement bancaire après émission de votre facture</label>
-        <p class="muted small">La facture vous sera envoyée par e-mail avant le règlement.</p>
-      </fieldset>
-      <label><input type="checkbox" name="cgv" required> J’accepte les <a href="cgv.html">CGV</a></label>
-      <label><input type="checkbox" name="rgpd" required> J’accepte la <a href="confidentialite.html">politique de confidentialité</a></label>
-      <label><input type="checkbox" name="newsletter"> Je souhaite recevoir la newsletter</label>
-      <button class="button" type="submit">Valider ma commande</button>
-      <p id="order-feedback" class="muted small" role="status"></p>
-      <p class="muted small">Besoin d’aide ? <a href="https://chatpage.app/?widget_id=yntai2y1zea4g1qxxzpf" target="_blank" rel="noopener noreferrer">Ouvrir le chat Chatway</a></p>
+
+      <section class="form-section" aria-labelledby="resume-title">
+        <h3 id="resume-title">Récapitulatif de commande</h3>
+        <p id="commande-resume" class="notice" hidden></p>
+        <div class="form-field">
+          <label class="form-label" for="order-quantity">Quantité <span class="required" aria-hidden="true">*</span></label>
+          <input class="form-input" id="order-quantity" type="number" name="quantite" min="1" value="1" required aria-required="true">
+        </div>
+      </section>
+
+      <section class="form-section" aria-labelledby="contact-title">
+        <h3 id="contact-title">Informations de contact</h3>
+        <div class="form-field">
+          <label class="form-label" for="nom">Nom complet <span class="required" aria-hidden="true">*</span></label>
+          <input class="form-input" id="nom" type="text" name="nom" required aria-required="true" autocomplete="name">
+        </div>
+        <div class="form-field">
+          <label class="form-label" for="email">E-mail <span class="required" aria-hidden="true">*</span></label>
+          <input class="form-input" id="email" type="email" name="email" required aria-required="true" autocomplete="email">
+        </div>
+        <div class="form-field">
+          <label class="form-label" for="email_confirm">Confirmer l’e-mail <span class="required" aria-hidden="true">*</span></label>
+          <input class="form-input" id="email_confirm" type="email" name="email_confirm" required aria-required="true" autocomplete="email" aria-describedby="order-feedback">
+        </div>
+        <div class="form-field">
+          <label class="form-label" for="tel">Téléphone</label>
+          <input class="form-input" id="tel" type="tel" name="tel" inputmode="tel" autocomplete="tel">
+        </div>
+      </section>
+
+      <section class="form-section" aria-labelledby="adresse-title">
+        <h3 id="adresse-title">Adresse de livraison</h3>
+        <div class="form-field">
+          <label class="form-label" for="adresse1">Adresse <span class="required" aria-hidden="true">*</span></label>
+          <input class="form-input" id="adresse1" type="text" name="adresse1" required aria-required="true" autocomplete="address-line1">
+        </div>
+        <div class="form-field">
+          <label class="form-label" for="adresse2">Complément</label>
+          <input class="form-input" id="adresse2" type="text" name="adresse2" autocomplete="address-line2">
+        </div>
+        <div class="form-field">
+          <label class="form-label" for="cp">Code postal <span class="required" aria-hidden="true">*</span></label>
+          <input class="form-input" id="cp" type="text" name="cp" required aria-required="true" autocomplete="postal-code">
+        </div>
+        <div class="form-field">
+          <label class="form-label" for="ville">Ville <span class="required" aria-hidden="true">*</span></label>
+          <input class="form-input" id="ville" type="text" name="ville" required aria-required="true" autocomplete="address-level2">
+        </div>
+        <div class="form-field">
+          <label class="form-label" for="pays">Pays <span class="required" aria-hidden="true">*</span></label>
+          <select class="form-input" id="pays" name="pays" required aria-required="true" autocomplete="country">
+            <option value="">-- Choisissez un pays --</option>
+            <optgroup label="France & territoires d’outre-mer">
+              <option value="FR">France métropolitaine</option>
+              <option value="RE">La Réunion</option>
+              <option value="MQ">Martinique</option>
+              <option value="GP">Guadeloupe</option>
+              <option value="MF">Saint-Martin</option>
+              <option value="BL">Saint-Barthélemy</option>
+            </optgroup>
+            <optgroup label="Espace Schengen">
+              <option value="DE">Allemagne</option>
+              <option value="AT">Autriche</option>
+              <option value="BE">Belgique</option>
+              <option value="BG">Bulgarie</option>
+              <option value="HR">Croatie</option>
+              <option value="DK">Danemark</option>
+              <option value="ES">Espagne</option>
+              <option value="EE">Estonie</option>
+              <option value="FI">Finlande</option>
+              <option value="GR">Grèce</option>
+              <option value="HU">Hongrie</option>
+              <option value="IS">Islande</option>
+              <option value="IT">Italie</option>
+              <option value="LV">Lettonie</option>
+              <option value="LI">Liechtenstein</option>
+              <option value="LT">Lituanie</option>
+              <option value="LU">Luxembourg</option>
+              <option value="MT">Malte</option>
+              <option value="NO">Norvège</option>
+              <option value="NL">Pays-Bas</option>
+              <option value="PL">Pologne</option>
+              <option value="PT">Portugal</option>
+              <option value="CZ">République tchèque</option>
+              <option value="RO">Roumanie</option>
+              <option value="SK">Slovaquie</option>
+              <option value="SI">Slovénie</option>
+              <option value="SE">Suède</option>
+              <option value="CH">Suisse</option>
+            </optgroup>
+            <optgroup label="Autres destinations">
+              <option value="MU">Île Maurice</option>
+            </optgroup>
+          </select>
+        </div>
+      </section>
+
+      <section class="form-section" aria-labelledby="livraison-title">
+        <h3 id="livraison-title">Mode de livraison</h3>
+        <div class="form-field">
+          <label class="form-label" for="livraison">Mode de livraison <span class="required" aria-hidden="true">*</span></label>
+          <select class="form-input" id="livraison" name="livraison" required aria-required="true">
+            <option value="domicile">Livraison à domicile</option>
+            <option value="relais">Point relais</option>
+            <option value="retrait">Retrait en boutique</option>
+          </select>
+        </div>
+      </section>
+
+      <section class="form-section" aria-labelledby="paiement-title">
+        <h3 id="paiement-title">Mode de paiement</h3>
+        <fieldset aria-labelledby="paiement-title">
+          <legend class="sr-only">Mode de paiement</legend>
+          <div class="form-check">
+            <input id="paiement-virement" type="radio" name="paiement" value="virement" checked required aria-required="true" aria-describedby="paiement-aide">
+            <label for="paiement-virement">Règlement par virement bancaire après émission de votre facture</label>
+          </div>
+          <p id="paiement-aide" class="form-help">La facture vous sera envoyée par e-mail avant le règlement.</p>
+        </fieldset>
+      </section>
+
+      <section class="form-section" aria-labelledby="consentements-title">
+        <h3 id="consentements-title">Consentements</h3>
+        <div class="form-check">
+          <input id="cgv" type="checkbox" name="cgv" required aria-required="true">
+          <label for="cgv">J’accepte les <a href="cgv.html">CGV</a></label>
+        </div>
+        <div class="form-check">
+          <input id="rgpd" type="checkbox" name="rgpd" required aria-required="true">
+          <label for="rgpd">J’accepte la <a href="confidentialite.html">politique de confidentialité</a></label>
+        </div>
+        <div class="form-check">
+          <input id="newsletter" type="checkbox" name="newsletter">
+          <label for="newsletter">Je souhaite recevoir la newsletter</label>
+        </div>
+      </section>
+
+      <section class="form-section" aria-labelledby="validation-title">
+        <h3 id="validation-title" class="sr-only">Validation de la commande</h3>
+        <button class="button form-submit" type="submit">Valider ma commande</button>
+        <p id="order-feedback" class="muted small form-feedback" role="status" aria-live="polite" aria-atomic="true"></p>
+        <p class="muted small">Besoin d’aide ? <a href="https://chatpage.app/?widget_id=yntai2y1zea4g1qxxzpf" target="_blank" rel="noopener noreferrer">Ouvrir le chat Chatway</a></p>
+      </section>
     </form>
     <p class="muted small">Besoin d’aide par téléphone ? <a href="tel:+33757754048">Appel : 07 57 75 40 48</a> ou <a href="sms:+33757754048">envoyez un SMS</a>.</p>
   </main>
