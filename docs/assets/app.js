@@ -30,6 +30,10 @@ function attributsSrcset(image, sizes) {
   return `srcset="${echapper(srcset)}" sizes="${sizes}"`;
 }
 
+function photoIllustration(produit) {
+  return produit.image.startsWith('https://images.unsplash.com/');
+}
+
 function altProduit(produit) {
   const specs = produit.specs ?? {};
   const detail = specs['Matière'] || specs['Matériau'] || specs['Revêtement'] || specs['Structure'] || specs['Usage'];
@@ -335,8 +339,13 @@ function initialiserProduit() {
   const bonASavoir = (produit.bon_a_savoir ?? []).map((item) => `<li>${echapper(item)}</li>`).join('');
   const entretien = (produit.entretien ?? []).map((item) => `<li>${echapper(item)}</li>`).join('');
   const faq = (produit.faq ?? []).map((item) => `<details><summary>${echapper(item.question)}</summary><p>${echapper(item.reponse)}</p></details>`).join('');
+  const mentionIllustration = photoIllustration(produit)
+    ? '<p class="muted small">Photo d\'illustration</p>' : '';
   conteneur.innerHTML = `<div class="product-detail">
-    <img src="${echapper(produit.image)}" ${attributsSrcset(produit.image, '(max-width: 640px) 100vw, 50vw')} alt="${echapper(altProduit(produit))}" width="800" height="800" loading="eager" decoding="async" fetchpriority="high">
+    <div class="product-media">
+      <img src="${echapper(produit.image)}" ${attributsSrcset(produit.image, '(max-width: 640px) 100vw, 50vw')} alt="${echapper(altProduit(produit))}" width="800" height="800" loading="eager" decoding="async" fetchpriority="high">
+      ${mentionIllustration}
+    </div>
     <div>
       <p class="muted">${echapper(produit.marque)}</p>
       <h1>${echapper(produit.nom)}</h1>
