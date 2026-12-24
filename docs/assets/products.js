@@ -124,7 +124,29 @@ const PRODUITS = [
     { question:"Est-elle pliable ?", reponse:"À confirmer sur la fiche technique du fournisseur. Vérifiez ce point avant l’achat." }
   ]
 },
-  { id:'t2', nom:'Trottinette électrique 120a 650W 40km noir', categorie:'MOBILITE', marque:'YEEP.ME', prix:487.44, stock:8, note:4, description:'Trottinette électrique 650W, autonomie jusqu\u2019à 40 km, pliable.', image: img('1609630875171-b1321377ee65'), specs:{'Puissance':'650W','Autonomie':'40 km'} },
+  {
+  id:'t2',
+  nom:'Trottinette électrique 120a 650W 40km noir',
+  categorie:'MOBILITE',
+  marque:'YEEP.ME',
+  prix:439,
+  promo:true,
+  stock:8,
+  note:4,
+  description:"Conçue pour allier puissance, confort et sécurité sur tous vos trajets quotidiens. Ses roues larges tubeless de 12″ améliorent l’adhérence et absorbent mieux les irrégularités de la route, tandis que son moteur 650 W assure une accélération fluide et une vitesse maximale conforme à la réglementation (≈ 25 km/h). La trottinette est équipée d’un système de freinage combiné très efficace (frein à disque + frein électronique), d’un tableau de bord digital pour suivre vos données de trajet, et d’un contrôleur intelligent qui optimise la puissance en montée et récupère l’énergie en descente.",
+  image:'assets/t2-120a-noir.jpg',
+  specs:{
+    'Moteur':'650 W, brushless (sans entretien)',
+    'Autonomie':'40 km',
+    'Roues':'12 pouces, tubeless',
+    'Batterie':'10,4 Ah',
+    'Freins':'Frein à disque + frein électronique',
+    'Tableau de bord':'Digital',
+    'Sécurité':'Double frein, plateau antidérapant, feux et clignotants',
+    'Connectivité':'Sécurisée et connectée',
+    'Vitesse maximale':'≈ 25 km/h'
+  }
+},
   { id:'t3', nom:'Trottinette électrique TX2 double moteur 500 W', categorie:'MOBILITE', marque:'FANTIC', prix:337.94, stock:5, note:4, description:'Trottinette double moteur 500W, suspensions avant et arrière, écran LCD.', image: img('1593941707882-a5bba14938c7'), specs:{'Moteurs':'Double 500W','Écran':'LCD'} },
   {
   id:'t4',
