@@ -163,6 +163,7 @@ function injecterStructure() {
         <p class="notice">Votre demande de commande sera envoyée par e-mail. Une facture pour virement hors ligne vous sera ensuite transmise.</p>
         <a id="cart-contact" class="button" href="contact.html">Demander une commande</a>
         <button class="button secondary" type="button" data-close-cart>Continuer mes achats</button>
+        <p class="muted small">Besoin d’aide ? <a href="https://chatpage.app/?widget_id=yntai2y1zea4g1qxxzpf" target="_blank" rel="noopener noreferrer">Ouvrir le chat Chatway</a></p>
       </div>
     </dialog><div id="toast" class="toast" role="status"></div>`);
   }
