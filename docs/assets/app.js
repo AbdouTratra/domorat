@@ -333,6 +333,109 @@ function initialiserContact() {
   });
 }
 
+function initialiserCarrouselAvis() {
+  const carrousels = $$('[data-carrousel-avis]');
+  carrousels.forEach((carrousel) => {
+    const piste = $('[data-carrousel-track]', carrousel);
+    const precedent = $('[data-avis-prev]', carrousel);
+    const suivant = $('[data-avis-next]', carrousel);
+    const pause = $('[data-avis-pause]', carrousel);
+    const conteneurPoints = $('[data-avis-dots]', carrousel);
+    if (!piste || !precedent || !suivant || !pause || !conteneurPoints) return;
+    const vues = $$('.avis-card', piste);
+    if (vues.length < 2) return;
+
+    const reduitMouvement = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let index = 0;
+    let minuteur = null;
+    let enPause = reduitMouvement;
+
+    if (reduitMouvement) pause.hidden = true;
+
+    const points = vues.map((_, i) => {
+      const point = document.createElement('button');
+      point.type = 'button';
+      point.className = 'carrousel-dot';
+      point.setAttribute('aria-label', `Aller à l’avis ${i + 1}`);
+      point.addEventListener('click', () => allerÀ(i));
+      conteneurPoints.appendChild(point);
+      return point;
+    });
+
+    function majIndex(nouvelIndex) {
+      index = (nouvelIndex + vues.length) % vues.length;
+      points.forEach((point, i) => point.setAttribute('aria-current', i === index ? 'true' : 'false'));
+    }
+
+    function allerÀ(nouvelIndex) {
+      index = (nouvelIndex + vues.length) % vues.length;
+      piste.scrollTo({ left: vues[index].offsetLeft, behavior: reduitMouvement ? 'auto' : 'smooth' });
+      majIndex(index);
+    }
+
+    function arreter() {
+      if (minuteur) clearInterval(minuteur);
+      minuteur = null;
+    }
+
+    function demarrer() {
+      arreter();
+      if (enPause || reduitMouvement) return;
+      minuteur = setInterval(() => allerÀ(index + 1), 6000);
+    }
+
+    precedent.addEventListener('click', () => { allerÀ(index - 1); demarrer(); });
+    suivant.addEventListener('click', () => { allerÀ(index + 1); demarrer(); });
+    pause.addEventListener('click', () => {
+      enPause = !enPause;
+      pause.setAttribute('aria-pressed', String(enPause));
+      pause.textContent = enPause ? 'Reprendre' : 'Pause';
+      if (enPause) arreter(); else demarrer();
+    });
+
+    piste.addEventListener('keydown', (event) => {
+      if (event.key === 'ArrowLeft') { event.preventDefault(); allerÀ(index - 1); }
+      if (event.key === 'ArrowRight') { event.preventDefault(); allerÀ(index + 1); }
+      if (event.key === 'Home') { event.preventDefault(); allerÀ(0); }
+      if (event.key === 'End') { event.preventDefault(); allerÀ(vues.length - 1); }
+    });
+    piste.addEventListener('mouseenter', arreter);
+    piste.addEventListener('mouseleave', demarrer);
+    piste.addEventListener('focusin', arreter);
+    piste.addEventListener('focusout', demarrer);
+
+    let glisser = false;
+    let departX = 0;
+    let departDefilement = 0;
+    piste.addEventListener('pointerdown', (event) => {
+      if (event.pointerType !== 'mouse') return;
+      glisser = true;
+      departX = event.clientX;
+      departDefilement = piste.scrollLeft;
+      piste.setPointerCapture(event.pointerId);
+      arreter();
+    });
+    piste.addEventListener('pointermove', (event) => {
+      if (!glisser) return;
+      piste.scrollLeft = departDefilement - (event.clientX - departX);
+    });
+    const finirGlisser = () => { glisser = false; demarrer(); };
+    piste.addEventListener('pointerup', finirGlisser);
+    piste.addEventListener('pointercancel', finirGlisser);
+
+    piste.addEventListener('scroll', () => {
+      const proche = vues.reduce((meilleur, vue, i) => {
+        const distance = Math.abs(vue.offsetLeft - piste.scrollLeft);
+        return distance < meilleur.distance ? { index: i, distance } : meilleur;
+      }, { index: 0, distance: Infinity });
+      majIndex(proche.index);
+    }, { passive: true });
+
+    majIndex(0);
+    demarrer();
+  });
+}
+
 document.addEventListener('click', (event) => {
   const ajout = event.target.closest('[data-add]');
   if (ajout) ajouterPanier(ajout.dataset.add);
@@ -356,3 +459,4 @@ initialiserAccueil();
 initialiserCatalogue();
 initialiserProduit();
 initialiserContact();
+initialiserCarrouselAvis();
