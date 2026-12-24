@@ -1,4 +1,4 @@
-const img = (id) => 'https://images.unsplash.com/photo-' + id + '?w=800&q=80';
+const img = (id) => 'https://images.unsplash.com/photo-' + id + '?w=800&q=80&auto=format';
 
 const CATEGORIES = [
   { valeur: 'HIGH_TECH',       label: 'High-Tech',           icone: 'tv',           image: img('1517336714731-489689fd1ca8') },
