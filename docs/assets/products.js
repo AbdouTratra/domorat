@@ -289,7 +289,32 @@ const PRODUITS = [
   }
 },
   { id:'t8', nom:'Casque de protection avec feu de route et stop taille S/M (54-58)', categorie:'MOBILITE', marque:'YEEP.ME', prix:51.94, stock:20, note:4, description:'Casque de protection avec feux de route et stop arrière, taille S/M (54-58 cm).', image: img('1594736797933-d0501ba2fe65'), specs:{'Taille':'S/M (54-58)','Éclairage':'Avant + stop'} },
-  { id:'t9', nom:'Casque de protection avec feu de route et stop taille L/XL (58-61)', categorie:'MOBILITE', marque:'YEEP.ME', prix:51.94, stock:18, note:4, description:'Casque de protection avec feux de route et stop arrière, taille L/XL (58-61 cm).', image: img('1594736797933-d0501ba2fe65'), specs:{'Taille':'L/XL (58-61)','Éclairage':'Avant + stop'} },
+  {
+  id:'t9',
+  nom:'Casque de protection avec feu de route et stop taille L/XL (58-61)',
+  categorie:'MOBILITE',
+  marque:'YEEP.ME',
+  prix:44,
+  stock:18,
+  note:4,
+  description:"Le casque de protection avec feu de route et stop H60 sert à offrir une sécurité optimale lors de vos déplacements urbains à vélo, trottinette ou moto. Il est équipé de feux avant et arrière intégrés, avec une LED blanche pour l’éclairage de route et une LED rouge qui clignote intensément au freinage pour avertir les autres usagers. Ce casque rigide est conforme aux normes CE (EN1078), assurant une protection efficace. La taille L/XL s’ajuste facilement grâce à un système de molette et convient aux circonférences de tête entre 58 cm et 61 cm. Sa batterie rechargeable via USB offre une autonomie de 8 à 10 heures, selon le mode d’éclairage. Trois modes d’éclairage sont disponibles : continu, clignotant et stop. Le casque dispose aussi d’un indicateur de batterie, permettant de suivre le niveau restant. La doublure intérieure en mousse est amovible et lavable pour un entretien facile. Le système de ventilation intégré maintient une température agréable, réduisant la surchauffe pendant l’utilisation.",
+  image:'assets/t9-casque-h60-l-xl.jpg',
+  specs:{
+    'Modèle':'H60',
+    'Taille':'L/XL (58-61 cm)',
+    'Norme':'CE (EN1078)',
+    'Éclairage':'LED blanche avant + LED rouge arrière/stop',
+    'Autonomie':'8 à 10 heures selon le mode d’éclairage',
+    'Recharge':'USB',
+    'Modes d’éclairage':'Continu, clignotant et stop',
+    'Indicateur de batterie':'Inclus',
+    'Doublure':'Mousse amovible et lavable',
+    'Ventilation':'Intégrée',
+    'Réglage':'Molette',
+    'Garantie':'2 ans',
+    'Livraison à domicile':'Disponible'
+  }
+},
   { id:'t10', nom:'Trottinette électrique 100A Sport 750W Noir', categorie:'MOBILITE', marque:'YEEP.ME', prix:447.85, stock:6, note:5, description:'Trottinette 100A Sport, moteur 750W, construction renforcée pour un usage intensif.', image: img('1609630875171-b1321377ee65'), specs:{'Puissance':'750W','Usage':'Sport'} },
   { id:'i1', nom:'Imprimante laser B415 4-en-1 Mono 47ppm R/V LAN/WiFi', categorie:'PERIPHERIQUES', marque:'Xerox', prix:779.94, stock:5, note:4, description:'Imprimante laser monochrome 4-en-1 (impression, copie, scan, fax), 47 ppm recto/verso.', image: img('1612817159949-195b6eb9e31a'), specs:{'Vitesse':'47 ppm','Fonctions':'4-en-1','Connectivité':'LAN/WiFi'} },
   { id:'i2', nom:'Imprimante laser B310 Mono 40ppm R/V LAN/WiFi', categorie:'PERIPHERIQUES', marque:'Xerox', prix:191.69, stock:9, note:4, description:'Imprimante laser monochrome 40 ppm avec impression recto/verso automatique.', image: img('1612817159949-195b6eb9e31a'), specs:{'Vitesse':'40 ppm','Recto/verso':'Automatique'} },
