@@ -184,13 +184,20 @@ function injecterStructure() {
   $('[data-menu-toggle]')?.addEventListener('click', () => $('#main-nav')?.classList.toggle('open'));
 }
 
+function afficherPrix(produit, classe = 'price') {
+  const ancien = produit.prix_initial && produit.prix_initial > produit.prix
+    ? `<s class="price-old">${eur.format(produit.prix_initial)}</s> ` : '';
+  const badge = produit.promo ? '<span class="badge-promo">Promo</span> ' : '';
+  return `<p class="${classe}">${badge}${ancien}${eur.format(produit.prix)}</p>`;
+}
+
 function carteProduit(produit) {
   return `<article class="product-card">
     <a href="produit.html?id=${encodeURIComponent(produit.id)}"><img src="${produit.image}" alt="${echapper(produit.nom)}" loading="lazy"></a>
     <div class="product-card-body">
       <p class="muted small">${echapper(produit.marque)}</p>
       <h3><a href="produit.html?id=${encodeURIComponent(produit.id)}">${echapper(produit.nom)}</a></h3>
-      <p class="price">${eur.format(produit.prix)}</p>
+      ${afficherPrix(produit)}
       <button class="button small" type="button" data-add="${produit.id}">Ajouter au panier</button>
     </div>
   </article>`;
@@ -263,16 +270,24 @@ function initialiserProduit() {
   const nom = $('#product-name');
   if (nom) nom.textContent = produit.nom;
   const specs = Object.entries(produit.specs ?? {}).map(([cle, valeur]) => `<tr><th>${echapper(cle)}</th><td>${echapper(valeur)}</td></tr>`).join('');
+  const avantages = (produit.avantages ?? []).map((item) => `<li>${echapper(item)}</li>`).join('');
+  const bonASavoir = (produit.bon_a_savoir ?? []).map((item) => `<li>${echapper(item)}</li>`).join('');
+  const entretien = (produit.entretien ?? []).map((item) => `<li>${echapper(item)}</li>`).join('');
+  const faq = (produit.faq ?? []).map((item) => `<details><summary>${echapper(item.question)}</summary><p>${echapper(item.reponse)}</p></details>`).join('');
   conteneur.innerHTML = `<div class="product-detail">
     <img src="${produit.image}" alt="${echapper(produit.nom)}">
     <div>
       <p class="muted">${echapper(produit.marque)}</p>
       <h1>${echapper(produit.nom)}</h1>
-      <p class="price-large">${eur.format(produit.prix)}</p>
+      ${afficherPrix(produit, 'price-large')}
       <p class="${produit.stock > 0 ? 'muted' : ''}">${produit.stock > 0 ? `En stock (${produit.stock} disponibles)` : 'Rupture de stock'}</p>
       <p>${echapper(produit.description)}</p>
       ${specs ? `<table class="specs"><tbody>${specs}</tbody></table>` : ''}
       <p><button class="button" type="button" data-add="${produit.id}" ${produit.stock <= 0 ? 'disabled' : ''}>Ajouter au panier</button></p>
+      ${avantages ? `<section><h2>Pourquoi choisir ce modèle ?</h2><ul>${avantages}</ul></section>` : ''}
+      ${bonASavoir ? `<section><h2>Bon à savoir</h2><ul>${bonASavoir}</ul></section>` : ''}
+      ${entretien ? `<section><h2>Entretien et sécurité</h2><ul>${entretien}</ul></section>` : ''}
+      ${faq ? `<section><h2>Questions fréquentes</h2>${faq}</section>` : ''}
     </div>
   </div>`;
 }
