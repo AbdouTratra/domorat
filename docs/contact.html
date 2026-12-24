@@ -22,12 +22,22 @@
     </div>
     <section class="card">
       <h2>Envoyer une demande</h2>
-      <p class="muted">Envoyez votre demande ou votre commande par e-mail via Formspree.</p>
+      <p class="muted">Décrivez votre demande ou votre commande. Nous vous répondrons par e-mail.</p>
       <form id="contact-form" class="space">
         <div class="grid-2">
           <label>Nom<input id="contact-name" class="input" required maxlength="120" autocomplete="name"></label>
           <label>E-mail<input id="contact-email" class="input" type="email" required maxlength="254" autocomplete="email"></label>
         </div>
+        <div class="grid-2">
+          <label>Téléphone<input id="contact-phone" class="input" type="tel" maxlength="30" autocomplete="tel" placeholder="06 12 34 56 78"></label>
+          <label>Mode de paiement
+            <select id="contact-payment" class="input">
+              <option value="Virement hors ligne après facture">Virement hors ligne après facture</option>
+              <option value="À confirmer avec Domorat">À confirmer avec Domorat</option>
+            </select>
+          </label>
+        </div>
+        <label>Adresse de livraison<input id="contact-address" class="input" maxlength="300" autocomplete="street-address" placeholder="À compléter pour une livraison"></label>
         <label>Message<textarea id="contact-message" class="textarea" required maxlength="5000"></textarea></label>
         <button class="button" type="submit">Envoyer ma demande</button>
         <p id="contact-feedback" class="muted small" role="status"></p>

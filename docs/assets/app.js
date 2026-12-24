@@ -194,7 +194,7 @@ function initialiserAccueil() {
   const grilleCategories = $('#category-grid');
   if (grilleCategories) {
     grilleCategories.innerHTML = categories.map((categorie) => `<a class="category-card" href="produits.html?categorie=${encodeURIComponent(categorie.valeur)}">
-      <span class="category-icon">◆</span><span>${echapper(categorie.label)}</span>
+      <img class="category-image" src="${categorie.image}" alt="${echapper(categorie.label)}" loading="lazy"><span>${echapper(categorie.label)}</span>
     </a>`).join('');
   }
   const produitsVedettes = $('#featured-products');
@@ -275,18 +275,29 @@ function initialiserContact() {
   const formulaire = $('#contact-form');
   if (!formulaire) return;
   const commande = new URLSearchParams(location.search).get('commande');
-  if (commande) $('#contact-message').value = `Bonjour,\n\nJe souhaite passer la commande suivante :\n${commande}\n\n`;
+  if (commande) {
+    $('#contact-message').value = `Bonjour,\n\nJe souhaite passer la commande suivante :\n${commande}\n\n`;
+    $('#contact-phone').required = true;
+    $('#contact-address').required = true;
+  }
   const feedback = $('#contact-feedback');
   const bouton = $('button[type="submit"]', formulaire);
   formulaire.addEventListener('submit', async (event) => {
     event.preventDefault();
     const nom = $('#contact-name').value.trim();
     const email = $('#contact-email').value.trim();
+    const telephone = $('#contact-phone').value.trim();
+    const adresse = $('#contact-address').value.trim();
+    const paiement = $('#contact-payment').value;
     const message = $('#contact-message').value.trim();
     const endpoint = window.DOMORAT_FORMSPREE_ENDPOINT;
+    const sujet = commande ? `Commande Domorat de ${nom}` : `Demande Domorat de ${nom}`;
     if (!endpoint) {
-      const sujet = `Demande Domorat de ${nom}`;
-      const corps = `Nom : ${nom}\nE-mail : ${email}\n\n${message}`;
+      const details = [`Nom : ${nom}`, `E-mail : ${email}`];
+      if (telephone) details.push(`Téléphone : ${telephone}`);
+      if (adresse) details.push(`Adresse de livraison : ${adresse}`);
+      if (paiement) details.push(`Mode de paiement : ${paiement}`);
+      const corps = `${details.join('\n')}\n\n${message}`;
       location.href = `mailto:support@domorat.com?subject=${encodeURIComponent(sujet)}&body=${encodeURIComponent(corps)}`;
       return;
     }
@@ -299,12 +310,14 @@ function initialiserContact() {
       const reponse = await fetch(endpoint, {
         method: 'POST',
         headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
-        body: JSON.stringify({ nom, email, message, _subject: `Demande Domorat de ${nom}` }),
+        body: JSON.stringify({ nom, email, telephone, adresse_livraison: adresse, mode_paiement: paiement, message, _subject: sujet }),
       });
       if (!reponse.ok) throw new Error('Envoi impossible');
       if (feedback) {
         feedback.className = 'small success';
-        feedback.textContent = 'Votre demande a bien été envoyée. Nous vous enverrons la facture par e-mail.';
+        feedback.textContent = commande
+          ? 'Votre commande a bien été envoyée. Nous vous enverrons la facture par e-mail.'
+          : 'Votre demande a bien été envoyée. Nous vous répondrons par e-mail.';
       }
       formulaire.reset();
     } catch {

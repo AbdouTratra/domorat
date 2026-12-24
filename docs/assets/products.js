@@ -1,17 +1,17 @@
 const img = (id) => 'https://images.unsplash.com/photo-' + id + '?w=800&q=80';
 
 const CATEGORIES = [
-  { valeur: 'HIGH_TECH',       label: 'High-Tech',           icone: 'tv' },
-  { valeur: 'ELECTROMENAGER',  label: 'Électroménager',      icone: 'refrigerator' },
-  { valeur: 'CUISINE',         label: 'Cuisine',             icone: 'chef-hat' },
-  { valeur: 'MOBILIER',        label: 'Mobilier & Literie',  icone: 'bed-double' },
-  { valeur: 'DECORATION',      label: 'Décoration',          icone: 'sofa' },
-  { valeur: 'BRICOLAGE',       label: 'Bricolage',           icone: 'wrench' },
-  { valeur: 'JARDIN',          label: 'Jardin',              icone: 'trees' },
-  { valeur: 'ANIMALERIE',      label: 'Animalerie',          icone: 'paw-print' },
-  { valeur: 'CLIMATISATION',   label: 'Climatisation',       icone: 'wind' },
-  { valeur: 'MOBILITE',        label: 'Mobilité urbaine',    icone: 'bike' },
-  { valeur: 'PERIPHERIQUES',   label: 'Périphériques',       icone: 'printer' },
+  { valeur: 'HIGH_TECH',       label: 'High-Tech',           icone: 'tv',           image: img('1517336714731-489689fd1ca8') },
+  { valeur: 'ELECTROMENAGER',  label: 'Électroménager',      icone: 'refrigerator', image: img('1571175443880-49e1d25b2bc5') },
+  { valeur: 'CUISINE',         label: 'Cuisine',             icone: 'chef-hat',     image: img('1570222094114-d054a817e56b') },
+  { valeur: 'MOBILIER',        label: 'Mobilier & Literie',  icone: 'bed-double',   image: img('1555041469-a586c61ea9bc') },
+  { valeur: 'DECORATION',      label: 'Décoration',          icone: 'sofa',         image: img('1507473885765-e6ed057f782c') },
+  { valeur: 'BRICOLAGE',       label: 'Bricolage',           icone: 'wrench',       image: img('1572981779307-38b8cabb2407') },
+  { valeur: 'JARDIN',          label: 'Jardin',              icone: 'trees',        image: img('1416879595882-3373a0480b5b') },
+  { valeur: 'ANIMALERIE',      label: 'Animalerie',          icone: 'paw-print',    image: img('1552053831-71594a27632d') },
+  { valeur: 'CLIMATISATION',   label: 'Climatisation',       icone: 'wind',         image: img('1631545806609-c2b997657e6c') },
+  { valeur: 'MOBILITE',        label: 'Mobilité urbaine',    icone: 'bike',         image: img('1558981403-c5f9899a28bc') },
+  { valeur: 'PERIPHERIQUES',   label: 'Périphériques',       icone: 'printer',      image: img('1612817159949-195b6eb9e31a') },
 ];
 
 const PRODUITS = [
