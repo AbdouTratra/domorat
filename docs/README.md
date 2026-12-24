@@ -8,7 +8,7 @@ Site HTML/CSS/JavaScript sans base de données ni Auth0.
 - Panier persistant dans le navigateur
 - Demandes et commandes envoyées par e-mail à **support@domorat.com**
 - Facture envoyée par e-mail après la demande de commande
-- Paiement par **virement hors ligne** après réception de la facture
+- Règlement par **virement bancaire après émission de votre facture**
 
 ## Formulaires
 
