@@ -99,7 +99,7 @@ details.faq-item p { padding: 0 16px 16px; color: var(--muted); }
 .toast { position: fixed; left: 50%; bottom: 24px; z-index: 100; max-width: calc(100% - 32px); padding: 12px 18px; border-radius: 12px; background: #0f172a; color: #fff; opacity: 0; transform: translate(-50%, 20px); transition: .2s; pointer-events: none; }
 .toast.visible { opacity: 1; transform: translate(-50%, 0); }
 .site-footer { margin-top: 60px; padding: 36px 0 20px; background: #0f172a; color: #cbd5e1; }
-.footer-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 28px; }
+.footer-grid { display: grid; grid-template-columns: 1.5fr repeat(4, 1fr); gap: 28px; }
 .site-footer h3 { color: #fff; font-size: 16px; }
 .site-footer a { color: #cbd5e1; }
 .site-footer ul { padding: 0; list-style: none; }

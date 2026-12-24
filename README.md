@@ -5,7 +5,7 @@ Site e-commerce statique en HTML, CSS et JavaScript, sans base de données ni Au
 ## Fonctionnement
 
 - Catalogue, fiches produits et panier dans le navigateur
-- Demandes et commandes envoyées via **Formspree** à **support@domorat.com**
+- Demandes et commandes envoyées par e-mail à **support@domorat.com**
 - Facture envoyée par e-mail après la demande de commande
 - Paiement par **virement hors ligne** après réception de la facture
 
@@ -20,15 +20,9 @@ Le site est disponible dans le dossier `docs/`. Après la fusion de la PR :
 
 GitHub Pages fournit automatiquement le HTTPS à l’adresse `https://abdoutratra.github.io/domorat/`.
 
-## Formspree
+## Formulaires
 
-L’URL du formulaire est configurée dans `docs/assets/config.js` :
-
-```js
-window.DOMORAT_FORMSPREE_ENDPOINT = 'https://formspree.io/f/xyejpwny';
-```
-
-Les notifications doivent être configurées dans Formspree vers **support@domorat.com**.
+L’URL du formulaire est configurée dans `docs/assets/config.js`. Les notifications doivent être envoyées à **support@domorat.com**.
 
 ## Test local
 
