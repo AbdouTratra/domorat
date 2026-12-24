@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Valider ma commande — Domorat</title>
+  <meta name="description" content="Finalisez votre commande Domorat et recevez votre facture par e-mail pour virement hors ligne.">
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script id="chatway" async="true" src="https://cdn.chatway.app/widget.js?id=KMNSZKi19BDP"></script>
+  <script src="assets/config.js" defer></script>
+  <script src="assets/products.js" defer></script>
+  <script src="assets/app.js" defer></script>
+  <script src="assets/commande.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Aller au contenu</a>
+  <div id="site-header"></div>
+  <main id="main-content" class="container page space">
+    <div><h1>Valider ma commande</h1><p class="lead">Complétez vos informations de contact et de livraison. Vous recevrez ensuite votre facture par e-mail.</p></div>
+    <p id="commande-resume" class="notice" hidden></p>
+    <form id="order-form" class="space">
+      <input type="hidden" name="produit_ref" id="order-product-ref" value="PANIER">
+      <input type="hidden" name="commande_resume" id="order-resume" value="">
+      <label>Quantité<input id="order-quantity" type="number" name="quantite" min="1" value="1" required></label>
+      <div class="grid-2">
+        <label>Nom complet <input type="text" name="nom" required autocomplete="name"></label>
+        <label>E-mail <input type="email" name="email" required autocomplete="email"></label>
+      </div>
+      <label>Confirmer l’e-mail <input type="email" name="email_confirm" required autocomplete="email"></label>
+      <label>Téléphone <input type="tel" name="tel" autocomplete="tel"></label>
+      <label>Adresse <input type="text" name="adresse1" required autocomplete="address-line1"></label>
+      <label>Complément <input type="text" name="adresse2" autocomplete="address-line2"></label>
+      <div class="grid-2">
+        <label>Code postal <input type="text" name="cp" required autocomplete="postal-code"></label>
+        <label>Ville <input type="text" name="ville" required autocomplete="address-level2"></label>
+      </div>
+      <label>Pays
+        <select name="pays" required autocomplete="country">
+          <option value="">-- Choisissez un pays --</option>
+          <optgroup label="France & territoires d’outre-mer">
+            <option value="FR">France métropolitaine</option>
+            <option value="RE">La Réunion</option>
+            <option value="MQ">Martinique</option>
+            <option value="GP">Guadeloupe</option>
+            <option value="MF">Saint-Martin</option>
+            <option value="BL">Saint-Barthélemy</option>
+          </optgroup>
+          <optgroup label="Espace Schengen">
+            <option value="DE">Allemagne</option>
+            <option value="AT">Autriche</option>
+            <option value="BE">Belgique</option>
+            <option value="BG">Bulgarie</option>
+            <option value="HR">Croatie</option>
+            <option value="DK">Danemark</option>
+            <option value="ES">Espagne</option>
+            <option value="EE">Estonie</option>
+            <option value="FI">Finlande</option>
+            <option value="GR">Grèce</option>
+            <option value="HU">Hongrie</option>
+            <option value="IS">Islande</option>
+            <option value="IT">Italie</option>
+            <option value="LV">Lettonie</option>
+            <option value="LI">Liechtenstein</option>
+            <option value="LT">Lituanie</option>
+            <option value="LU">Luxembourg</option>
+            <option value="MT">Malte</option>
+            <option value="NO">Norvège</option>
+            <option value="NL">Pays-Bas</option>
+            <option value="PL">Pologne</option>
+            <option value="PT">Portugal</option>
+            <option value="CZ">République tchèque</option>
+            <option value="RO">Roumanie</option>
+            <option value="SK">Slovaquie</option>
+            <option value="SI">Slovénie</option>
+            <option value="SE">Suède</option>
+            <option value="CH">Suisse</option>
+          </optgroup>
+          <optgroup label="Autres destinations">
+            <option value="MU">Île Maurice</option>
+          </optgroup>
+        </select>
+      </label>
+      <label>Mode de livraison
+        <select name="livraison" required>
+          <option value="domicile">Livraison à domicile</option>
+          <option value="relais">Point relais</option>
+          <option value="retrait">Retrait en boutique</option>
+        </select>
+      </label>
+      <fieldset>
+        <legend>Mode de paiement</legend>
+        <label><input type="radio" name="paiement" value="virement" checked required> Virement hors ligne après facture</label>
+        <p class="muted small">La facture vous sera envoyée par e-mail après votre commande.</p>
+      </fieldset>
+      <label><input type="checkbox" name="cgv" required> J’accepte les <a href="cgv.html">CGV</a></label>
+      <label><input type="checkbox" name="rgpd" required> J’accepte la <a href="confidentialite.html">politique de confidentialité</a></label>
+      <label><input type="checkbox" name="newsletter"> Je souhaite recevoir la newsletter</label>
+      <button class="button" type="submit">Valider ma commande</button>
+      <p id="order-feedback" class="muted small" role="status"></p>
+      <p class="muted small">Besoin d’aide ? <a href="https://chatpage.app/?widget_id=yntai2y1zea4g1qxxzpf" target="_blank" rel="noopener noreferrer">Ouvrir le chat Chatway</a></p>
+    </form>
+    <p class="muted small">Besoin d’aide par téléphone ? <a href="tel:+33757754048">Appel : 07 57 75 40 48</a> ou <a href="sms:+33757754048">envoyez un SMS</a>.</p>
+  </main>
+  <div id="site-footer"></div>
+  <noscript><p class="noscript">Activez JavaScript pour valider votre commande, ou écrivez à <a href="mailto:support@domorat.com">support@domorat.com</a>.</p></noscript>
+</body>
+</html>

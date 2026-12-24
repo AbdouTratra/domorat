@@ -77,7 +77,7 @@ function rendrePanier() {
   const total = $('#cart-total');
   if (total) total.innerHTML = `<p><strong>Total : ${eur.format(totalPanier())}</strong></p>`;
   const contact = $('#cart-contact');
-  if (contact) contact.href = `contact.html?commande=${encodeURIComponent(resumePanier())}`;
+  if (contact) contact.href = `commande.html?commande=${encodeURIComponent(resumePanier())}`;
 }
 
 function ajouterPanier(id) {
@@ -161,7 +161,7 @@ function injecterStructure() {
         <div id="cart-lines" class="cart-lines"></div>
         <div id="cart-total"></div>
         <p class="notice">Votre demande de commande sera envoyée par e-mail. Une facture pour virement hors ligne vous sera ensuite transmise.</p>
-        <a id="cart-contact" class="button" href="contact.html">Demander une commande</a>
+        <a id="cart-contact" class="button" href="commande.html">Valider ma commande</a>
         <button class="button secondary" type="button" data-close-cart>Continuer mes achats</button>
         <p class="muted small">Besoin d’aide ? <a href="https://chatpage.app/?widget_id=yntai2y1zea4g1qxxzpf" target="_blank" rel="noopener noreferrer">Ouvrir le chat Chatway</a></p>
       </div>
