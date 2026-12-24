@@ -337,7 +337,7 @@ function initialiserContact() {
       if (feedback) {
         feedback.className = 'small success';
         feedback.textContent = commande
-          ? 'Votre commande a bien été envoyée. Nous vous enverrons la facture par e-mail.'
+          ? 'Votre commande a bien été envoyée. Un e-mail avec votre facture et le récapitulatif de votre commande vous est envoyé immédiatement.'
           : 'Votre demande a bien été envoyée. Nous vous répondrons par e-mail.';
       }
       formulaire.reset();
