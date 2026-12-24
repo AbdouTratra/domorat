@@ -125,7 +125,31 @@ const PRODUITS = [
   ]
 },
   { id:'t2', nom:'Trottinette électrique 120a 650W 40km noir', categorie:'MOBILITE', marque:'YEEP.ME', prix:487.44, stock:8, note:4, description:'Trottinette électrique 650W, autonomie jusqu\u2019à 40 km, pliable.', image: img('1609630875171-b1321377ee65'), specs:{'Puissance':'650W','Autonomie':'40 km'} },
-  { id:'t3', nom:'Trottinette électrique TX2 double moteur 500 W', categorie:'MOBILITE', marque:'FANTIC', prix:337.94, stock:5, note:4, description:'Trottinette double moteur 500W, suspensions avant et arrière, écran LCD.', image: img('1593941707882-a5bba14938c7'), specs:{'Moteurs':'Double 500W','Écran':'LCD'} },
+  {
+  id:'t3',
+  nom:'Trottinette électrique TX2 double moteur 500 W',
+  categorie:'MOBILITE',
+  marque:'FANTIC',
+  prix:337.94,
+  stock:5,
+  note:4,
+  description:"La Fantic TX2 se distingue par son système de double moteur (avant et arrière) qui offre une motricité et une capacité de franchissement supérieures. Compacte et légère, elle est conçue pour la mobilité urbaine avec trois modes de conduite (6 km/h, 20 km/h, et 25 km/h max). Sa suspension avant de 3 cm et ses roues de 8,5 pouces assurent stabilité et précision sur tous les terrains.",
+  image:'assets/t3-fantic-tx2.jpg',
+  specs:{
+    'Moteur':'Double moteur 500 W',
+    'Vitesse maximale':'25 km/h',
+    'Modes de conduite':'6 km/h, 20 km/h et 25 km/h max',
+    'Batterie':'369 Wh',
+    'Autonomie':'25 km',
+    'Roues':'8,5 pouces, airless (sans chambre à air)',
+    'Suspension avant':'3 cm',
+    'Poids':'13,9 kg',
+    'Charge':'5 heures',
+    'Pente maximale':'17 %',
+    'Dimensions pliées':'1102 x 180 x 480 mm',
+    'Sécurité':'Enregistrement par empreinte digitale'
+  }
+},
   { id:'t4', nom:'Trottinette électrique 80N EVO+ gris', categorie:'MOBILITE', marque:'YEEP.ME', prix:272.35, stock:10, note:4, description:'Trottinette EVO+ légère et compacte, idéale pour les trajets quotidiens.', image: img('1558981403-c5f9899a28bc'), specs:{'Modèle':'80N EVO+'} },
   { id:'t5', nom:'Chambre à air pour trottinettes électriques 10 pouces', categorie:'MOBILITE', marque:'CASR', prix:8.44, stock:40, note:4, description:'Chambre à air de rechange pour roues de trottinettes électriques 10 pouces.', image: img('1609630875171-b1321377ee65'), specs:{'Taille':'10 pouces'} },
   { id:'t6', nom:'Trottinette électrique Evo9 Fighter 7,5 A 400W Gris/Rose', categorie:'MOBILITE', marque:'MOMODESIGN', prix:422.49, stock:4, note:5, description:'Trottinette Evo9 Fighter au design signé MomoDesign, batterie 7,5 Ah, moteur 400W.', image: img('1593941707882-a5bba14938c7'), specs:{'Puissance':'400W','Batterie':'7,5 Ah'} },
