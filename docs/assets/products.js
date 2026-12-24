@@ -126,7 +126,55 @@ const PRODUITS = [
 },
   { id:'t2', nom:'Trottinette électrique 120a 650W 40km noir', categorie:'MOBILITE', marque:'YEEP.ME', prix:487.44, stock:8, note:4, description:'Trottinette électrique 650W, autonomie jusqu\u2019à 40 km, pliable.', image: img('1609630875171-b1321377ee65'), specs:{'Puissance':'650W','Autonomie':'40 km'} },
   { id:'t3', nom:'Trottinette électrique TX2 double moteur 500 W', categorie:'MOBILITE', marque:'FANTIC', prix:337.94, stock:5, note:4, description:'Trottinette double moteur 500W, suspensions avant et arrière, écran LCD.', image: img('1593941707882-a5bba14938c7'), specs:{'Moteurs':'Double 500W','Écran':'LCD'} },
-  { id:'t4', nom:'Trottinette électrique 80N EVO+ gris', categorie:'MOBILITE', marque:'YEEP.ME', prix:272.35, stock:10, note:4, description:'Trottinette EVO+ légère et compacte, idéale pour les trajets quotidiens.', image: img('1558981403-c5f9899a28bc'), specs:{'Modèle':'80N EVO+'} },
+  {
+  id:'t4',
+  nom:'Trottinette électrique 80N EVO+ gris',
+  categorie:'MOBILITE',
+  marque:'YEEP.ME',
+  prix:212.35,
+  stock:10,
+  note:4,
+  description:"La 80N EVO+ Gris est la trottinette idéale pour les trajets urbains du quotidien. Légère, pliable en quelques secondes et certifiée IPX6, elle combine simplicité, sécurité et connectivité pour vous accompagner au travail, à la gare ou en balade.",
+  image:'assets/t4-80n-evo-gris.png',
+  specs:{
+    'Modèle':'80N EVO+',
+    'Moteur':'350 W',
+    'Batterie':'36 V / 7,8 Ah',
+    'Autonomie annoncée':'jusqu’à 30 km',
+    'Roues':'8 pouces',
+    'Poids':'12 kg',
+    'Freins':'triple frein (disque, pied, moteur)',
+    'Étanchéité':'IPX6',
+    'Écran':'tableau de bord digital',
+    'Modes':'5 modes (dont 1 personnalisable via application)',
+    'Garantie':'2 ans'
+  },
+  avantages:[
+    "Légère et maniable : 12 kg seulement, facile à porter dans les transports et à ranger.",
+    "Pliable rapidement : pliage en environ 2 secondes pour passer du trajet au bureau ou au coffre de la voiture.",
+    "Résistante aux intempéries : indice de protection IPX6, adaptée aux trajets sous la pluie modérée.",
+    "Sécurité complète : triple frein (disque, pied et moteur).",
+    "Confort de conduite : roues de 8 pouces et tableau de bord digital (heure, vitesse, distance, mode).",
+    "Connectée : 5 modes de conduite, dont un personnalisable via l’application mobile.",
+    "Autonomie urbaine : jusqu’à 30 km selon les conditions d’utilisation."
+  ],
+  bon_a_savoir:[
+    "Moteur : 350 W — batterie 36 V / 7,8 Ah.",
+    "L’autonomie varie selon le poids, le relief et le mode choisi.",
+    "Garantie : 2 ans."
+  ],
+  entretien:[
+    "Contrôlez la pression des pneus et le serrage des freins tous les mois.",
+    "Évitez les flaques profondes et les jets d’eau haute pression, même avec l’IPX6.",
+    "Portez un casque et des protections.",
+    "Respectez la limitation de vitesse en vigueur dans votre ville."
+  ],
+  faq:[
+    { question:"Est-elle adaptée aux débutants ?", reponse:"Oui : légère, réactive et dotée de plusieurs modes, elle convient bien à un usage urbain quotidien." },
+    { question:"Puis-je la ranger dans un coffre de voiture ?", reponse:"Oui, grâce à son pliage rapide et son poids de 12 kg." },
+    { question:"L’application est-elle obligatoire ?", reponse:"Non, elle est optionnelle ; elle sert à personnaliser un mode de conduite." }
+  ]
+},
   { id:'t5', nom:'Chambre à air pour trottinettes électriques 10 pouces', categorie:'MOBILITE', marque:'CASR', prix:8.44, stock:40, note:4, description:'Chambre à air de rechange pour roues de trottinettes électriques 10 pouces.', image: img('1609630875171-b1321377ee65'), specs:{'Taille':'10 pouces'} },
   { id:'t6', nom:'Trottinette électrique Evo9 Fighter 7,5 A 400W Gris/Rose', categorie:'MOBILITE', marque:'MOMODESIGN', prix:422.49, stock:4, note:5, description:'Trottinette Evo9 Fighter au design signé MomoDesign, batterie 7,5 Ah, moteur 400W.', image: img('1593941707882-a5bba14938c7'), specs:{'Puissance':'400W','Batterie':'7,5 Ah'} },
   { id:'t7', nom:'Trottinette électrique GT3 Max 400 W noir', categorie:'MOBILITE', marque:'NAVEE', prix:486.85, stock:7, note:4, description:'Trottinette GT3 Max, moteur 400W, freinage double et guidon pliable.', image: img('1558981403-c5f9899a28bc'), specs:{'Puissance':'400W','Freinage':'Double'} },
