@@ -18,6 +18,25 @@ function echapper(value) {
     .replace(/'/g, '&#39;');
 }
 
+function attributsSrcset(image, sizes) {
+  if (!image.startsWith('https://images.unsplash.com/')) return '';
+  const srcset = [400, 800, 1200].map((largeur) => {
+    const url = new URL(image);
+    url.searchParams.set('w', String(largeur));
+    url.searchParams.set('q', '80');
+    url.searchParams.set('auto', 'format');
+    return `${url.href} ${largeur}w`;
+  }).join(', ');
+  return `srcset="${echapper(srcset)}" sizes="${sizes}"`;
+}
+
+function altProduit(produit) {
+  const specs = produit.specs ?? {};
+  const detail = specs['Matière'] || specs['Matériau'] || specs['Revêtement'] || specs['Structure'] || specs['Usage'];
+  const alt = detail ? `${produit.nom}, ${detail}` : produit.nom;
+  return alt.length <= 125 ? alt : `${alt.slice(0, 124).trim()}…`;
+}
+
 function lirePanier() {
   try {
     const valeur = JSON.parse(localStorage.getItem(clePanier));
@@ -193,7 +212,7 @@ function afficherPrix(produit, classe = 'price') {
 
 function carteProduit(produit) {
   return `<article class="product-card">
-    <a href="produit.html?id=${encodeURIComponent(produit.id)}"><img src="${produit.image}" alt="${echapper(produit.nom)}" loading="lazy"></a>
+    <a href="produit.html?id=${encodeURIComponent(produit.id)}"><img src="${echapper(produit.image)}" ${attributsSrcset(produit.image, '(max-width: 640px) 50vw, 300px')} alt="${echapper(altProduit(produit))}" width="800" height="600" loading="lazy" decoding="async"></a>
     <div class="product-card-body">
       <p class="muted small">${echapper(produit.marque)}</p>
       <h3><a href="produit.html?id=${encodeURIComponent(produit.id)}">${echapper(produit.nom)}</a></h3>
@@ -207,7 +226,7 @@ function initialiserAccueil() {
   const grilleCategories = $('#category-grid');
   if (grilleCategories) {
     grilleCategories.innerHTML = categories.map((categorie) => `<a class="category-card" href="produits.html?categorie=${encodeURIComponent(categorie.valeur)}">
-      <img class="category-image" src="${categorie.image}" alt="${echapper(categorie.label)}" loading="lazy"><span>${echapper(categorie.label)}</span>
+      <img class="category-image" src="${echapper(categorie.image)}" ${attributsSrcset(categorie.image, '(max-width: 640px) 100vw, 300px')} alt="${echapper(categorie.label)}" width="800" height="600" loading="lazy" decoding="async"><span>${echapper(categorie.label)}</span>
     </a>`).join('');
   }
   const produitsVedettes = $('#featured-products');
@@ -266,7 +285,49 @@ function initialiserProduit() {
     conteneur.innerHTML = '<p class="notice">Produit introuvable. <a href="produits.html">Retour au catalogue</a>.</p>';
     return;
   }
+  const canonicalUrl = `https://www.domorat.com/produit.html?id=${encodeURIComponent(id)}`;
+  const description = produit.description.length > 155
+    ? `${produit.description.slice(0, 152).trim()}…`
+    : produit.description;
+  const imageUrl = new URL(produit.image, 'https://www.domorat.com/').href;
   document.title = `${produit.nom} — Domorat`;
+  const metaDescription = $('meta[name="description"]');
+  if (metaDescription) metaDescription.content = description;
+  const canonical = $('link[rel="canonical"]');
+  if (canonical) canonical.href = canonicalUrl;
+  const productSchema = $('#product-schema');
+  if (productSchema) {
+    productSchema.textContent = JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'Product',
+      name: produit.nom,
+      description: produit.description,
+      url: canonicalUrl,
+      image: [{
+        '@type': 'ImageObject',
+        contentUrl: imageUrl,
+        name: `${produit.nom} — vue principale`
+      }],
+      brand: {
+        '@type': 'Brand',
+        name: produit.marque
+      },
+      sku: produit.id,
+      category: produit.categorie,
+      offers: {
+        '@type': 'Offer',
+        url: canonicalUrl,
+        priceCurrency: 'EUR',
+        price: produit.prix.toFixed(2),
+        availability: produit.stock > 0 ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
+        itemCondition: 'https://schema.org/NewCondition',
+        seller: {
+          '@type': 'Organization',
+          '@id': 'https://www.domorat.com/#organization'
+        }
+      }
+    });
+  }
   const nom = $('#product-name');
   if (nom) nom.textContent = produit.nom;
   const specs = Object.entries(produit.specs ?? {}).map(([cle, valeur]) => `<tr><th>${echapper(cle)}</th><td>${echapper(valeur)}</td></tr>`).join('');
@@ -275,7 +336,7 @@ function initialiserProduit() {
   const entretien = (produit.entretien ?? []).map((item) => `<li>${echapper(item)}</li>`).join('');
   const faq = (produit.faq ?? []).map((item) => `<details><summary>${echapper(item.question)}</summary><p>${echapper(item.reponse)}</p></details>`).join('');
   conteneur.innerHTML = `<div class="product-detail">
-    <img src="${produit.image}" alt="${echapper(produit.nom)}">
+    <img src="${echapper(produit.image)}" ${attributsSrcset(produit.image, '(max-width: 640px) 100vw, 50vw')} alt="${echapper(altProduit(produit))}" width="800" height="800" loading="eager" decoding="async" fetchpriority="high">
     <div>
       <p class="muted">${echapper(produit.marque)}</p>
       <h1>${echapper(produit.nom)}</h1>
