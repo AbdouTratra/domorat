@@ -338,7 +338,70 @@ const PRODUITS = [
     'Livraison à domicile':'Disponible'
   }
 },
-  { id:'t10', nom:'Trottinette électrique 100A Sport 750W Noir', categorie:'MOBILITE', marque:'YEEP.ME', prix:447.85, stock:6, note:5, description:'Trottinette 100A Sport, moteur 750W, construction renforcée pour un usage intensif.', image: img('1609630875171-b1321377ee65'), specs:{'Puissance':'750W','Usage':'Sport'} },
+  {
+  id:'t10',
+  nom:'Trottinette électrique 100A Sport 750W Noir',
+  categorie:'MOBILITE',
+  marque:'YEEP.ME',
+  prix:310,
+  stock:6,
+  note:5,
+  description:"La trottinette électrique 100A Sport est le modèle performant de la gamme « A » de YEEP.ME, pensé pour les utilisateurs exigeants qui veulent allier puissance, confort et sécurité au quotidien. Avec son moteur 750 W (puissance max), ses roues de 10 pouces et sa connectivité avancée, elle offre un excellent compromis pour les trajets urbains intensifs et les longues distances.",
+  image:'assets/t10-100a-sport-noir.jpg',
+  specs:{
+    'Référence Domorat':'MOB-TROT-010',
+    'Type':'Trottinette électrique adulte, usage urbain',
+    'Moteur':'500 W continu / 750 W max',
+    'Batterie':'À confirmer (36 V / 13 Ah ou 13,5 Ah selon les sources)',
+    'Autonomie annoncée':'jusqu’à 55 km',
+    'Vitesse maximale':'25 km/h',
+    'Roues':'10 pouces, larges',
+    'Freins':'combiné — disque à l’arrière, électronique à l’avant',
+    'Poids':'19,7 kg',
+    'Charge maximale':'120 kg',
+    'Connectivité':'démarrage par clé + application mobile',
+    'Modes de conduite':'5 modes (Piéton, Éco, Confort, Sport, etc.)',
+    'Temps de charge':'À confirmer (généralement 6 à 8 h)',
+    'Pente maximale':'À confirmer',
+    'Étanchéité':'À confirmer (indice IP)',
+    'Couleur':'Noir',
+    'Garantie':'À confirmer (annonce de 5 ans : 2 ans + 3 ans offerts)'
+  },
+  avantages:[
+    "Moteur puissant : 500 W continu / 750 W max, pour grimper les côtes et accélérer avec réactivité.",
+    "Roues de 10 pouces larges : meilleure absorption des irrégularités de la route, confort supérieur sur les pavés et routes dégradées.",
+    "Freinage combiné : disque à l’arrière et frein électronique à l’avant pour une décélération progressive et maîtrisée.",
+    "Connectivité avancée : démarrage par clé et application mobile pour personnaliser vos modes de conduite.",
+    "5 modes de conduite : Piéton, Éco, Confort, Sport, etc. — adaptez la réponse à votre usage.",
+    "Autonomie généreuse : jusqu’à 55 km selon les conditions d’utilisation (poids, pente, mode choisi, température).",
+    "Charge maximale de 120 kg : adaptée à la plupart des conducteurs adultes.",
+    "Garantie annoncée : 5 ans (2 ans + 3 ans offerts), sous réserve de vérification et d’enregistrement auprès du fabricant."
+  ],
+  bon_a_savoir:[
+    "La batterie peut être de 36 V / 13 Ah ou 13,5 Ah selon les sources ; la capacité exacte est à confirmer.",
+    "Le temps de charge, la pente maximale et l’indice d’étanchéité sont à confirmer auprès du fournisseur.",
+    "La garantie de 5 ans (2 ans + 3 ans offerts) est soumise à vérification et à l’enregistrement auprès du fabricant."
+  ],
+  entretien:[
+    "Vérifiez la pression des pneus une fois par mois (pression recommandée : à confirmer selon le fabricant).",
+    "Contrôlez régulièrement le serrage de la potence, des poignées et des freins.",
+    "Rechargez la batterie selon les indications de la notice ; évitez les décharges complètes répétées.",
+    "Stockez la batterie à l’abri de la chaleur et de l’humidité, idéalement entre 20 °C et 25 °C.",
+    "Portez un casque et des protections (poignets, genoux, coudes).",
+    "Respectez le code de la route local : vitesse limitée à 25 km/h en agglomération, équipements obligatoires (feux, avertisseur, gilet réfléchissant la nuit).",
+    "Ne roulez pas sous la pluie battante si l’appareil n’est pas homologué pour un usage aquatique intensif."
+  ],
+  faq:[
+    { question:"Quelle est l’autonomie réelle de cette trottinette ?", reponse:"Jusqu’à 55 km annoncés par le fabricant. L’autonomie réelle varie selon le poids du conducteur, le relief, la pression des pneus, la température et le mode de conduite choisi." },
+    { question:"Quelle est sa vitesse maximale ?", reponse:"25 km/h, conformément à la réglementation française pour ce type d’engin." },
+    { question:"Est-elle adaptée aux débutants ?", reponse:"Oui, à condition de doser l’accélération. Les 5 modes de conduite permettent d’adapter la réponse, et le mode Piéton limite la vitesse à 6 km/h pour les zones piétonnes." },
+    { question:"Peut-on la plier ?", reponse:"À confirmer auprès du fournisseur (vérifiez ce point avant l’achat si vous devez la transporter dans les transports en commun)." },
+    { question:"Quel est le temps de charge ?", reponse:"À confirmer selon le chargeur fourni (généralement 6 à 8 h pour une batterie 36 V / 13 Ah)." },
+    { question:"Comment passer commande ?", reponse:"Via notre formulaire de commande en ligne." },
+    { question:"Quels moyens de paiement acceptez-vous ?", reponse:"Règlement par virement bancaire après émission de votre facture." },
+    { question:"Livrez-vous dans les DOM-TOM ?", reponse:"Oui : France métropolitaine, La Réunion, Martinique, Guadeloupe, Saint-Martin, Saint-Barthélemy, espace Schengen et Île Maurice, avec suivi de colis." }
+  ]
+},
   { id:'i1', nom:'Imprimante laser B415 4-en-1 Mono 47ppm R/V LAN/WiFi', categorie:'PERIPHERIQUES', marque:'Xerox', prix:779.94, stock:5, note:4, description:'Imprimante laser monochrome 4-en-1 (impression, copie, scan, fax), 47 ppm recto/verso.', image: img('1612817159949-195b6eb9e31a'), specs:{'Vitesse':'47 ppm','Fonctions':'4-en-1','Connectivité':'LAN/WiFi'} },
   { id:'i2', nom:'Imprimante laser B310 Mono 40ppm R/V LAN/WiFi', categorie:'PERIPHERIQUES', marque:'Xerox', prix:191.69, stock:9, note:4, description:'Imprimante laser monochrome 40 ppm avec impression recto/verso automatique.', image: img('1612817159949-195b6eb9e31a'), specs:{'Vitesse':'40 ppm','Recto/verso':'Automatique'} },
   { id:'i3', nom:'Unité stabilisatrice à roulettes pour imprimante Brother HL-S7000DN', categorie:'PERIPHERIQUES', marque:'BROTHER', prix:360.69, stock:3, note:4, description:'Unité stabilisatrice mobile à roulettes pour imprimante Brother HL-S7000DN.', image: img('1612817159949-195b6eb9e31a'), specs:{'Compatible':'Brother HL-S7000DN','Mobilité':'Roulettes'} },
