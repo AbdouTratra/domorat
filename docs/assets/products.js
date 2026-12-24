@@ -240,7 +240,29 @@ const PRODUITS = [
     'Compatibilité':'Universelle pour la plupart des roues de 10 pouces ; vérifier la largeur (ex. 10x2,125) et le type de valve de votre pneu'
   }
 },
-  { id:'t6', nom:'Trottinette électrique Evo9 Fighter 7,5 A 400W Gris/Rose', categorie:'MOBILITE', marque:'MOMODESIGN', prix:422.49, stock:4, note:5, description:'Trottinette Evo9 Fighter au design signé MomoDesign, batterie 7,5 Ah, moteur 400W.', image: img('1593941707882-a5bba14938c7'), specs:{'Puissance':'400W','Batterie':'7,5 Ah'} },
+  {
+  id:'t6',
+  nom:'Trottinette électrique Evo9 Fighter 7,5 A 400W Gris/Rose',
+  categorie:'MOBILITE',
+  marque:'MOMODESIGN',
+  prix:599,
+  stock:4,
+  note:5,
+  description:"La MOMO Design EVO9 Fighter est une trottinette au design distinctif, alliant style et technologie. Elle est équipée de roues de 8,5 pouces avec chambre à air pour absorber les chocs. Elle se démarque par ses fonctionnalités de sécurité avancées, notamment des flèches directionnelles (clignotants) pour indiquer vos manœuvres, et un déverrouillage sans contact via un stick NFC. Sa batterie offre une autonomie de 25 km pour une vitesse max de 25 km/h. Livraison suivie France, Europe et DOM-TOM. Garantie 2 ans.",
+  image:'assets/t6-evo9-fighter-gris-rose.webp',
+  specs:{
+    'Moteur':'400 W',
+    'Vitesse maximale':'25 km/h',
+    'Autonomie':'Jusqu’à 25 km',
+    'Roues':'8,5 pouces, avec chambre à air',
+    'Temps de charge':'3 à 4 heures',
+    'Sécurité':'Clignotants (flèches directionnelles)',
+    'Connectivité':'Déverrouillage par NFC, compatible avec un « Smart Helmet » (casque intelligent) en option',
+    'Batterie':'7,5 Ah',
+    'Garantie':'2 ans',
+    'Livraison':'Suivie France, Europe et DOM-TOM'
+  }
+},
   {
   id:'t7',
   nom:'Trottinette électrique GT3 Max 400 W noir',
