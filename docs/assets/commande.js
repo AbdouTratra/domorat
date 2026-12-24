@@ -53,7 +53,7 @@
       });
       if (!reponse.ok) throw new Error('Envoi impossible');
       feedback.className = 'small success';
-      feedback.textContent = 'Votre commande a bien été envoyée. Nous vous enverrons la facture par e-mail pour virement hors ligne.';
+      feedback.textContent = 'Votre commande a bien été envoyée. Nous vous enverrons la facture par e-mail avant le règlement par virement bancaire.';
       formulaire.reset();
       champResume.value = '';
       champProduit.value = 'PANIER';

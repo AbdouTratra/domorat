@@ -7,7 +7,7 @@ Site e-commerce statique en HTML, CSS et JavaScript, sans base de données ni Au
 - Catalogue, fiches produits et panier dans le navigateur
 - Demandes et commandes envoyées par e-mail à **support@domorat.com**
 - Facture envoyée par e-mail après la demande de commande
-- Paiement par **virement hors ligne** après réception de la facture
+- Règlement par **virement bancaire après émission de votre facture**
 
 ## Déploiement HTTPS avec GitHub Pages
 
