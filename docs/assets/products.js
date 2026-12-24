@@ -288,7 +288,30 @@ const PRODUITS = [
     'Relais colis':'Disponible'
   }
 },
-  { id:'t8', nom:'Casque de protection avec feu de route et stop taille S/M (54-58)', categorie:'MOBILITE', marque:'YEEP.ME', prix:51.94, stock:20, note:4, description:'Casque de protection avec feux de route et stop arrière, taille S/M (54-58 cm).', image: img('1594736797933-d0501ba2fe65'), specs:{'Taille':'S/M (54-58)','Éclairage':'Avant + stop'} },
+  {
+  id:'t8',
+  nom:'Casque de protection avec feu de route et stop taille S/M (54-58)',
+  categorie:'MOBILITE',
+  marque:'YEEP.ME',
+  prix:49,
+  stock:20,
+  note:4,
+  description:"Le casque de protection avec feu de route et stop H60 sert à offrir une sécurité accrue pour vos déplacements à vélo, trottinette ou moto. Il est équipé de feux avant et arrière intégrés, avec une LED blanche pour éclairer la route et une LED rouge avec fonction stop qui devient plus lumineuse lors du freinage. Ce casque rigide est conforme aux normes CE (EN1078) et assure ainsi une protection efficace. La taille S/M est ajustable grâce à un système de molette, pour s’adapter aux circonférences de tête entre 54 cm et 58 cm. Sa batterie rechargeable via USB offre une autonomie de 8 à 10 heures, selon le mode d’éclairage choisi. Le casque propose trois modes d’éclairage : continu, clignotant, et stop, pour une meilleure visibilité. Il dispose également d’un indicateur de batterie pour vous prévenir du niveau restant. La doublure intérieure en mousse est amovible et lavable, garantissant un entretien facile. Le système de ventilation intégré permet de maintenir la tête au frais pendant les trajets.",
+  image:'assets/t8-casque-h60-s-m.jpg',
+  specs:{
+    'Modèle':'H60',
+    'Taille':'S/M (54-58 cm)',
+    'Norme':'CE (EN1078)',
+    'Éclairage':'LED blanche avant + LED rouge stop',
+    'Autonomie':'8 à 10 heures selon le mode d’éclairage',
+    'Recharge':'USB',
+    'Modes d’éclairage':'Continu, clignotant et stop',
+    'Indicateur de batterie':'Inclus',
+    'Doublure':'Mousse amovible et lavable',
+    'Ventilation':'Intégrée',
+    'Réglage':'Molette'
+  }
+},
   {
   id:'t9',
   nom:'Casque de protection avec feu de route et stop taille L/XL (58-61)',
