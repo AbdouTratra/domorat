@@ -221,7 +221,25 @@ const PRODUITS = [
     { question:"L’application est-elle obligatoire ?", reponse:"Non, elle est optionnelle ; elle sert à personnaliser un mode de conduite." }
   ]
 },
-  { id:'t5', nom:'Chambre à air pour trottinettes électriques 10 pouces', categorie:'MOBILITE', marque:'CASR', prix:8.44, stock:40, note:4, description:'Chambre à air de rechange pour roues de trottinettes électriques 10 pouces.', image: img('1609630875171-b1321377ee65'), specs:{'Taille':'10 pouces'} },
+  {
+  id:'t5',
+  nom:'Chambre à air pour trottinettes électriques 10 pouces',
+  categorie:'MOBILITE',
+  marque:'CASR',
+  prix:10,
+  stock:40,
+  note:4,
+  description:"Pièce de rechange essentielle pour l’entretien de votre trottinette. Cette chambre à air de 10 pouces est conçue pour offrir une résistance accrue aux irrégularités de la route et réduire les vibrations, pour un trajet plus stable et confortable. Sa valve coudée à 90° facilite grandement l’accès pour le gonflage. C’est la solution idéale pour remplacer une pièce usée et prolonger la durée de vie de votre roue.",
+  image:'assets/t5-chambre-a-air-10-pouces.png',
+  specs:{
+    'Taille':'10 pouces',
+    'Tailles disponibles':'8½ x 2(2) ; 8½ x 2L(2) ; 8½ x 2-156(1) ; 10 x 2(2) ; 10 x 2.125(4) ; 10 x 2½(2) ; 10 x 3(2)',
+    'Type de valve':'Coudée à 90° (souvent)',
+    'Matériau':'Caoutchouc robuste',
+    'Poids':'Environ 125-130 g',
+    'Compatibilité':'Universelle pour la plupart des roues de 10 pouces ; vérifier la largeur (ex. 10x2,125) et le type de valve de votre pneu'
+  }
+},
   { id:'t6', nom:'Trottinette électrique Evo9 Fighter 7,5 A 400W Gris/Rose', categorie:'MOBILITE', marque:'MOMODESIGN', prix:422.49, stock:4, note:5, description:'Trottinette Evo9 Fighter au design signé MomoDesign, batterie 7,5 Ah, moteur 400W.', image: img('1593941707882-a5bba14938c7'), specs:{'Puissance':'400W','Batterie':'7,5 Ah'} },
   { id:'t7', nom:'Trottinette électrique GT3 Max 400 W noir', categorie:'MOBILITE', marque:'NAVEE', prix:486.85, stock:7, note:4, description:'Trottinette GT3 Max, moteur 400W, freinage double et guidon pliable.', image: img('1558981403-c5f9899a28bc'), specs:{'Puissance':'400W','Freinage':'Double'} },
   { id:'t8', nom:'Casque de protection avec feu de route et stop taille S/M (54-58)', categorie:'MOBILITE', marque:'YEEP.ME', prix:51.94, stock:20, note:4, description:'Casque de protection avec feux de route et stop arrière, taille S/M (54-58 cm).', image: img('1594736797933-d0501ba2fe65'), specs:{'Taille':'S/M (54-58)','Éclairage':'Avant + stop'} },
