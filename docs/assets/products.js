@@ -240,8 +240,54 @@ const PRODUITS = [
     'Compatibilité':'Universelle pour la plupart des roues de 10 pouces ; vérifier la largeur (ex. 10x2,125) et le type de valve de votre pneu'
   }
 },
-  { id:'t6', nom:'Trottinette électrique Evo9 Fighter 7,5 A 400W Gris/Rose', categorie:'MOBILITE', marque:'MOMODESIGN', prix:422.49, stock:4, note:5, description:'Trottinette Evo9 Fighter au design signé MomoDesign, batterie 7,5 Ah, moteur 400W.', image: img('1593941707882-a5bba14938c7'), specs:{'Puissance':'400W','Batterie':'7,5 Ah'} },
-  { id:'t7', nom:'Trottinette électrique GT3 Max 400 W noir', categorie:'MOBILITE', marque:'NAVEE', prix:486.85, stock:7, note:4, description:'Trottinette GT3 Max, moteur 400W, freinage double et guidon pliable.', image: img('1558981403-c5f9899a28bc'), specs:{'Puissance':'400W','Freinage':'Double'} },
+  {
+  id:'t6',
+  nom:'Trottinette électrique Evo9 Fighter 7,5 A 400W Gris/Rose',
+  categorie:'MOBILITE',
+  marque:'MOMODESIGN',
+  prix:599,
+  stock:4,
+  note:5,
+  description:"La MOMO Design EVO9 Fighter est une trottinette au design distinctif, alliant style et technologie. Elle est équipée de roues de 8,5 pouces avec chambre à air pour absorber les chocs. Elle se démarque par ses fonctionnalités de sécurité avancées, notamment des flèches directionnelles (clignotants) pour indiquer vos manœuvres, et un déverrouillage sans contact via un stick NFC. Sa batterie offre une autonomie de 25 km pour une vitesse max de 25 km/h. Livraison suivie France, Europe et DOM-TOM. Garantie 2 ans.",
+  image:'assets/t6-evo9-fighter-gris-rose.webp',
+  specs:{
+    'Moteur':'400 W',
+    'Vitesse maximale':'25 km/h',
+    'Autonomie':'Jusqu’à 25 km',
+    'Roues':'8,5 pouces, avec chambre à air',
+    'Temps de charge':'3 à 4 heures',
+    'Sécurité':'Clignotants (flèches directionnelles)',
+    'Connectivité':'Déverrouillage par NFC, compatible avec un « Smart Helmet » (casque intelligent) en option',
+    'Batterie':'7,5 Ah',
+    'Garantie':'2 ans',
+    'Livraison':'Suivie France, Europe et DOM-TOM'
+  }
+},
+  {
+  id:'t7',
+  nom:'Trottinette électrique GT3 Max 400 W noir',
+  categorie:'MOBILITE',
+  marque:'NAVEE',
+  prix:629,
+  stock:7,
+  note:4,
+  description:"La NAVEE GT3 Max est une trottinette de type « Grand Tourer », conçue pour les longues distances et le confort. Ses pneus tubeless de 10 pouces offrent une excellente adhérence et une résistance aux crevaisons, tandis que son système de contrôle de traction (TCS) assure une conduite sûre même sur sol glissant. Avec une autonomie impressionnante et un poids contenu, elle est parfaite pour les trajets quotidiens prolongés.",
+  image:'assets/t7-navee-gt3-max-noir.png',
+  specs:{
+    'Référence':'NAVEEGT3MAXN',
+    'Moteur':'400 W nominal',
+    'Batterie':'48 V / 12,75 Ah (596,7 Wh)',
+    'Autonomie':'Jusqu’à 75 km (à 15 km/h) ou 65 km (à 20 km/h)',
+    'Roues':'10 pouces, tubeless',
+    'Poids':'23 kg',
+    'Modes de conduite':'Piéton (6 km/h), Standard (15-20 km/h), Sport (20-25 km/h)',
+    'Sécurité':'Contrôle de traction (TCS), clignotants',
+    'Connectivité':'Localisation du scooter via l’application, même éteint',
+    'Temps de charge':'Environ 10 heures',
+    'Livraison à domicile':'Disponible',
+    'Relais colis':'Disponible'
+  }
+},
   {
   id:'t8',
   nom:'Casque de protection avec feu de route et stop taille S/M (54-58)',
@@ -266,7 +312,32 @@ const PRODUITS = [
     'Réglage':'Molette'
   }
 },
-  { id:'t9', nom:'Casque de protection avec feu de route et stop taille L/XL (58-61)', categorie:'MOBILITE', marque:'YEEP.ME', prix:51.94, stock:18, note:4, description:'Casque de protection avec feux de route et stop arrière, taille L/XL (58-61 cm).', image: img('1594736797933-d0501ba2fe65'), specs:{'Taille':'L/XL (58-61)','Éclairage':'Avant + stop'} },
+  {
+  id:'t9',
+  nom:'Casque de protection avec feu de route et stop taille L/XL (58-61)',
+  categorie:'MOBILITE',
+  marque:'YEEP.ME',
+  prix:44,
+  stock:18,
+  note:4,
+  description:"Le casque de protection avec feu de route et stop H60 sert à offrir une sécurité optimale lors de vos déplacements urbains à vélo, trottinette ou moto. Il est équipé de feux avant et arrière intégrés, avec une LED blanche pour l’éclairage de route et une LED rouge qui clignote intensément au freinage pour avertir les autres usagers. Ce casque rigide est conforme aux normes CE (EN1078), assurant une protection efficace. La taille L/XL s’ajuste facilement grâce à un système de molette et convient aux circonférences de tête entre 58 cm et 61 cm. Sa batterie rechargeable via USB offre une autonomie de 8 à 10 heures, selon le mode d’éclairage. Trois modes d’éclairage sont disponibles : continu, clignotant et stop. Le casque dispose aussi d’un indicateur de batterie, permettant de suivre le niveau restant. La doublure intérieure en mousse est amovible et lavable pour un entretien facile. Le système de ventilation intégré maintient une température agréable, réduisant la surchauffe pendant l’utilisation.",
+  image:'assets/t9-casque-h60-l-xl.jpg',
+  specs:{
+    'Modèle':'H60',
+    'Taille':'L/XL (58-61 cm)',
+    'Norme':'CE (EN1078)',
+    'Éclairage':'LED blanche avant + LED rouge arrière/stop',
+    'Autonomie':'8 à 10 heures selon le mode d’éclairage',
+    'Recharge':'USB',
+    'Modes d’éclairage':'Continu, clignotant et stop',
+    'Indicateur de batterie':'Inclus',
+    'Doublure':'Mousse amovible et lavable',
+    'Ventilation':'Intégrée',
+    'Réglage':'Molette',
+    'Garantie':'2 ans',
+    'Livraison à domicile':'Disponible'
+  }
+},
   { id:'t10', nom:'Trottinette électrique 100A Sport 750W Noir', categorie:'MOBILITE', marque:'YEEP.ME', prix:447.85, stock:6, note:5, description:'Trottinette 100A Sport, moteur 750W, construction renforcée pour un usage intensif.', image: img('1609630875171-b1321377ee65'), specs:{'Puissance':'750W','Usage':'Sport'} },
   { id:'i1', nom:'Imprimante laser B415 4-en-1 Mono 47ppm R/V LAN/WiFi', categorie:'PERIPHERIQUES', marque:'Xerox', prix:779.94, stock:5, note:4, description:'Imprimante laser monochrome 4-en-1 (impression, copie, scan, fax), 47 ppm recto/verso.', image: img('1612817159949-195b6eb9e31a'), specs:{'Vitesse':'47 ppm','Fonctions':'4-en-1','Connectivité':'LAN/WiFi'} },
   { id:'i2', nom:'Imprimante laser B310 Mono 40ppm R/V LAN/WiFi', categorie:'PERIPHERIQUES', marque:'Xerox', prix:191.69, stock:9, note:4, description:'Imprimante laser monochrome 40 ppm avec impression recto/verso automatique.', image: img('1612817159949-195b6eb9e31a'), specs:{'Vitesse':'40 ppm','Recto/verso':'Automatique'} },
