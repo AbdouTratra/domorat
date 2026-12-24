@@ -144,10 +144,11 @@ function injecterStructure() {
   if (footer) {
     footer.innerHTML = `<footer class="site-footer">
       <div class="container footer-grid">
-        <div><a class="brand" href="index.html"><img src="assets/logo.svg" alt="">Domorat</a><p>Version HTML statique de démonstration.</p></div>
+        <div><a class="brand" href="index.html"><img src="assets/logo.svg" alt="">Domorat</a><p>Maison, high-tech et bricolage.</p></div>
         <div><h3>Boutique</h3><ul><li><a href="produits.html">Catalogue</a></li><li><a href="index.html#categories">Catégories</a></li></ul></div>
         <div><h3>Aide</h3><ul><li><a href="faq.html">FAQ</a></li><li><a href="livraison.html">Livraison</a></li><li><a href="retours.html">Retours</a></li><li><a href="contact.html">Contact</a></li></ul></div>
         <div><h3>Informations</h3><ul><li><a href="a-propos.html">À propos</a></li><li><a href="cgv.html">CGV</a></li><li><a href="confidentialite.html">Confidentialité</a></li><li><a href="mentions-legales.html">Mentions légales</a></li></ul></div>
+        <div><h3>Contact</h3><ul><li><a href="tel:+33757754048">Appel : 07 57 75 40 48</a></li><li><a href="sms:+33757754048">SMS : 07 57 75 40 48</a></li><li><a href="mailto:support@domorat.com">support@domorat.com</a></li></ul></div>
       </div>
       <div class="container footer-bottom">© <span data-year></span> Domorat — Tous droits réservés.</div>
     </footer>`;
