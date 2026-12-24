@@ -240,8 +240,54 @@ const PRODUITS = [
     'Compatibilité':'Universelle pour la plupart des roues de 10 pouces ; vérifier la largeur (ex. 10x2,125) et le type de valve de votre pneu'
   }
 },
-  { id:'t6', nom:'Trottinette électrique Evo9 Fighter 7,5 A 400W Gris/Rose', categorie:'MOBILITE', marque:'MOMODESIGN', prix:422.49, stock:4, note:5, description:'Trottinette Evo9 Fighter au design signé MomoDesign, batterie 7,5 Ah, moteur 400W.', image: img('1593941707882-a5bba14938c7'), specs:{'Puissance':'400W','Batterie':'7,5 Ah'} },
-  { id:'t7', nom:'Trottinette électrique GT3 Max 400 W noir', categorie:'MOBILITE', marque:'NAVEE', prix:486.85, stock:7, note:4, description:'Trottinette GT3 Max, moteur 400W, freinage double et guidon pliable.', image: img('1558981403-c5f9899a28bc'), specs:{'Puissance':'400W','Freinage':'Double'} },
+  {
+  id:'t6',
+  nom:'Trottinette électrique Evo9 Fighter 7,5 A 400W Gris/Rose',
+  categorie:'MOBILITE',
+  marque:'MOMODESIGN',
+  prix:599,
+  stock:4,
+  note:5,
+  description:"La MOMO Design EVO9 Fighter est une trottinette au design distinctif, alliant style et technologie. Elle est équipée de roues de 8,5 pouces avec chambre à air pour absorber les chocs. Elle se démarque par ses fonctionnalités de sécurité avancées, notamment des flèches directionnelles (clignotants) pour indiquer vos manœuvres, et un déverrouillage sans contact via un stick NFC. Sa batterie offre une autonomie de 25 km pour une vitesse max de 25 km/h. Livraison suivie France, Europe et DOM-TOM. Garantie 2 ans.",
+  image:'assets/t6-evo9-fighter-gris-rose.webp',
+  specs:{
+    'Moteur':'400 W',
+    'Vitesse maximale':'25 km/h',
+    'Autonomie':'Jusqu’à 25 km',
+    'Roues':'8,5 pouces, avec chambre à air',
+    'Temps de charge':'3 à 4 heures',
+    'Sécurité':'Clignotants (flèches directionnelles)',
+    'Connectivité':'Déverrouillage par NFC, compatible avec un « Smart Helmet » (casque intelligent) en option',
+    'Batterie':'7,5 Ah',
+    'Garantie':'2 ans',
+    'Livraison':'Suivie France, Europe et DOM-TOM'
+  }
+},
+  {
+  id:'t7',
+  nom:'Trottinette électrique GT3 Max 400 W noir',
+  categorie:'MOBILITE',
+  marque:'NAVEE',
+  prix:629,
+  stock:7,
+  note:4,
+  description:"La NAVEE GT3 Max est une trottinette de type « Grand Tourer », conçue pour les longues distances et le confort. Ses pneus tubeless de 10 pouces offrent une excellente adhérence et une résistance aux crevaisons, tandis que son système de contrôle de traction (TCS) assure une conduite sûre même sur sol glissant. Avec une autonomie impressionnante et un poids contenu, elle est parfaite pour les trajets quotidiens prolongés.",
+  image:'assets/t7-navee-gt3-max-noir.png',
+  specs:{
+    'Référence':'NAVEEGT3MAXN',
+    'Moteur':'400 W nominal',
+    'Batterie':'48 V / 12,75 Ah (596,7 Wh)',
+    'Autonomie':'Jusqu’à 75 km (à 15 km/h) ou 65 km (à 20 km/h)',
+    'Roues':'10 pouces, tubeless',
+    'Poids':'23 kg',
+    'Modes de conduite':'Piéton (6 km/h), Standard (15-20 km/h), Sport (20-25 km/h)',
+    'Sécurité':'Contrôle de traction (TCS), clignotants',
+    'Connectivité':'Localisation du scooter via l’application, même éteint',
+    'Temps de charge':'Environ 10 heures',
+    'Livraison à domicile':'Disponible',
+    'Relais colis':'Disponible'
+  }
+},
   { id:'t8', nom:'Casque de protection avec feu de route et stop taille S/M (54-58)', categorie:'MOBILITE', marque:'YEEP.ME', prix:51.94, stock:20, note:4, description:'Casque de protection avec feux de route et stop arrière, taille S/M (54-58 cm).', image: img('1594736797933-d0501ba2fe65'), specs:{'Taille':'S/M (54-58)','Éclairage':'Avant + stop'} },
   {
   id:'t9',
