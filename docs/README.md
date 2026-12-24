@@ -6,19 +6,13 @@ Site HTML/CSS/JavaScript sans base de données ni Auth0.
 
 - Catalogue avec recherche, filtres et fiches produits
 - Panier persistant dans le navigateur
-- Demandes et commandes envoyées via Formspree à **support@domorat.com**
+- Demandes et commandes envoyées par e-mail à **support@domorat.com**
 - Facture envoyée par e-mail après la demande de commande
 - Paiement par **virement hors ligne** après réception de la facture
 
-## Formspree
+## Formulaires
 
-L’URL du formulaire est configurée dans `assets/config.js` :
-
-```js
-window.DOMORAT_FORMSPREE_ENDPOINT = 'https://formspree.io/f/xyejpwny';
-```
-
-Les notifications Formspree doivent être envoyées à **support@domorat.com**.
+L’URL du formulaire est configurée dans `assets/config.js`. Les notifications doivent être envoyées à **support@domorat.com**.
 
 ## Hébergement HTTPS avec GitHub Pages
 
