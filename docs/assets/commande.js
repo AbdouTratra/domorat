@@ -59,7 +59,7 @@
       });
       if (!reponse.ok) throw new Error('Envoi impossible');
       feedback.className = 'notice confirmation-commande';
-      feedback.innerHTML = `<h3>✅ Votre commande est enregistrée</h3><p>Merci pour votre commande ! Voici les prochaines étapes :</p><ol><li>📧 Vous recevrez votre facture par e-mail sous peu.</li><li>💳 Effectuez le virement bancaire selon les coordonnées indiquées sur la facture.</li><li>📦 Dès réception du paiement, nous préparons et expédions votre colis.</li><li>📬 Vous recevrez un e-mail de confirmation sous 24 heures.</li></ol><p>Besoin d'aide ? <a href="mailto:support@domorat.com">support@domorat.com</a> — <a href="tel:+33757754048">07 57 75 40 48</a></p>`;
+      feedback.innerHTML = `<h3>✅ Votre commande est enregistrée</h3><p>Merci pour votre commande ! Voici les prochaines étapes :</p><ol><li>📧 Un e-mail avec votre facture et le récapitulatif de votre commande vous est envoyé immédiatement.</li><li>💳 Effectuez le virement bancaire selon les coordonnées indiquées sur la facture.</li><li>📦 Dès réception du paiement, nous préparons et expédions votre colis.</li></ol><p>Besoin d'aide ? <a href="mailto:support@domorat.com">support@domorat.com</a> — <a href="tel:+33757754048">07 57 75 40 48</a></p>`;
       formulaire.reset();
       champResume.value = '';
       champProduit.value = 'PANIER';
