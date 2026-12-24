@@ -10,7 +10,7 @@ const CATEGORIES = [
   { valeur: 'JARDIN',          label: 'Jardin',              icone: 'trees',        image: img('1416879595882-3373a0480b5b') },
   { valeur: 'ANIMALERIE',      label: 'Animalerie',          icone: 'paw-print',    image: img('1552053831-71594a27632d') },
   { valeur: 'CLIMATISATION',   label: 'Climatisation',       icone: 'wind',         image: img('1631545806609-c2b997657e6c') },
-  { valeur: 'MOBILITE',        label: 'Mobilité urbaine',    icone: 'bike',         image: img('1558981403-c5f9899a28bc') },
+  { valeur: 'MOBILITE',        label: 'Mobilité urbaine',    icone: 'bike',         image: 'assets/t1-dakar.png' },
   { valeur: 'PERIPHERIQUES',   label: 'Périphériques',       icone: 'printer',      image: img('1612817159949-195b6eb9e31a') },
 ];
 
@@ -77,7 +77,53 @@ const PRODUITS = [
   { id:'cl4', nom:'Purificateur d’air HEPA connecté', categorie:'CLIMATISATION', marque:'AirFresh', prix:103.35, stock:16, note:5, description:'Purificateur avec filtre multi-couches, mode automatique et suivi de la qualité de l’air.', image: img('1581578731548-c64695cc6952'), specs:{'Filtration':'HEPA H13','Surface':'Jusqu’à 40 m²','Contrôle':'Application mobile'} },
   { id:'cl5', nom:'Rafraîchisseur d’air mobile', categorie:'CLIMATISATION', marque:'AirFresh', prix:77.35, stock:13, note:4, description:'Rafraîchisseur compact à réservoir d’eau avec oscillation et roulettes.', image: img('1631545806609-c2b997657e6c'), specs:{'Réservoir':'6 L','Vitesses':'3','Oscillation':'Oui'} },
   { id:'cl6', nom:'Climatiseur split inverter 12000 BTU', categorie:'CLIMATISATION', marque:'AirFresh', prix:486.85, stock:5, note:5, description:'Climatiseur réversible inverter pour une pièce de taille moyenne.', image: img('1621905251918-48416bd8575a'), specs:{'Puissance':'12000 BTU','Fonctions':'Froid et chaud','Surface conseillée':'Jusqu’à 35 m²'} },
-  { id:'cl7', nom:'Radiateur soufflant céramique connecté', categorie:'CLIMATISATION', marque:'AirFresh', prix:51.94, stock:19, note:4, description:'Chauffage d’appoint céramique avec thermostat et programmation.', image: img('1584622650111-993a426fbf0a'), specs:{'Puissance':'2000 W','Thermostat':'Réglable','Sécurité':'Anti-surchauffe'} },  { id:'t1', nom:'Trottinette électrique 110 Pro Dakar 1800W 48V/18Ah', categorie:'MOBILITE', marque:'YEEP.ME', prix:714.35, stock:6, note:5, description:'Trottinette électrique puissante 1800W, batterie 48V/18Ah, pneumatiques tout-terrain.', image: img('1558981403-c5f9899a28bc'), specs:{'Puissance':'1800W','Batterie':'48V/18Ah'} },
+  { id:'cl7', nom:'Radiateur soufflant céramique connecté', categorie:'CLIMATISATION', marque:'AirFresh', prix:51.94, stock:19, note:4, description:'Chauffage d’appoint céramique avec thermostat et programmation.', image: img('1584622650111-993a426fbf0a'), specs:{'Puissance':'2000 W','Thermostat':'Réglable','Sécurité':'Anti-surchauffe'} },  {
+  id:'t1',
+  nom:'Trottinette électrique 110 Pro Dakar 1800W 48V/18Ah',
+  categorie:'MOBILITE',
+  marque:'YEEP.ME',
+  prix:469,
+  prix_initial:714.35,
+  promo:true,
+  stock:6,
+  note:5,
+  description:"La trottinette électrique 110 Pro Dakar est pensée pour ceux qui veulent aller plus loin, plus vite et affronter les terrains exigeants sans compromis. Châssis renforcé, grandes roues de 11 pouces, freins hydrauliques : un modèle robuste pour un usage urbain intensif et les routes irrégulières.",
+  image:'assets/t1-dakar.png',
+  specs:{
+    'Moteur':'1800 W — 48 V',
+    'Batterie':'48 V / 18 Ah (864 Wh)',
+    'Autonomie annoncée':'jusqu’à 70 km',
+    'Roues':'11 pouces, tubeless hybrides',
+    'Freins':'hydrauliques avant et arrière',
+    'Pente maximale':'30 %',
+    'Poids':'32 kg',
+    'Châssis':'aluminium',
+    'Écran':'affichage vitesse, autonomie, mode'
+  },
+  avantages:[
+    "Puissance maîtrisée : moteur 1800 W et batterie 48 V / 18 Ah pour grimper jusqu’à 30 % de pente et conserver de la réactivité dans les côtes.",
+    "Confort sur route dégradée : roues de 11 pouces tubeless hybrides, qui absorbent mieux les aspérités que des roues de 8 pouces.",
+    "Freinage sûr : freins hydrauliques avant et arrière pour une décélération progressive et maîtrisée.",
+    "Longue autonomie : jusqu’à 70 km selon les conditions d’utilisation.",
+    "Cadre solide : châssis en aluminium renforcé, style SUV, conçu pour durer."
+  ],
+  bon_a_savoir:[
+    "Poids : 32 kg. Prévoir un espace de rangement adapté.",
+    "L’autonomie réelle varie selon le mode de conduite, le poids du conducteur, la pression des pneus et la température.",
+    "Respectez le code de la route local (vitesse limitée, équipements obligatoires)."
+  ],
+  entretien:[
+    "Vérifiez la pression des pneus une fois par mois.",
+    "Contrôlez régulièrement le serrage de la potence et des freins.",
+    "Portez un casque et des protections (poignets, genoux, coudes).",
+    "Ne roulez pas sous la pluie battante si le modèle n’est pas homologué pour un usage aquatique intensif."
+  ],
+  faq:[
+    { question:"Convient-elle aux débutants ?", reponse:"Oui, à condition de doser l’accélération : la puissance de 1800 W demande de la maîtrise. Plusieurs modes permettent d’adapter la réponse." },
+    { question:"Quel est le temps de charge ?", reponse:"À confirmer selon le chargeur fourni (prévoir plusieurs heures pour une batterie 864 Wh)." },
+    { question:"Est-elle pliable ?", reponse:"À confirmer sur la fiche technique du fournisseur. Vérifiez ce point avant l’achat." }
+  ]
+},
   { id:'t2', nom:'Trottinette électrique 120a 650W 40km noir', categorie:'MOBILITE', marque:'YEEP.ME', prix:487.44, stock:8, note:4, description:'Trottinette électrique 650W, autonomie jusqu\u2019à 40 km, pliable.', image: img('1609630875171-b1321377ee65'), specs:{'Puissance':'650W','Autonomie':'40 km'} },
   { id:'t3', nom:'Trottinette électrique TX2 double moteur 500 W', categorie:'MOBILITE', marque:'FANTIC', prix:337.94, stock:5, note:4, description:'Trottinette double moteur 500W, suspensions avant et arrière, écran LCD.', image: img('1593941707882-a5bba14938c7'), specs:{'Moteurs':'Double 500W','Écran':'LCD'} },
   { id:'t4', nom:'Trottinette électrique 80N EVO+ gris', categorie:'MOBILITE', marque:'YEEP.ME', prix:272.35, stock:10, note:4, description:'Trottinette EVO+ légère et compacte, idéale pour les trajets quotidiens.', image: img('1558981403-c5f9899a28bc'), specs:{'Modèle':'80N EVO+'} },
