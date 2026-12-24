@@ -263,7 +263,31 @@ const PRODUITS = [
     'Livraison':'Suivie France, Europe et DOM-TOM'
   }
 },
-  { id:'t7', nom:'Trottinette électrique GT3 Max 400 W noir', categorie:'MOBILITE', marque:'NAVEE', prix:486.85, stock:7, note:4, description:'Trottinette GT3 Max, moteur 400W, freinage double et guidon pliable.', image: img('1558981403-c5f9899a28bc'), specs:{'Puissance':'400W','Freinage':'Double'} },
+  {
+  id:'t7',
+  nom:'Trottinette électrique GT3 Max 400 W noir',
+  categorie:'MOBILITE',
+  marque:'NAVEE',
+  prix:629,
+  stock:7,
+  note:4,
+  description:"La NAVEE GT3 Max est une trottinette de type « Grand Tourer », conçue pour les longues distances et le confort. Ses pneus tubeless de 10 pouces offrent une excellente adhérence et une résistance aux crevaisons, tandis que son système de contrôle de traction (TCS) assure une conduite sûre même sur sol glissant. Avec une autonomie impressionnante et un poids contenu, elle est parfaite pour les trajets quotidiens prolongés.",
+  image:'assets/t7-navee-gt3-max-noir.png',
+  specs:{
+    'Référence':'NAVEEGT3MAXN',
+    'Moteur':'400 W nominal',
+    'Batterie':'48 V / 12,75 Ah (596,7 Wh)',
+    'Autonomie':'Jusqu’à 75 km (à 15 km/h) ou 65 km (à 20 km/h)',
+    'Roues':'10 pouces, tubeless',
+    'Poids':'23 kg',
+    'Modes de conduite':'Piéton (6 km/h), Standard (15-20 km/h), Sport (20-25 km/h)',
+    'Sécurité':'Contrôle de traction (TCS), clignotants',
+    'Connectivité':'Localisation du scooter via l’application, même éteint',
+    'Temps de charge':'Environ 10 heures',
+    'Livraison à domicile':'Disponible',
+    'Relais colis':'Disponible'
+  }
+},
   { id:'t8', nom:'Casque de protection avec feu de route et stop taille S/M (54-58)', categorie:'MOBILITE', marque:'YEEP.ME', prix:51.94, stock:20, note:4, description:'Casque de protection avec feux de route et stop arrière, taille S/M (54-58 cm).', image: img('1594736797933-d0501ba2fe65'), specs:{'Taille':'S/M (54-58)','Éclairage':'Avant + stop'} },
   { id:'t9', nom:'Casque de protection avec feu de route et stop taille L/XL (58-61)', categorie:'MOBILITE', marque:'YEEP.ME', prix:51.94, stock:18, note:4, description:'Casque de protection avec feux de route et stop arrière, taille L/XL (58-61 cm).', image: img('1594736797933-d0501ba2fe65'), specs:{'Taille':'L/XL (58-61)','Éclairage':'Avant + stop'} },
   { id:'t10', nom:'Trottinette électrique 100A Sport 750W Noir', categorie:'MOBILITE', marque:'YEEP.ME', prix:447.85, stock:6, note:5, description:'Trottinette 100A Sport, moteur 750W, construction renforcée pour un usage intensif.', image: img('1609630875171-b1321377ee65'), specs:{'Puissance':'750W','Usage':'Sport'} },
