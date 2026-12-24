@@ -35,21 +35,25 @@ const hyperdrive = useHyperdrive
 const viaHyperdrive = Boolean(hyperdrive && typeof hyperdrive.connectionString === 'string');
 const connectionString = chaineConnexion();
 
-function estHoteSupabase(chaine?: string): boolean {
-  if (!chaine) return false;
+function avecSslSansVerification(chaine: string | undefined): string | undefined {
+  if (!chaine) return undefined;
   try {
-    const hote = new URL(chaine).hostname;
-    return hote.endsWith('.supabase.co') || hote.endsWith('.supabase.com');
+    const url = new URL(chaine);
+    url.searchParams.set('sslmode', 'no-verify');
+    return url.toString();
   } catch {
-    return false;
+    return chaine;
   }
 }
+
+const sslSansVerification = !viaHyperdrive;
+const connectionStringPool = sslSansVerification ? avecSslSansVerification(connectionString) : connectionString;
 
 const pool =
   globalForPrisma.pool ??
   new Pool({
-    connectionString,
-    ssl: viaHyperdrive && !estHoteSupabase(connectionString) ? undefined : { rejectUnauthorized: false },
+    connectionString: connectionStringPool,
+    ssl: sslSansVerification ? { rejectUnauthorized: false } : undefined,
   });
 if (process.env.NODE_ENV !== 'production') globalForPrisma.pool = pool;
 
