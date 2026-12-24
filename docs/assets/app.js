@@ -5,6 +5,10 @@ const $ = (selector, root = document) => root.querySelector(selector);
 const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
 const clePanier = 'domorat_static_panier';
 
+if (location.pathname.endsWith('/index.html')) {
+  location.replace(location.pathname.replace(/index\.html$/, ''));
+}
+
 function echapper(value) {
   return String(value)
     .replace(/&/g, '&amp;')
@@ -122,15 +126,15 @@ function notifier(texte) {
 }
 
 function injecterStructure() {
-  const page = location.pathname.split('/').pop() || 'index.html';
+  const page = location.pathname.split('/').pop() || './';
   const header = $('#site-header');
   if (header) {
     header.innerHTML = `<header class="site-header">
       <div class="container header-inner">
-        <a class="brand" href="index.html"><img src="assets/logo.svg" alt="">Domorat</a>
+        <a class="brand" href="./"><img src="assets/logo.svg" alt="">Domorat</a>
         <button class="menu-toggle" type="button" data-menu-toggle aria-label="Ouvrir le menu">Menu</button>
         <nav class="main-nav" id="main-nav" aria-label="Navigation principale">
-          ${[['index.html', 'Accueil'], ['produits.html', 'Catalogue'], ['a-propos.html', 'À propos'], ['faq.html', 'FAQ'], ['contact.html', 'Contact']]
+          ${[['./', 'Accueil'], ['produits.html', 'Catalogue'], ['a-propos.html', 'À propos'], ['faq.html', 'FAQ'], ['contact.html', 'Contact']]
             .map(([href, label]) => `<a href="${href}" class="${page === href ? 'active' : ''}">${label}</a>`).join('')}
         </nav>
         <div class="header-actions">
@@ -144,8 +148,8 @@ function injecterStructure() {
   if (footer) {
     footer.innerHTML = `<footer class="site-footer">
       <div class="container footer-grid">
-        <div><a class="brand" href="index.html"><img src="assets/logo.svg" alt="">Domorat</a><p>Maison, high-tech et bricolage.</p></div>
-        <div><h3>Boutique</h3><ul><li><a href="produits.html">Catalogue</a></li><li><a href="index.html#categories">Catégories</a></li></ul></div>
+        <div><a class="brand" href="./"><img src="assets/logo.svg" alt="">Domorat</a><p>Maison, high-tech et bricolage.</p></div>
+        <div><h3>Boutique</h3><ul><li><a href="produits.html">Catalogue</a></li><li><a href="./#categories">Catégories</a></li></ul></div>
         <div><h3>Aide</h3><ul><li><a href="faq.html">FAQ</a></li><li><a href="livraison.html">Livraison</a></li><li><a href="retours.html">Retours</a></li><li><a href="contact.html">Contact</a></li></ul></div>
         <div><h3>Informations</h3><ul><li><a href="a-propos.html">À propos</a></li><li><a href="cgv.html">CGV</a></li><li><a href="confidentialite.html">Confidentialité</a></li><li><a href="mentions-legales.html">Mentions légales</a></li></ul></div>
         <div><h3>Contact</h3><ul><li><a href="tel:+33757754048">Appel : 07 57 75 40 48</a></li><li><a href="sms:+33757754048">SMS : 07 57 75 40 48</a></li><li><a href="mailto:support@domorat.com">support@domorat.com</a></li></ul></div>
