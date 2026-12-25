@@ -212,12 +212,11 @@ function afficherPrix(produit, classe = 'price') {
 
 function carteProduit(produit) {
   return `<article class="product-card">
-    <a href="produit.html?id=${encodeURIComponent(produit.id)}"><img src="${echapper(produit.image)}" ${attributsSrcset(produit.image, '(max-width: 640px) 50vw, 300px')} alt="${echapper(altProduit(produit))}" width="800" height="600" loading="lazy" decoding="async"></a>
+    <a class="product-card-media" href="produit.html?id=${encodeURIComponent(produit.id)}"><img src="${echapper(produit.image)}" ${attributsSrcset(produit.image, '(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw')} alt="${echapper(altProduit(produit))}" width="800" height="800" loading="lazy" decoding="async"></a>
     <div class="product-card-body">
-      <p class="muted small">${echapper(produit.marque)}</p>
       <h3><a href="produit.html?id=${encodeURIComponent(produit.id)}">${echapper(produit.nom)}</a></h3>
       ${afficherPrix(produit)}
-      <button class="button small" type="button" data-add="${produit.id}">Ajouter au panier</button>
+      <button class="button small" type="button" data-add="${produit.id}" aria-label="Ajouter au panier : ${echapper(produit.nom)}">Ajouter au panier</button>
     </div>
   </article>`;
 }
