@@ -6,7 +6,7 @@ import { options } from '@/app/admin/options';
 
 const handler = createHandler({ apiBasePath: '/api/admin', prisma, options });
 
-async function gere(req: Request, ctx: { params: { nextadmin?: string[] } }) {
+async function gere(req: Request, ctx: { params: Promise<{ nextadmin?: string[] }> }) {
   const user = await utilisateurCourant();
   if (!user || user.role !== 'ADMIN') {
     return new Response(JSON.stringify({ erreur: 'Non autorisé.' }), {
@@ -14,8 +14,8 @@ async function gere(req: Request, ctx: { params: { nextadmin?: string[] } }) {
       headers: { 'Content-Type': 'application/json' },
     });
   }
-  // Next 14 fournit params en objet simple ; le handler attend une Promise (Next 15)
-  return handler.run(req, { params: Promise.resolve({ nextadmin: ctx.params?.nextadmin ?? [] }) });
+  const { nextadmin } = await ctx.params;
+  return handler.run(req, { params: Promise.resolve({ nextadmin: nextadmin ?? [] }) });
 }
 
 export { gere as GET, gere as POST, gere as PUT, gere as DELETE, gere as PATCH };

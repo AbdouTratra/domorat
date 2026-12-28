@@ -7,11 +7,11 @@ import Filtres from '@/components/produits/Filtres';
 export const dynamic = 'force-dynamic';
 
 interface Props {
-  searchParams: { q?: string; categorie?: string; marque?: string; prixMin?: string; prixMax?: string };
+  searchParams: Promise<{ q?: string; categorie?: string; marque?: string; prixMin?: string; prixMax?: string }>;
 }
 
 export default async function Catalogue({ searchParams }: Props) {
-  const { q, categorie, marque, prixMin, prixMax } = searchParams;
+  const { q, categorie, marque, prixMin, prixMax } = await searchParams;
 
   const produits = await prisma.product.findMany({
     where: {

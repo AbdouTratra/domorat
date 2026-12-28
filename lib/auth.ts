@@ -5,14 +5,20 @@ import { cookies } from 'next/headers';
 import { prisma } from '@/lib/prisma';
 
 const COOKIE_NAME = 'domorat_session';
-const secret = new TextEncoder().encode(process.env.AUTH_SECRET ?? 'dev-secret-a-remplacer');
+function getSecret() {
+  const value = process.env.AUTH_SECRET;
+  if (!value) {
+    throw new Error('AUTH_SECRET doit être défini');
+  }
+  return new TextEncoder().encode(value);
+}
 
 /** Crée la session (cookie signé) après connexion ou inscription */
 export async function creerSession(userId: string) {
   const token = await new SignJWT({ sub: userId })
     .setProtectedHeader({ alg: 'HS256' })
     .setExpirationTime('30d')
-    .sign(secret);
+    .sign(getSecret());
   const store = await cookies();
   store.set(COOKIE_NAME, token, {
     httpOnly: true,
@@ -34,6 +40,7 @@ export async function utilisateurCourant() {
   const store = await cookies();
   const token = store.get(COOKIE_NAME)?.value;
   if (!token) return null;
+  const secret = getSecret();
   try {
     const { payload } = await jwtVerify(token, secret);
     if (!payload.sub) return null;

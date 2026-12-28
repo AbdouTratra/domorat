@@ -15,8 +15,9 @@ export function generateStaticParams() {
   return listerArticles().map((a) => ({ slug: a.slug }));
 }
 
-export async function generateMetadata({ params }: { params: { slug: string } }): Promise<Metadata> {
-  const article = lireArticle(params.slug);
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const { slug } = await params;
+  const article = lireArticle(slug);
   if (!article) return { title: 'Article introuvable — Domorat' };
   const { frontmatter } = article;
   return {
@@ -56,8 +57,9 @@ const composants = {
   td: (props: React.ComponentProps<'td'>) => <td className="border-t px-3 py-2" {...props} />,
 };
 
-export default async function PageArticle({ params }: { params: { slug: string } }) {
-  const article = lireArticle(params.slug);
+export default async function PageArticle({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  const article = lireArticle(slug);
   if (!article) notFound();
   const { frontmatter, contenu } = article;
 

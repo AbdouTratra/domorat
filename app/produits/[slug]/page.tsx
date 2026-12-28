@@ -13,8 +13,9 @@ import SectionAvis from '@/components/produits/SectionAvis';
 
 export const dynamic = 'force-dynamic';
 
-export async function generateMetadata({ params }: { params: { slug: string } }): Promise<Metadata> {
-  const produit = await prisma.product.findUnique({ where: { slug: params.slug } });
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const { slug } = await params;
+  const produit = await prisma.product.findUnique({ where: { slug } });
   if (!produit) return { title: 'Produit introuvable — Domorat' };
 
   const description = produit.description.slice(0, 155);
@@ -32,9 +33,10 @@ export async function generateMetadata({ params }: { params: { slug: string } })
   };
 }
 
-export default async function FicheProduit({ params }: { params: { slug: string } }) {
+export default async function FicheProduit({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
   const produit = await prisma.product.findUnique({
-    where: { slug: params.slug },
+    where: { slug },
     include: { reviews: { include: { user: { select: { nom: true } } }, orderBy: { date: 'desc' } } },
   });
   if (!produit) notFound();

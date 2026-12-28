@@ -8,15 +8,20 @@ import { prisma } from '@/lib/prisma';
 import { utilisateurCourant } from '@/lib/auth';
 import { options } from '../options';
 
-type Props = { params: { nextadmin?: string[] }; searchParams: Record<string, string | string[] | undefined> };
+type Props = {
+  params: Promise<{ nextadmin?: string[] }>;
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+};
 
 export default async function PageAdmin({ params, searchParams }: Props) {
   const user = await utilisateurCourant();
   if (!user || user.role !== 'ADMIN') redirect('/connexion?suivant=/admin');
 
+  const [{ nextadmin }, resolvedSearchParams] = await Promise.all([params, searchParams]);
+
   const adminProps = await getNextAdminProps({
-    params: params.nextadmin ?? [],
-    searchParams,
+    params: nextadmin ?? [],
+    searchParams: resolvedSearchParams,
     basePath: '/admin',
     apiBasePath: '/api/admin',
     prisma,
