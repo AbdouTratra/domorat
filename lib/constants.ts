@@ -128,11 +128,15 @@ export function fraisStockage(nbArticles: number, mois: number): number {
 /* ---------- COORDONNÉES BANCAIRES (factures / virements) ----------
    Configurables via les variables d'environnement BANQUE_* . */
 export function coordonneesBancaires() {
+  const { BANQUE_TITULAIRE, BANQUE_NOM, BANQUE_IBAN, BANQUE_BIC } = process.env;
+  if (!BANQUE_TITULAIRE || !BANQUE_NOM || !BANQUE_IBAN || !BANQUE_BIC) {
+    throw new Error('Variables BANQUE_TITULAIRE, BANQUE_NOM, BANQUE_IBAN et BANQUE_BIC requises');
+  }
   return {
-    titulaire: process.env.BANQUE_TITULAIRE ?? 'DOMORAT SAS',
-    banque: process.env.BANQUE_NOM ?? 'BNP Paribas — Paris',
-    iban: process.env.BANQUE_IBAN ?? 'FR76 3000 6000 0112 3456 7890 189',
-    bic: process.env.BANQUE_BIC ?? 'BNPAFRPPXXX',
+    titulaire: BANQUE_TITULAIRE,
+    banque: BANQUE_NOM,
+    iban: BANQUE_IBAN,
+    bic: BANQUE_BIC,
   };
 }
 
