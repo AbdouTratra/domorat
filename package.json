@@ -12,7 +12,7 @@
     "admin:reset-password": "tsx scripts/reset-admin-password.ts",
     "postinstall": "prisma generate",
     "build:cloudflare": "opennextjs-cloudflare build",
-    "build:cf": "prisma generate && opennextjs-cloudflare build && node scripts/patch-prisma-wasm.mjs",
+    "build:cf": "prisma generate && opennextjs-cloudflare build",
     "deploy:cloudflare": "opennextjs-cloudflare deploy",
     "preview:cloudflare": "opennextjs-cloudflare preview"
   },
@@ -25,7 +25,7 @@
     "jose": "^5.8.0",
     "lucide-react": "^0.436.0",
     "meilisearch": "^0.64.2",
-    "next": "^14.2.35",
+    "next": "^15.5.31",
     "next-mdx-remote": "^6.0.0",
     "pg": "^8.11.3",
     "react": "^18.3.1",
@@ -35,7 +35,7 @@
     "zustand": "^4.5.5"
   },
   "devDependencies": {
-    "@opennextjs/cloudflare": "^1.15.0",
+    "@opennextjs/cloudflare": "^1.21.2",
     "@premieroctet/next-admin-generator-prisma": "^1.1.0",
     "@types/bcryptjs": "^2.4.6",
     "@types/node": "^20.15.0",
@@ -48,6 +48,6 @@
     "tailwindcss": "^3.4.10",
     "tsx": "^4.17.0",
     "typescript": "^5.5.4",
-    "wrangler": "4.80.0"
+    "wrangler": "4.177.0"
   }
 }

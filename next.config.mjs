@@ -4,10 +4,8 @@ const nextConfig = {
   output: 'standalone',
   // Inclut le moteur WASM de Prisma (queryCompiler) dans le bundle des fonctions
   // serverless (Vercel) : le file tracing de Next.js ne le copie pas par défaut.
-  experimental: {
-    outputFileTracingIncludes: {
-      '/**': ['./node_modules/.prisma/client/*.wasm'],
-    },
+  outputFileTracingIncludes: {
+    '/**': ['./node_modules/.prisma/client/*.wasm'],
   },
   // Autorise les images distantes (CDN produits, Unsplash pour la démo)
   images: {

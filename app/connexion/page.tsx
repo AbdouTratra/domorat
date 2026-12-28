@@ -9,9 +9,10 @@ export const dynamic = 'force-dynamic';
 export default async function Connexion({
   searchParams,
 }: {
-  searchParams: { suivant?: string };
+  searchParams: Promise<{ suivant?: string }>;
 }) {
-  const destination = destinationConnexion(searchParams.suivant);
+  const { suivant } = await searchParams;
+  const destination = destinationConnexion(suivant);
   const user = await utilisateurCourant();
   if (user) redirect(destinationAutorise(destination, user.role));
 

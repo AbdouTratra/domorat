@@ -5,7 +5,11 @@ import { cookies } from 'next/headers';
 import { prisma } from '@/lib/prisma';
 
 const COOKIE_NAME = 'domorat_session';
-const secret = new TextEncoder().encode(process.env.AUTH_SECRET ?? 'dev-secret-a-remplacer');
+const authSecret = process.env.AUTH_SECRET;
+if (!authSecret) {
+  throw new Error('AUTH_SECRET doit être défini');
+}
+const secret = new TextEncoder().encode(authSecret);
 
 /** Crée la session (cookie signé) après connexion ou inscription */
 export async function creerSession(userId: string) {
