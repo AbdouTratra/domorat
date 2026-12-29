@@ -235,7 +235,7 @@ function initialiserAccueil() {
     grilleCategories.innerHTML = categories.map((categorie) => {
       const compte = produits.filter((produit) => produit.categorie === categorie.valeur).length;
       return `<a class="category-card" href="produits.html?categorie=${encodeURIComponent(categorie.valeur)}" aria-label="Explorer la catégorie ${echapper(categorie.label)}" title="${echapper(categorie.label)}">
-      <img class="category-image" src="${echapper(categorie.image)}" ${attributsSrcset(categorie.image, '(max-width: 480px) 50vw, (max-width: 900px) 33vw, 25vw')} alt="${echapper(categorie.label)}" width="400" height="400" loading="lazy" decoding="async">
+      <img class="category-image" src="${echapper(categorie.image)}" ${attributsSrcset(categorie.image, '(max-width: 480px) 50vw, (max-width: 900px) 33vw, 25vw')} alt="" width="400" height="400" loading="lazy" decoding="async">
       <span class="category-body">
         <span class="category-title">${echapper(categorie.label)}</span>
         <span class="category-count">${compte} produit${compte > 1 ? 's' : ''}</span>
