@@ -232,9 +232,16 @@ function carteProduit(produit) {
 function initialiserAccueil() {
   const grilleCategories = $('#category-grid');
   if (grilleCategories) {
-    grilleCategories.innerHTML = categories.map((categorie) => `<a class="category-card" href="produits.html?categorie=${encodeURIComponent(categorie.valeur)}">
-      <img class="category-image" src="${echapper(categorie.image)}" ${attributsSrcset(categorie.image, '(max-width: 640px) 100vw, 300px')} alt="${echapper(categorie.label)}" width="800" height="600" loading="lazy" decoding="async"><span>${echapper(categorie.label)}</span>
-    </a>`).join('');
+    grilleCategories.innerHTML = categories.map((categorie) => {
+      const compte = produits.filter((produit) => produit.categorie === categorie.valeur).length;
+      return `<a class="category-card" href="produits.html?categorie=${encodeURIComponent(categorie.valeur)}" aria-label="Explorer la catégorie ${echapper(categorie.label)}" title="${echapper(categorie.label)}">
+      <img class="category-image" src="${echapper(categorie.image)}" ${attributsSrcset(categorie.image, '(max-width: 480px) 50vw, (max-width: 900px) 33vw, 25vw')} alt="${echapper(categorie.label)}" width="400" height="400" loading="lazy" decoding="async">
+      <span class="category-body">
+        <span class="category-title">${echapper(categorie.label)}</span>
+        <span class="category-count">${compte} produit${compte > 1 ? 's' : ''}</span>
+      </span>
+    </a>`;
+    }).join('');
   }
   const produitsVedettes = $('#featured-products');
   if (produitsVedettes) produitsVedettes.innerHTML = produits.slice(0, 8).map(carteProduit).join('');
