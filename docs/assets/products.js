@@ -9,7 +9,7 @@ const CATEGORIES = [
   { valeur: 'BRICOLAGE',       label: 'Bricolage',           icone: 'wrench',       image: img('1572981779307-38b8cabb2407') },
   { valeur: 'JARDIN',          label: 'Jardin',              icone: 'trees',        image: img('1416879595882-3373a0480b5b') },
   { valeur: 'ANIMALERIE',      label: 'Animalerie',          icone: 'paw-print',    image: img('1552053831-71594a27632d') },
-  { valeur: 'CLIMATISATION',   label: 'Climatisation',       icone: 'wind',         image: img('1631545806609-c2b997657e6c') },
+  { valeur: 'CLIMATISATION',   label: 'Climatisation',       icone: 'wind',         image: 'assets/climatisation-categorie.jpg' },
   { valeur: 'MOBILITE',        label: 'Mobilité urbaine',    icone: 'bike',         image: 'assets/mobilite-categorie.jpg' },
   { valeur: 'PERIPHERIQUES',   label: 'Périphériques',       icone: 'printer',      image: img('1612817159949-195b6eb9e31a') },
 ];

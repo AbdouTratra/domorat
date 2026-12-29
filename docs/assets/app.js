@@ -545,6 +545,11 @@ document.addEventListener('click', (event) => {
 document.addEventListener('error', (event) => {
   if (event.target instanceof HTMLImageElement && !event.target.dataset.fallback) {
     event.target.dataset.fallback = 'true';
+    if (event.target.classList.contains('category-image')) {
+      // Tuile catégorie : fond neutre + libellé, jamais d'icône cassée
+      event.target.style.display = 'none';
+      return;
+    }
     event.target.src = 'https://placehold.co/600x450/e2e8f0/64748b?text=Image+indisponible';
   }
 }, true);
