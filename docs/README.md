@@ -35,10 +35,12 @@ Puis ouvrez `http://localhost:8080`.
 
 ## Crédits photos
 
-Photos des imprimantes issues de Wikimedia Commons, sous licences libres avec attribution :
+Photos issues de Wikimedia Commons, sous licences libres avec attribution. Les produits sans photo exacte affichent leur description à la place de l'image.
 
 | Fichier (assets/) | Appareil représenté | Auteur | Licence | Source |
 |---|---|---|---|---|
+| `b1-bosch-perceuse-visseuse-18v.jpg` | Perceuse-visseuse sans fil Bosch Battdrill 14,4 V | Luigi Zanasi | CC BY-SA 2.0 ca | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Bosch_cordless_Battdrill_14.4V_blue_series.jpg) |
+| `e2-acer-portable-15.jpg` | Ordinateur portable Acer Aspire A515-51 (15,6") | Woofstarcat | CC BY-SA 4.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Acer_Aspire_A515-51.jpg) |
 | `i1-brother-hl-2240.jpg` | Imprimante laser monochrome Brother HL-2240 | TaurusEmerald | CC BY-SA 4.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Brother_HL-2240_Printer.jpg) |
 | `i2-imprimante-laser-mono.jpg` | Imprimante laser monochrome Develop Ineo 350 | Alan | CC BY-SA 3.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Develop_Ineo_350.jpg) |
 | `i4-imprimante-laser-mfp.jpg` | Multifonction laser Develop ineo+ 650 | Develop GmbH | CC BY-SA 3.0 de | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Ineo%2B_650.jpg) |
