@@ -179,7 +179,7 @@ async function main() {
       slug: 'unite-stabilisatrice-brother-sb7100', nom: 'Unité stabilisatrice à roulettes pour imprimante Brother HL-S7000DN', categorie: Categorie.PERIPHERIQUES,
       marque: 'BROTHER', prix: 360.69, stock: 3,
       description: 'Unité stabilisatrice mobile à roulettes pour imprimante Brother HL-S7000DN.',
-      images: ['/images/produits/i3-chariot-brother-sb7100.jpg'],
+      images: [],
       specs: { 'Compatible': 'Brother HL-S7000DN', 'Mobilité': 'Roulettes' },
     },
     {
