@@ -412,6 +412,10 @@ const PRODUITS = [
   { id:'i8', nom:'Imprimante multifonction jet d\u2019encre 4 en 1 MAXIFY GX7140', categorie:'PERIPHERIQUES', marque:'CANON', prix:499.85, stock:6, note:5, description:'Multifonction jet d\u2019encre MAXIFY 4-en-1 pour bureaux exigeants.', image: null, specs:{'Fonctions':'4-en-1','Gamme':'MAXIFY'} },
   { id:'i9', nom:'Imprimante multifonction monochrome Laser A4 XM3350', categorie:'PERIPHERIQUES', marque:'LEXMARK', prix:1169.94, stock:3, note:4, description:'Multifonction laser monochrome A4 XM3350 pour volumes importants.', image: null, specs:{'Format':'A4','Couleur':'Monochrome'} },
   { id:'i10', nom:'Imprimante multifonction couleur Laser A4 XC4342', categorie:'PERIPHERIQUES', marque:'LEXMARK', prix:1189.44, stock:3, note:4, description:'Multifonction laser couleur A4 XC4342, haute capacité.', image: null, specs:{'Format':'A4','Couleur':'Oui'} },
+  { id:'m8', nom:'Matelas mousse à mémoire 160x200', categorie:'MOBILIER', marque:'DodoSense', prix:298.35, stock:15, description:'Matelas 7 zones de confort, mousse à mémoire de forme, housse déhoussable lavable.', image: null, specs:{'Épaisseur':'24 cm','Densité':'50 kg/m³'} },
+  { id:'g8', nom:'Four encastrable pyrolyse 71L', categorie:'ELECTROMENAGER', marque:'ElectroLine', prix:356.85, stock:10, description:'Four pyrolyse 71L, 10 modes de cuisson, écran tactile et porte froide 4 vitres.', image: null, specs:{'Volume':'71 L','Nettoyage':'Pyrolyse','Classe':'A+'} },
+  { id:'cl8', nom:'Climatiseur mobile 9000 BTU', categorie:'CLIMATISATION', marque:'AirFresh', prix:252.85, stock:12, description:'Climatiseur mobile 3-en-1 (froid, déshumidificateur, ventilateur), télécommande incluse.', image: null, specs:{'Puissance':'9000 BTU','Surface':'jusqu\'à 30 m²','Niveau sonore':'52 dB'} },
+  { id:'b8', nom:'Kit outillage 108 pièces', categorie:'BRICOLAGE', marque:'ToolMaster', prix:58.44, stock:30, description:'Coffret complet 108 pièces : tournevis, clés, mèches, marteau, niveau à bulle.', image: null, specs:{'Pièces':'108','Coffret':'Aluminium'} },
 ];
 
 window.DOMORAT_CATEGORIES = CATEGORIES;
