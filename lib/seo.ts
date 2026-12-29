@@ -68,7 +68,6 @@ export function jsonLdProduit(produit: ProduitSeo) {
     name: produit.nom,
     description: produit.description,
     sku: produit.slug,
-    image: produit.images.map((i) => (i.startsWith('http') ? i : `${urlBase()}${i}`)),
     brand: { '@type': 'Brand', name: produit.marque },
     offers: {
       '@type': 'Offer',
@@ -79,6 +78,9 @@ export function jsonLdProduit(produit: ProduitSeo) {
       itemCondition: 'https://schema.org/NewCondition',
     },
   };
+  if (produit.images.length > 0) {
+    json.image = produit.images.map((i) => (i.startsWith('http') ? i : `${urlBase()}${i}`));
+  }
   // Google exige au moins 1 avis pour un aggregateRating valide
   if (produit.noteMoyenne !== null && produit.nbAvis > 0) {
     json.aggregateRating = {

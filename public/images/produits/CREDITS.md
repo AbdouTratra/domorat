@@ -22,3 +22,9 @@ Photos remplacées issues de Wikimedia Commons (réutilisation libre, attributio
 
 Les images CC BY-SA doivent être attribuées si utilisées publiquement ; ce fichier
 sert d'attribution. Remplacez-les par vos propres photos produits dès que possible.
+
+Fichiers `b1-bosch-perceuse-visseuse-18v.jpg`, `c1-robot-cuisine.jpg`, `i3-chariot-brother-sb7100.jpg`,
+`t1-dakar.png`, `t2-120a-noir.jpg`, `t4-80n-evo-gris.png`, `t5-chambre-a-air-10-pouces.png`,
+`t6-evo9-fighter-gris-rose.webp`, `t7-navee-gt3-max-noir.png`, `t8-casque-h60-s-m.jpg`,
+`t9-casque-h60-l-xl.jpg`, `t10-100a-sport-noir.jpg` : copiés depuis `docs/assets/`
+(voir les crédits correspondants dans `docs/README.md`).

@@ -129,13 +129,15 @@ export default async function Accueil() {
               className="group bg-white rounded-2xl border border-slate-200 overflow-hidden hover:shadow-xl transition"
             >
               <div className="relative aspect-[4/3] bg-slate-100">
-                {p.images[0] && (
+                {p.images[0] ? (
                   <Image
                     src={p.images[0]}
                     alt={p.nom}
                     fill
                     className="object-cover group-hover:scale-105 transition duration-300"
                   />
+                ) : (
+                  <p className="absolute inset-0 p-4 text-xs text-slate-500 line-clamp-6">{p.description}</p>
                 )}
               </div>
               <div className="p-4">
