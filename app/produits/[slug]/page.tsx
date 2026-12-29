@@ -75,8 +75,10 @@ export default async function FicheProduit({ params }: { params: Promise<{ slug:
         {/* Galerie image */}
         <div>
           <div className="relative aspect-square bg-slate-100 rounded-2xl overflow-hidden border">
-            {produit.images[0] && (
+            {produit.images[0] ? (
               <Image src={produit.images[0]} alt={produit.nom} fill className="object-cover" priority />
+            ) : (
+              <p className="p-6 text-sm text-slate-500">{produit.description}</p>
             )}
           </div>
         </div>
