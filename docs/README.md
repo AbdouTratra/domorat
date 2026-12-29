@@ -41,3 +41,4 @@ Photos issues de Wikimedia Commons, sous licences libres avec attribution. Les p
 |---|---|---|---|---|
 | `b1-bosch-perceuse-visseuse-18v.jpg` | Perceuse-visseuse sans fil Bosch Battdrill 14,4 V | Luigi Zanasi | CC BY-SA 2.0 ca | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Bosch_cordless_Battdrill_14.4V_blue_series.jpg) |
 | `e2-acer-portable-15.jpg` | Ordinateur portable Acer Aspire A515-51 (15,6") | Woofstarcat | CC BY-SA 4.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Acer_Aspire_A515-51.jpg) |
+| `climatisation-categorie.jpg` | Unité extérieure de pompe à chaleur (illustration catégorie Climatisation) | Ppntori | Domaine public | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Outunit_of_heat_pump.jpg) |

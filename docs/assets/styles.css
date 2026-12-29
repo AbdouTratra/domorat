@@ -74,10 +74,30 @@ button, input, select, textarea { font: inherit; }
 .section { margin: 42px 0; }
 .section-heading { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 20px; }
 .section-heading h2 { margin: 0; font-size: 28px; }
-.category-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; }
-.category-card { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 12px; border: 1px solid var(--border); border-radius: 16px; background: #fff; color: var(--text); text-align: center; font-weight: 700; }
-.category-card:hover { border-color: var(--brand); text-decoration: none; box-shadow: 0 8px 20px rgb(2 132 199 / 12%); }
-.category-image { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 12px; background: #f1f5f9; }
+/* Bloc « Explorez nos catégories » : grille déterministe, tuiles carrées 1:1 */
+.category-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(12px, 1.5vw, 20px); }
+@media (min-width: 480px) { .category-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 900px) { .category-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.category-card { position: relative; display: block; aspect-ratio: 1 / 1; overflow: hidden; border-radius: 12px; isolation: isolate; background: #f1f5f9; color: #fff; }
+.category-card:hover { text-decoration: none; }
+/* Fallback pour les navigateurs sans aspect-ratio */
+@supports not (aspect-ratio: 1 / 1) { .category-card { height: 0; padding-bottom: 100%; } }
+.category-image { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; transition: transform .35s ease, filter .25s ease; }
+/* Overlay dégradé : garantit le contraste AA du texte blanc, même sur image claire */
+.category-card::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 40%, rgba(0, 0, 0, .7) 100%); }
+.category-body { position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; display: flex; flex-direction: column; gap: 2px; padding: 14px; text-align: left; }
+.category-title { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; font-size: clamp(0.95rem, 1.2vw, 1.1rem); font-weight: 600; line-height: 1.25; }
+.category-count { font-size: 0.8rem; line-height: 1.3; color: rgb(255 255 255 / 85%); }
+.category-card:hover .category-image { transform: scale(1.05); }
+.category-card:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.category-card:active { transform: scale(0.98); }
+/* Titre de section harmonisé */
+#categories .section-heading h2 { font-size: clamp(1.5rem, 2.5vw, 2rem); line-height: 1.15; letter-spacing: -0.01em; }
+@media (prefers-reduced-motion: reduce) {
+  .category-image { transition: none; }
+  .category-card:hover .category-image { transform: none; }
+  .category-card:active { transform: none; }
+}
 .avis-clients { padding: 42px 0; background: var(--avis-bg); }
 .avis-clients .section-heading { align-items: flex-start; }
 .carrousel-avis { position: relative; }
