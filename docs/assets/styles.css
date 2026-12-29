@@ -75,7 +75,7 @@ button, input, select, textarea { font: inherit; }
 .section-heading { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 20px; }
 .section-heading h2 { margin: 0; font-size: 28px; }
 /* Bloc « Explorez nos catégories » : grille déterministe, tuiles carrées 1:1 */
-.category-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(12px, 1.5vw, 20px); }
+.category-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(12px, 1.5vw, 20px); align-items: start; align-content: start; }
 @media (min-width: 480px) { .category-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (min-width: 900px) { .category-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 .category-card { position: relative; display: block; aspect-ratio: 1 / 1; overflow: hidden; border-radius: 12px; isolation: isolate; background: #f1f5f9; color: #fff; }
