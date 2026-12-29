@@ -41,3 +41,4 @@ Photos issues de Wikimedia Commons, sous licences libres avec attribution. Les p
 |---|---|---|---|---|
 | `b1-bosch-perceuse-visseuse-18v.jpg` | Perceuse-visseuse sans fil Bosch Battdrill 14,4 V | Luigi Zanasi | CC BY-SA 2.0 ca | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Bosch_cordless_Battdrill_14.4V_blue_series.jpg) |
 | `e2-acer-portable-15.jpg` | Ordinateur portable Acer Aspire A515-51 (15,6") | Woofstarcat | CC BY-SA 4.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Acer_Aspire_A515-51.jpg) |
+| `i3-chariot-brother-sb7100.jpg` | Unité stabilisatrice à roulettes Brother SB-7100 | Image fabricant Brother via le site vendeur compsource.com | ⚠️ Licence non libre — à remplacer par une photo libre | [Source](https://www.compsource.com/buy/SB7100/Brother-71) |
