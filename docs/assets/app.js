@@ -111,6 +111,11 @@ function rendrePanier() {
   if (contact) contact.href = `commande.html?commande=${encodeURIComponent(resumePanier())}`;
 }
 
+// Envoie un événement GA4 si le snippet de mesure est chargé
+function trackEvent(nom, params = {}) {
+  if (typeof gtag === 'function') gtag('event', nom, params);
+}
+
 function ajouterPanier(id) {
   const ligne = panier.find((item) => item.id === id);
   if (ligne) ligne.quantite += 1;
@@ -118,6 +123,12 @@ function ajouterPanier(id) {
   sauverPanier();
   notifier('Produit ajouté au panier.');
   ouvrirPanier();
+  const produit = produitParId(id);
+  trackEvent('add_to_cart', {
+    currency: 'EUR',
+    value: produit?.prix ?? 0,
+    items: [{ item_id: id, item_name: produit?.nom ?? id, price: produit?.prix ?? 0, quantity: 1 }],
+  });
 }
 
 function changerQuantite(id, delta) {
@@ -391,6 +402,7 @@ function initialiserContact() {
     const message = $('#contact-message').value.trim();
     const endpoint = window.DOMORAT_FORMSPREE_ENDPOINT;
     const sujet = commande ? `Commande Domorat de ${nom}` : `Demande Domorat de ${nom}`;
+    trackEvent('order_request', { currency: 'EUR', value: totalPanier() });
     if (!endpoint) {
       const details = [`Nom : ${nom}`, `E-mail : ${email}`];
       if (telephone) details.push(`Téléphone : ${telephone}`);
@@ -540,6 +552,9 @@ document.addEventListener('click', (event) => {
   if (quantite) changerQuantite(quantite.dataset.qty, Number(quantite.dataset.delta));
   if (event.target.closest('[data-open-cart]')) ouvrirPanier();
   if (event.target.closest('[data-close-cart]')) fermerPanier();
+  if (event.target.closest('#cart-contact') && panier.length > 0) {
+    trackEvent('begin_checkout', { currency: 'EUR', value: totalPanier() });
+  }
 });
 
 document.addEventListener('error', (event) => {
@@ -554,6 +569,28 @@ document.addEventListener('error', (event) => {
   }
 }, true);
 
+// Bandeau de consentement cookies (RGPD) : stockage analytics refusé tant que l'utilisateur n'a pas choisi
+function initialiserConsentement() {
+  if (localStorage.getItem('domorat_consentement')) return;
+  const banner = document.createElement('div');
+  banner.className = 'cookie-banner';
+  banner.setAttribute('role', 'dialog');
+  banner.setAttribute('aria-label', 'Consentement cookies');
+  banner.innerHTML = `<p>Nous utilisons des cookies pour mesurer l'audience de votre visite. <a href="confidentialite.html">En savoir plus</a></p>
+    <div><button type="button" class="button small" data-consent="accepted">Accepter</button>
+    <button type="button" class="button small secondary" data-consent="rejected">Refuser</button></div>`;
+  document.body.appendChild(banner);
+  banner.addEventListener('click', (event) => {
+    const choix = event.target.closest('[data-consent]')?.dataset.consent;
+    if (!choix) return;
+    localStorage.setItem('domorat_consentement', choix);
+    if (choix === 'accepted' && typeof gtag === 'function') {
+      gtag('consent', 'update', { analytics_storage: 'granted', ad_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'granted' });
+    }
+    banner.remove();
+  });
+}
+
 injecterStructure();
 majCompteur();
 rendrePanier();
@@ -562,3 +599,4 @@ initialiserCatalogue();
 initialiserProduit();
 initialiserContact();
 initialiserCarrouselAvis();
+initialiserConsentement();
