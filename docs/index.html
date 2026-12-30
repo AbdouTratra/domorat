@@ -44,9 +44,18 @@
   }
   </script>
   <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/styles.css?v=2">
-  <script src="assets/products.js?v=2" defer></script>
-  <script src="assets/app.js?v=2" defer></script>
+    <!-- Mesure d'audience GA4 — consentement RGPD : stockage refusé par défaut -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('consent', 'default', {analytics_storage: 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied'});
+    gtag('js', new Date());
+    gtag('config', 'G-YYBJXC4J5B', {anonymize_ip: true});
+  </script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-YYBJXC4J5B"></script>
+  <link rel="stylesheet" href="assets/styles.css?v=3">
+  <script src="assets/products.js?v=3" defer></script>
+  <script src="assets/app.js?v=3" defer></script>
   <script id="chatway" async="true" src="https://cdn.chatway.app/widget.js?id=KMNSZKi19BDP"></script>
 </head>
 <body>

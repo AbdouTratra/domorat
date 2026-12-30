@@ -250,3 +250,8 @@ details.faq-item p { padding: 0 16px 16px; color: var(--muted); }
 .confirmation-commande li:last-child { margin-bottom: 0; }
 .confirmation-commande a { color: inherit; text-decoration: underline; }
 .confirmation-commande:focus { outline: 3px solid #000; outline-offset: 2px; }
+
+/* Bandeau de consentement cookies (RGPD) */
+.cookie-banner { position: fixed; left: 16px; right: 16px; bottom: 16px; z-index: 100; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; max-width: 720px; margin: 0 auto; padding: 16px 20px; border: 1px solid var(--border); border-radius: 12px; background: #fff; box-shadow: 0 8px 24px rgb(15 23 42 / 18%); }
+.cookie-banner p { margin: 0; font-size: 14px; }
+.cookie-banner div { display: flex; gap: 8px; }
